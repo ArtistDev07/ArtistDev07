@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, className = '' }) =>
           width="100%"
           height="100%"
           preserveAspectRatio="xMidYMax meet"
-          aria-label="ARTISTDEV07 © 2026"
+          aria-label="ARTISTDEV07 ©"
         >
           <text
             x="50%"
@@ -57,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, className = '' }) =>
             fontSize="160"
             letterSpacing="-0.04em"
           >
-            ARTISTDEV07 © 2026
+            ARTISTDEV07 ©
           </text>
         </svg>
       </div>

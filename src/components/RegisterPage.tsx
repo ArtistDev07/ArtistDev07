@@ -273,7 +273,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate, classNam
         )}
       </main>
 
-      {/* Persistent Footer with ARTISTDEV07 © 2026 Copyright Banner */}
+      {/* Persistent Footer with ARTISTDEV07 © Copyright Banner */}
       <Footer onNavigate={onNavigate} />
     </div>
   );

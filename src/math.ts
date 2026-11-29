@@ -729,7 +729,8 @@ export type BadgeCategory =
   | 'CISCO'
   | 'ISC2'
   | 'MOOC.FI'
-  | 'GSOC';
+  | 'GSOC'
+  | 'MCKINSEY';
 
 export interface BadgeItemMeta {
   category: Exclude<BadgeCategory, 'ALL'>;
@@ -749,6 +750,7 @@ export const computeBadgeCategoryCounts = <T extends BadgeItemMeta>(
     ISC2: 0,
     'MOOC.FI': 0,
     GSOC: 0,
+    MCKINSEY: 0,
   };
   for (const b of badges) {
     if (b.category in counts) {

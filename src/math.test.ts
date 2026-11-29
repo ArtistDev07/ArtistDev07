@@ -583,6 +583,9 @@ test('calcHorizontalFocusScrollTarget computes document scrollY to center focuse
   assert.equal(calcHorizontalFocusScrollTarget(1000, 4000, 1000, 0, 4), 1000);
   assert.equal(calcHorizontalFocusScrollTarget(1000, 4000, 1000, 1, 4), 2000);
   assert.equal(calcHorizontalFocusScrollTarget(1000, 4000, 1000, 3, 4), 4000);
+  assert.equal(calcHorizontalFocusScrollTarget(1000, 3000, 1000, 0, 5), 1000);
+  assert.equal(calcHorizontalFocusScrollTarget(1000, 3000, 1000, 2, 5), 2000);
+  assert.equal(calcHorizontalFocusScrollTarget(1000, 3000, 1000, 4, 5), 3000);
   assert.equal(calcHorizontalFocusScrollTarget(500, 1000, 1000, 2, 1), 500);
 });
 
@@ -674,20 +677,23 @@ test('computeBadgeCategoryCounts and filterBadgeItems return exact category tota
     { category: 'ISC2' as const, id: 8 },
     { category: 'MOOC.FI' as const, id: 9 },
     { category: 'GSOC' as const, id: 10 },
+    { category: 'MCKINSEY' as const, id: 11 },
   ];
   const counts = computeBadgeCategoryCounts(sample);
-  assert.equal(counts.ALL, 10);
+  assert.equal(counts.ALL, 11);
   assert.equal(counts.GOOGLE, 2);
   assert.equal(counts.MICROSOFT, 1);
   assert.equal(counts.ISC2, 1);
   assert.equal(counts['MOOC.FI'], 1);
   assert.equal(counts.GSOC, 1);
+  assert.equal(counts.MCKINSEY, 1);
 
-  assert.equal(filterBadgeItems(sample, 'ALL').length, 10);
+  assert.equal(filterBadgeItems(sample, 'ALL').length, 11);
   assert.equal(filterBadgeItems(sample, 'GOOGLE').length, 2);
   assert.equal(filterBadgeItems(sample, 'POSTMAN')[0].id, 5);
   assert.equal(filterBadgeItems(sample, 'MOOC.FI')[0].id, 9);
   assert.equal(filterBadgeItems(sample, 'GSOC')[0].id, 10);
+  assert.equal(filterBadgeItems(sample, 'MCKINSEY')[0].id, 11);
 });
 
 test('calcVisionApertureMotion maps entry, center viewport, and exit transforms accurately', () => {
@@ -840,12 +846,12 @@ test('validateContactBrief enforces required name, valid email, and brief messag
 });
 
 test('toggleContactScope immutably adds and removes topic pills', () => {
-  const step1 = toggleContactScope([], 'AI / ML ENGINEERING');
-  assert.deepEqual(step1, ['AI / ML ENGINEERING']);
-  const step2 = toggleContactScope(step1, 'UI/UX DESIGN');
-  assert.deepEqual(step2, ['AI / ML ENGINEERING', 'UI/UX DESIGN']);
-  const step3 = toggleContactScope(step2, 'AI / ML ENGINEERING');
-  assert.deepEqual(step3, ['UI/UX DESIGN']);
+  const step1 = toggleContactScope([], '01 — AI PRODUCT ENGINEERING');
+  assert.deepEqual(step1, ['01 — AI PRODUCT ENGINEERING']);
+  const step2 = toggleContactScope(step1, '04 — UI/UX & DIGITAL EXPERIENCE DESIGN');
+  assert.deepEqual(step2, ['01 — AI PRODUCT ENGINEERING', '04 — UI/UX & DIGITAL EXPERIENCE DESIGN']);
+  const step3 = toggleContactScope(step2, '01 — AI PRODUCT ENGINEERING');
+  assert.deepEqual(step3, ['04 — UI/UX & DIGITAL EXPERIENCE DESIGN']);
 });
 
 test('resolveRouteKey supports /work sub-routes alongside core routes', () => {

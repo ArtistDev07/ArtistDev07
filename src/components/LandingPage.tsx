@@ -331,7 +331,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, className 
         </div>
       </section>
 
-      {/* Site Footer with ARTISTDEV07 © 2026 Copyright Banner */}
+      {/* Site Footer with ARTISTDEV07 © Copyright Banner */}
       <Footer onNavigate={onNavigate} />
     </div>
   );
