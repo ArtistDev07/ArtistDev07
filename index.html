@@ -7,9 +7,9 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev https://media.badges.parchment.com https://learn.microsoft.com https://www.gstatic.com https://images.credly.com https://i.pinimg.com https://encrypted-tbn0.gstatic.com https://media.licdn.com https://photos.smugmug.com https://shorturl.at https:; media-src 'self' blob: https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev; connect-src 'self' https://cdn.jsdelivr.net https://i.pinimg.com ws: wss:; object-src 'none'; base-uri 'self';"
     />
-    <title>Vante — Craft in Motion</title>
+    <title>ArtistDev</title>
     <meta name="description" content="A studio portfolio where a ribbon of live video work sweeps through space, then lands in a grid." />
-    <meta property="og:title" content="Vante — Craft in Motion" />
+    <meta property="og:title" content="ArtistDev" />
     <meta property="og:description" content="A studio portfolio where a ribbon of live video work sweeps through space, then lands in a grid." />
     <meta property="og:type" content="website" />
     <meta name="author" content="ARTISTDEV07" />
@@ -248,7 +248,7 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 .drawer-footer a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* Section 04 - Footer */
-#vante-footer{background:var(--bg);color:var(--ink);min-height:100vh;min-height:100svh;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:10;padding:0;overflow:hidden}
+#artistdev-footer{background:var(--bg);color:var(--ink);min-height:100vh;min-height:100svh;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:10;padding:0;overflow:hidden}
 .footer-top{padding:32px;display:flex;justify-content:space-between;align-items:flex-start}
 .footer-status{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);max-width:260px;line-height:1.6}
 .footer-socials{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em}
@@ -1104,12 +1104,12 @@ if (!webglSupported) {
 document.body.dataset.webglActive = 'false';
 
 const WORK = [
-  ['Work 01', 'https://i.pinimg.com/736x/15/63/be/1563bec75f9503fda9661df1ab0d2134.jpg'],
-  ['Work 02', 'https://i.pinimg.com/736x/23/da/21/23da216833f094eef050b0117b5931bd.jpg'],
-  ['Work 03', 'https://i.pinimg.com/1200x/10/ff/f3/10fff3d7a60635465dae82aedc84a12c.jpg'],
-  ['Work 04', 'https://i.pinimg.com/736x/04/8e/0b/048e0b835a8c4ca6809611d15a4f49c6.jpg'],
-  ['Work 05', 'https://i.pinimg.com/1200x/5c/24/b8/5c24b8f542f53836579d878a233187be.jpg'],
-  ['Work 06', 'https://i.pinimg.com/736x/53/ae/3f/53ae3f7c57c018f43e1b1fb950555d07.jpg'],
+  ['Work 01', 'https://i.pinimg.com/736x/15/63/be/1563bec75f9503fda9661df1ab0d2134.jpg', '/images/hero-01.jpg'],
+  ['Work 02', 'https://i.pinimg.com/736x/23/da/21/23da216833f094eef050b0117b5931bd.jpg', '/images/hero-02.jpg'],
+  ['Work 03', 'https://i.pinimg.com/1200x/10/ff/f3/10fff3d7a60635465dae82aedc84a12c.jpg', '/images/hero-03.jpg'],
+  ['Work 04', 'https://i.pinimg.com/736x/04/8e/0b/048e0b835a8c4ca6809611d15a4f49c6.jpg', '/images/hero-04.jpg'],
+  ['Work 05', 'https://i.pinimg.com/1200x/5c/24/b8/5c24b8f542f53836579d878a233187be.jpg', '/images/hero-05.jpg'],
+  ['Work 06', 'https://i.pinimg.com/736x/53/ae/3f/53ae3f7c57c018f43e1b1fb950555d07.jpg', '/images/hero-06.jpg'],
 ];
 const $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -1250,7 +1250,7 @@ function initThree() {
 
     const loader = new TextureLoader();
     loader.setCrossOrigin('anonymous');
-    cards = WORK.map(([title, src], i) => {
+    cards = WORK.map(([title, src, fallbackSrc], i) => {
       const geo = new PlaneGeometry(1, 1, NX, NY);
       const mat = new ShaderMaterial({vertexShader:vs, fragmentShader:fs, transparent:true, side:DoubleSide,
         uniforms:{map:{value:null}, cover:{value:new Vector2(1, 1)}, aspect:{value:CARD_W / CARD_H}, ready:{value:0}, radius:{value:.018}}});
@@ -1276,13 +1276,26 @@ function initThree() {
         mat.uniforms.ready.value = 1;
       };
 
+      const loadFallbackTexture = () => {
+        if (!fallbackSrc) {
+          mat.uniforms.ready.value = 0;
+          return;
+        }
+        loader.load(
+          fallbackSrc,
+          applyTexture,
+          undefined,
+          () => {
+            mat.uniforms.ready.value = 0;
+          }
+        );
+      };
+
       loader.load(
         getWebGLTextureSrc(src),
         applyTexture,
         undefined,
-        () => {
-          mat.uniforms.ready.value = 0;
-        }
+        loadFallbackTexture
       );
 
       return c;
@@ -1497,42 +1510,42 @@ const routes = {
 
 const routeMetadata = {
   '/': {
-    title: 'Vante — Craft in Motion',
+    title: 'ArtistDev',
     description: 'A studio portfolio where a ribbon of live video work sweeps through space, then lands in a grid.',
     announcer: 'Navigated to Home',
   },
   '/work': {
-    title: 'Vante — Selected Works & Spatial Archive',
+    title: 'ArtistDev — Selected Works & Spatial Archive',
     description: 'Immersive interactive gallery of AI, spatial computing, and WebGL digital products.',
     announcer: 'Navigated to Selected Works',
   },
   '/work/systems': {
-    title: 'Vante — Systems, Websites & GitHub Engineering',
+    title: 'ArtistDev — Systems, Websites & GitHub Engineering',
     description: 'Showcase of 12 production websites, AI platforms, and full-stack software releases.',
     announcer: 'Navigated to Work Systems Showcase',
   },
   '/work/studio': {
-    title: 'Vante — Studio Creative & Brand Archive',
+    title: 'ArtistDev — Studio Creative & Brand Archive',
     description: 'Curated 50-frame visual archive spanning branding, graphics design, content creation, and marketing.',
     announcer: 'Navigated to Work Studio Archive',
   },
   '/work/editorial': {
-    title: 'Vante — Editorial, Tech Presentations & Writing',
+    title: 'ArtistDev — Editorial, Tech Presentations & Writing',
     description: 'Technical slide decks and deep-dive engineering articles.',
     announcer: 'Navigated to Work Editorial Showcase',
   },
   '/credentials': {
-    title: 'Vante — Credentials & Continuous Learning',
+    title: 'ArtistDev — Credentials & Continuous Learning',
     description: 'Comprehensive registry of 35 industry certifications, 10 hackathon accolades, and 75 verified developer badges earned by ARTISTDEV07.',
     announcer: 'Navigated to Credentials & Continuous Learning',
   },
   '/about': {
-    title: 'Vante — Studio & Engineering Philosophy',
+    title: 'ArtistDev — Studio & Engineering Philosophy',
     description: 'The creative engineering practice of ARTISTDEV07 at the intersection of design and systems architecture.',
     announcer: 'Navigated to Studio Philosophy',
   },
   '/contact': {
-    title: 'Vante — Start a Project & Commissions',
+    title: 'ArtistDev — Start a Project & Commissions',
     description: 'Available for high-impact technical and creative commissions worldwide.',
     announcer: 'Navigated to Contact',
   },
@@ -1892,7 +1905,7 @@ function getFooterMarkup() {
     (s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label} ↗</a>`
   ).join('');
   return `
-    <footer id="vante-footer">
+    <footer id="artistdev-footer">
       <div class="footer-top">
         <div class="footer-status">OPEN FOR PROJECTS &amp; ROLES </div>
         <nav class="footer-sitemap" aria-label="Footer Site Map">
@@ -1959,7 +1972,7 @@ function renderHome() {
           <article class="work-card" tabindex="0" role="link" aria-label="View Project FOR HER — AI Health Management Platform">
             <div class="card-inner">
               <div class="card-img-wrap">
-                <img src="https://i.pinimg.com/736x/04/19/f7/0419f78f0a95124ddd6236427385f72e.jpg" alt="FOR HER AI Health Management Platform" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processShader}';" />
+                <img src="https://i.pinimg.com/736x/04/19/f7/0419f78f0a95124ddd6236427385f72e.jpg" alt="FOR HER AI Health Management Platform" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processShader}';" />
               </div>
               <div class="card-top-tag">
                 <span class="card-num">01</span>
@@ -1972,7 +1985,7 @@ function renderHome() {
               <p class="card-desc">A confidential health platform featuring interactive 3D anatomy visualization.</p>
             </div>
             <div class="card-reflection" aria-hidden="true">
-              <img src="https://i.pinimg.com/736x/04/19/f7/0419f78f0a95124ddd6236427385f72e.jpg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processShader}';" />
+              <img src="https://i.pinimg.com/736x/04/19/f7/0419f78f0a95124ddd6236427385f72e.jpg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processShader}';" />
               <div class="reflection-text">FOR HER</div>
             </div>
           </article>
@@ -1981,7 +1994,7 @@ function renderHome() {
           <article class="work-card" tabindex="0" role="link" aria-label="View Project HEIMDALL — Marine Debris Detection System">
             <div class="card-inner">
               <div class="card-img-wrap">
-                <img src="https://i.pinimg.com/1200x/26/49/76/264976d4d06fd114e40c104110e291ec.jpg" alt="HEIMDALL Marine Debris Detection System" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processTerminal}';" />
+                <img src="https://i.pinimg.com/1200x/26/49/76/264976d4d06fd114e40c104110e291ec.jpg" alt="HEIMDALL Marine Debris Detection System" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processTerminal}';" />
               </div>
               <div class="card-top-tag">
                 <span class="card-num">02</span>
@@ -1994,7 +2007,7 @@ function renderHome() {
               <p class="card-desc">Developed for Smart India Hackathon 2026 (Problem Statement SIH26057).</p>
             </div>
             <div class="card-reflection" aria-hidden="true">
-              <img src="https://i.pinimg.com/1200x/26/49/76/264976d4d06fd114e40c104110e291ec.jpg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processTerminal}';" />
+              <img src="https://i.pinimg.com/1200x/26/49/76/264976d4d06fd114e40c104110e291ec.jpg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processTerminal}';" />
               <div class="reflection-text">HEIMDALL</div>
             </div>
           </article>
@@ -2003,7 +2016,7 @@ function renderHome() {
           <article class="work-card" tabindex="0" role="link" aria-label="View Project MediBridge — Telemedicine Network">
             <div class="card-inner">
               <div class="card-img-wrap">
-                <img src="https://i.pinimg.com/1200x/3c/7d/ad/3c7dadf5eca10c4e4c5303df9c10663a.jpg" alt="MediBridge Telemedicine Network" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.homeVisionArch}';" />
+                <img src="https://i.pinimg.com/1200x/3c/7d/ad/3c7dadf5eca10c4e4c5303df9c10663a.jpg" alt="MediBridge Telemedicine Network" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.homeVisionArch}';" />
               </div>
               <div class="card-top-tag">
                 <span class="card-num">03</span>
@@ -2016,7 +2029,7 @@ function renderHome() {
               <p class="card-desc">Connecting rural patients with urban specialist care.</p>
             </div>
             <div class="card-reflection" aria-hidden="true">
-              <img src="https://i.pinimg.com/1200x/3c/7d/ad/3c7dadf5eca10c4e4c5303df9c10663a.jpg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.homeVisionArch}';" />
+              <img src="https://i.pinimg.com/1200x/3c/7d/ad/3c7dadf5eca10c4e4c5303df9c10663a.jpg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.homeVisionArch}';" />
               <div class="reflection-text">MediBridge</div>
             </div>
           </article>
@@ -2025,7 +2038,7 @@ function renderHome() {
           <article class="work-card" tabindex="0" role="link" aria-label="View Project Aris — 3D Medical Assistant">
             <div class="card-inner">
               <div class="card-img-wrap">
-                <img src="https://i.pinimg.com/1200x/89/80/33/89803391bef1af0ff70beb0cfa0a1a01.jpg" alt="Aris 3D Medical Assistant" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryHasrat}';" />
+                <img src="https://i.pinimg.com/1200x/89/80/33/89803391bef1af0ff70beb0cfa0a1a01.jpg" alt="Aris 3D Medical Assistant" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryHasrat}';" />
               </div>
               <div class="card-top-tag">
                 <span class="card-num">04</span>
@@ -2038,7 +2051,7 @@ function renderHome() {
               <p class="card-desc">Multi-lingual AI assistant capable of processing patient health data.</p>
             </div>
             <div class="card-reflection" aria-hidden="true">
-              <img src="https://i.pinimg.com/1200x/89/80/33/89803391bef1af0ff70beb0cfa0a1a01.jpg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryHasrat}';" />
+              <img src="https://i.pinimg.com/1200x/89/80/33/89803391bef1af0ff70beb0cfa0a1a01.jpg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryHasrat}';" />
               <div class="reflection-text">Aris</div>
             </div>
           </article>
@@ -2047,7 +2060,7 @@ function renderHome() {
           <article class="work-card" tabindex="0" role="link" aria-label="View Project KOFEE — Vintage Coffee Studio">
             <div class="card-inner">
               <div class="card-img-wrap">
-                <img src="https://i.pinimg.com/1200x/c4/82/02/c48202aff99e7a6cffc334be779781e0.jpg" alt="KOFEE Vintage Coffee Studio" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryAaram}';" />
+                <img src="https://i.pinimg.com/1200x/c4/82/02/c48202aff99e7a6cffc334be779781e0.jpg" alt="KOFEE Vintage Coffee Studio" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryAaram}';" />
               </div>
               <div class="card-top-tag">
                 <span class="card-num">05</span>
@@ -2060,7 +2073,7 @@ function renderHome() {
               <p class="card-desc">An atmospheric digital storefront crafted with Lenis scroll kinematics and custom GLSL shaders.</p>
             </div>
             <div class="card-reflection" aria-hidden="true">
-              <img src="https://i.pinimg.com/1200x/c4/82/02/c48202aff99e7a6cffc334be779781e0.jpg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryAaram}';" />
+              <img src="https://i.pinimg.com/1200x/c4/82/02/c48202aff99e7a6cffc334be779781e0.jpg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryAaram}';" />
               <div class="reflection-text">KOFEE</div>
             </div>
           </article>
@@ -2069,7 +2082,7 @@ function renderHome() {
           <article class="work-card" tabindex="0" role="link" aria-label="View Project FinSight — Intelligent Financial Telemetry">
             <div class="card-inner">
               <div class="card-img-wrap">
-                <img src="https://i.pinimg.com/736x/4d/98/93/4d989319d33f6eeb5e840e2458293053.jpg" alt="FinSight Intelligent Financial Telemetry" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryKaalvansh}';" />
+                <img src="https://i.pinimg.com/736x/4d/98/93/4d989319d33f6eeb5e840e2458293053.jpg" alt="FinSight Intelligent Financial Telemetry" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryKaalvansh}';" />
               </div>
               <div class="card-top-tag">
                 <span class="card-num">06</span>
@@ -2082,7 +2095,7 @@ function renderHome() {
               <p class="card-desc">Real-time financial analytics dashboard powered by D3.js visualizations and Gemini insights.</p>
             </div>
             <div class="card-reflection" aria-hidden="true">
-              <img src="https://i.pinimg.com/736x/4d/98/93/4d989319d33f6eeb5e840e2458293053.jpg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryKaalvansh}';" />
+              <img src="https://i.pinimg.com/736x/4d/98/93/4d989319d33f6eeb5e840e2458293053.jpg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryKaalvansh}';" />
               <div class="reflection-text">FinSight</div>
             </div>
           </article>
@@ -2149,6 +2162,8 @@ function renderHome() {
               id="vision-aperture-img"
               loading="lazy"
               decoding="async"
+              referrerpolicy="no-referrer"
+              onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.homeVisionArch}';"
             />
           </div>
           <div class="vision-crosshair-grid" aria-hidden="true"></div>
@@ -2288,6 +2303,7 @@ function getCylinderFramesHtml() {
         class="cylinder-img"
         loading="eager"
         decoding="sync"
+        referrerpolicy="no-referrer"
         onerror="this.onerror=null;this.src='${item.fallbackImage}';"
       />
     </article>
@@ -2382,7 +2398,7 @@ function renderWork() {
             <article class="work-card" tabindex="0" role="link" aria-label="View Project FOR HER — AI Health Management Platform">
               <div class="card-inner">
                 <div class="card-img-wrap">
-                  <img src="https://i.pinimg.com/736x/04/19/f7/0419f78f0a95124ddd6236427385f72e.jpg" alt="FOR HER AI Health Management Platform" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processShader}';" />
+                  <img src="https://i.pinimg.com/736x/04/19/f7/0419f78f0a95124ddd6236427385f72e.jpg" alt="FOR HER AI Health Management Platform" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processShader}';" />
                 </div>
                 <div class="card-top-tag">
                   <span class="card-num">01</span>
@@ -2395,7 +2411,7 @@ function renderWork() {
                 <p class="card-desc">A confidential health platform featuring interactive 3D anatomy visualization.</p>
               </div>
               <div class="card-reflection" aria-hidden="true">
-                <img src="https://i.pinimg.com/736x/04/19/f7/0419f78f0a95124ddd6236427385f72e.jpg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processShader}';" />
+                <img src="https://i.pinimg.com/736x/04/19/f7/0419f78f0a95124ddd6236427385f72e.jpg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processShader}';" />
                 <div class="reflection-text">FOR HER</div>
               </div>
             </article>
@@ -2404,7 +2420,7 @@ function renderWork() {
             <article class="work-card" tabindex="0" role="link" aria-label="View Project HEIMDALL — Marine Debris Detection System">
               <div class="card-inner">
                 <div class="card-img-wrap">
-                  <img src="https://i.pinimg.com/1200x/26/49/76/264976d4d06fd114e40c104110e291ec.jpg" alt="HEIMDALL Marine Debris Detection System" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processTerminal}';" />
+                  <img src="https://i.pinimg.com/1200x/26/49/76/264976d4d06fd114e40c104110e291ec.jpg" alt="HEIMDALL Marine Debris Detection System" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processTerminal}';" />
                 </div>
                 <div class="card-top-tag">
                   <span class="card-num">02</span>
@@ -2417,7 +2433,7 @@ function renderWork() {
                 <p class="card-desc">Developed for Smart India Hackathon 2026 (Problem Statement SIH26057).</p>
               </div>
               <div class="card-reflection" aria-hidden="true">
-                <img src="https://i.pinimg.com/1200x/26/49/76/264976d4d06fd114e40c104110e291ec.jpg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processTerminal}';" />
+                <img src="https://i.pinimg.com/1200x/26/49/76/264976d4d06fd114e40c104110e291ec.jpg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processTerminal}';" />
                 <div class="reflection-text">HEIMDALL</div>
               </div>
             </article>
@@ -2426,7 +2442,7 @@ function renderWork() {
             <article class="work-card" tabindex="0" role="link" aria-label="View Project MediBridge — Telemedicine Network">
               <div class="card-inner">
                 <div class="card-img-wrap">
-                  <img src="https://i.pinimg.com/1200x/3c/7d/ad/3c7dadf5eca10c4e4c5303df9c10663a.jpg" alt="MediBridge Telemedicine Network" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.homeVisionArch}';" />
+                  <img src="https://i.pinimg.com/1200x/3c/7d/ad/3c7dadf5eca10c4e4c5303df9c10663a.jpg" alt="MediBridge Telemedicine Network" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.homeVisionArch}';" />
                 </div>
                 <div class="card-top-tag">
                   <span class="card-num">03</span>
@@ -2439,7 +2455,7 @@ function renderWork() {
                 <p class="card-desc">Connecting rural patients with urban specialist care.</p>
               </div>
               <div class="card-reflection" aria-hidden="true">
-                <img src="https://i.pinimg.com/1200x/3c/7d/ad/3c7dadf5eca10c4e4c5303df9c10663a.jpg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.homeVisionArch}';" />
+                <img src="https://i.pinimg.com/1200x/3c/7d/ad/3c7dadf5eca10c4e4c5303df9c10663a.jpg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.homeVisionArch}';" />
                 <div class="reflection-text">MediBridge</div>
               </div>
             </article>
@@ -2448,7 +2464,7 @@ function renderWork() {
             <article class="work-card" tabindex="0" role="link" aria-label="View Project Aris — 3D Medical Assistant">
               <div class="card-inner">
                 <div class="card-img-wrap">
-                  <img src="https://i.pinimg.com/1200x/89/80/33/89803391bef1af0ff70beb0cfa0a1a01.jpg" alt="Aris 3D Medical Assistant" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryHasrat}';" />
+                  <img src="https://i.pinimg.com/1200x/89/80/33/89803391bef1af0ff70beb0cfa0a1a01.jpg" alt="Aris 3D Medical Assistant" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryHasrat}';" />
                 </div>
                 <div class="card-top-tag">
                   <span class="card-num">04</span>
@@ -2461,7 +2477,7 @@ function renderWork() {
                 <p class="card-desc">Multi-lingual AI assistant capable of processing patient health data.</p>
               </div>
               <div class="card-reflection" aria-hidden="true">
-                <img src="https://i.pinimg.com/1200x/89/80/33/89803391bef1af0ff70beb0cfa0a1a01.jpg" alt="" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryHasrat}';" />
+                <img src="https://i.pinimg.com/1200x/89/80/33/89803391bef1af0ff70beb0cfa0a1a01.jpg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryHasrat}';" />
                 <div class="reflection-text">Aris</div>
               </div>
             </article>
@@ -2970,6 +2986,7 @@ function renderWorkEditorial() {
             alt="${deck.title}"
             loading="lazy"
             decoding="async"
+            referrerpolicy="no-referrer"
             onerror="this.onerror=null;this.src='${deck.fallback}';"
           />
         </div>
@@ -3351,6 +3368,7 @@ function renderAbout() {
             alt="Yogesh Sharma — Founder of AIVERSEUI & Creative Developer"
             loading="eager"
             decoding="async"
+            referrerpolicy="no-referrer"
             onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.homeVisionArch}';"
           />
         </div>
@@ -3650,7 +3668,7 @@ function renderAbout() {
           </div>
           <div class="canvas-deck-slot">
             <article class="canvas-card" tabindex="0" role="group" aria-label="01 Ideation — Wireframes and System Architecture" style="z-index: 1; transform: translate3d(0, 0vh, 0) scale(1) rotateZ(0deg);">
-              <img src="https://i.pinimg.com/736x/7e/5d/dd/7e5ddd778771cef17139a7ef58ac88dd.jpg" alt="Wireframes and system architecture sketches" class="canvas-card-img" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processSketch}';" />
+              <img src="https://i.pinimg.com/736x/7e/5d/dd/7e5ddd778771cef17139a7ef58ac88dd.jpg" alt="Wireframes and system architecture sketches" class="canvas-card-img" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processSketch}';" />
               <div class="canvas-card-vignette" aria-hidden="true"></div>
               <div class="canvas-card-label">01 / IDEATION</div>
               <div class="canvas-card-footer">
@@ -3659,7 +3677,7 @@ function renderAbout() {
             </article>
 
             <article class="canvas-card" tabindex="0" role="group" aria-label="02 Logic — Algorithms and Backend Data Flow" style="z-index: 2; transform: translate3d(0, 120vh, 0) scale(1) rotateZ(4.5deg);">
-              <img src="https://i.pinimg.com/1200x/5e/43/51/5e4351777fb86ea60c4e5bacd63fdffc.jpg" alt="Algorithms and backend data flow engineering" class="canvas-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processTerminal}';" />
+              <img src="https://i.pinimg.com/1200x/5e/43/51/5e4351777fb86ea60c4e5bacd63fdffc.jpg" alt="Algorithms and backend data flow engineering" class="canvas-card-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processTerminal}';" />
               <div class="canvas-card-vignette" aria-hidden="true"></div>
               <div class="canvas-card-label">02 / LOGIC</div>
               <div class="canvas-card-footer">
@@ -3668,7 +3686,7 @@ function renderAbout() {
             </article>
 
             <article class="canvas-card" tabindex="0" role="group" aria-label="03 Interface — UI/UX and Component Design" style="z-index: 3; transform: translate3d(0, 120vh, 0) scale(1) rotateZ(-4.5deg);">
-              <img src="https://i.pinimg.com/1200x/9c/c3/f0/9cc3f074112ff4af85061df6146c9c41.jpg" alt="UI/UX and architectural component systems" class="canvas-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.homeVisionArch}';" />
+              <img src="https://i.pinimg.com/1200x/9c/c3/f0/9cc3f074112ff4af85061df6146c9c41.jpg" alt="UI/UX and architectural component systems" class="canvas-card-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.homeVisionArch}';" />
               <div class="canvas-card-vignette" aria-hidden="true"></div>
               <div class="canvas-card-label">03 / INTERFACE</div>
               <div class="canvas-card-footer">
@@ -3677,7 +3695,7 @@ function renderAbout() {
             </article>
 
             <article class="canvas-card" tabindex="0" role="group" aria-label="04 Motion — WebGL and Scroll Physics" style="z-index: 4; transform: translate3d(0, 120vh, 0) scale(1) rotateZ(4.5deg);">
-              <img src="https://i.pinimg.com/736x/8a/2e/fa/8a2efa90c30b42de90da228b7c5d2641.jpg" alt="WebGL refraction shaders and scroll physics" class="canvas-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processShader}';" />
+              <img src="https://i.pinimg.com/736x/8a/2e/fa/8a2efa90c30b42de90da228b7c5d2641.jpg" alt="WebGL refraction shaders and scroll physics" class="canvas-card-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.processShader}';" />
               <div class="canvas-card-vignette" aria-hidden="true"></div>
               <div class="canvas-card-label">04 / MOTION</div>
               <div class="canvas-card-footer">
@@ -3686,7 +3704,7 @@ function renderAbout() {
             </article>
 
             <article class="canvas-card" tabindex="0" role="group" aria-label="05 Deployment — CI/CD and Production Build" style="z-index: 5; transform: translate3d(0, 120vh, 0) scale(1) rotateZ(-4.5deg);">
-              <img src="https://i.pinimg.com/736x/80/f6/53/80f653a7ae7b5a62d8b21d67c6872bff.jpg" alt="CI/CD and production release craftsmanship" class="canvas-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryKaalvansh}';" />
+              <img src="https://i.pinimg.com/736x/80/f6/53/80f653a7ae7b5a62d8b21d67c6872bff.jpg" alt="CI/CD and production release craftsmanship" class="canvas-card-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryKaalvansh}';" />
               <div class="canvas-card-vignette" aria-hidden="true"></div>
               <div class="canvas-card-label">05 / DEPLOYMENT</div>
               <div class="canvas-card-footer">
@@ -3695,7 +3713,7 @@ function renderAbout() {
             </article>
 
             <article class="canvas-card" tabindex="0" role="group" aria-label="06 Ecosystem — Developer Communities and Open Source" style="z-index: 6; transform: translate3d(0, 120vh, 0) scale(1) rotateZ(4.5deg);">
-              <img src="https://i.pinimg.com/736x/3a/0e/e5/3a0ee59a1f2bf5a56da908c8d03bdd72.jpg" alt="Developer communities and collaborative engineering ecosystem" class="canvas-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryHipHop}';" />
+              <img src="https://i.pinimg.com/736x/3a/0e/e5/3a0ee59a1f2bf5a56da908c8d03bdd72.jpg" alt="Developer communities and collaborative engineering ecosystem" class="canvas-card-img" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${EXTENSION_ASSETS.artistryHipHop}';" />
               <div class="canvas-card-vignette" aria-hidden="true"></div>
               <div class="canvas-card-label">06 / ECOSYSTEM</div>
               <div class="canvas-card-footer">
@@ -3721,40 +3739,45 @@ function renderAbout() {
                 identity: 'Decentralized Intelligence',
                 title: 'NEXORA',
                 desc: 'A decentralized intelligence network connecting autonomous systems through adaptive protocols.',
-                image: 'https://i.pinimg.com/736x/cd/2c/d2/cd2cd2a0c7ef9a15370a99a99cd03ddd.jpg'
+                image: 'https://i.pinimg.com/736x/cd/2c/d2/cd2cd2a0c7ef9a15370a99a99cd03ddd.jpg',
+                fallback: EXTENSION_ASSETS.techNexora
               },
               {
                 num: '02',
                 identity: 'Human–AI Interface',
                 title: 'SYNAPSE-X',
                 desc: 'A next-generation human–AI interface designed for seamless cognitive collaboration.',
-                image: 'https://i.pinimg.com/736x/ab/66/49/ab6649ab299ef260b6c9bd9129d9a01c.jpg'
+                image: 'https://i.pinimg.com/736x/ab/66/49/ab6649ab299ef260b6c9bd9129d9a01c.jpg',
+                fallback: EXTENSION_ASSETS.techSynapseX
               },
               {
                 num: '03',
                 identity: 'Autonomous Infrastructure',
                 title: 'ORBITAL',
                 desc: 'An autonomous infrastructure framework for coordinating intelligent systems across connected environments.',
-                image: 'https://i.pinimg.com/736x/98/d2/cc/98d2cc6c9d54ef7f56b56dd0042168f7.jpg'
+                image: 'https://i.pinimg.com/736x/98/d2/cc/98d2cc6c9d54ef7f56b56dd0042168f7.jpg',
+                fallback: EXTENSION_ASSETS.techOrbital
               },
               {
                 num: '04',
                 identity: 'Predictive Simulation',
                 title: 'CHRONOVA',
                 desc: 'A predictive simulation engine exploring future scenarios through real-time digital twins.',
-                image: 'https://i.pinimg.com/736x/64/18/3f/64183f990f9920e1e1ca6a39e4c2da96.jpg'
+                image: 'https://i.pinimg.com/736x/64/18/3f/64183f990f9920e1e1ca6a39e4c2da96.jpg',
+                fallback: EXTENSION_ASSETS.techChronova
               },
               {
                 num: '05',
                 identity: 'Spatial Computing',
                 title: 'AETHER',
                 desc: 'A spatial computing ecosystem merging extended reality, ambient intelligence, and interactive environments.',
-                image: 'https://i.pinimg.com/736x/5e/64/72/5e6472c73efc766b6a9886c29ba55b30.jpg'
+                image: 'https://i.pinimg.com/736x/5e/64/72/5e6472c73efc766b6a9886c29ba55b30.jpg',
+                fallback: EXTENSION_ASSETS.techAether
               }
             ].map(
               (project) => `
             <article class="artistry-frame" tabindex="0" role="group" aria-label="${project.num}. ${project.title} — ${project.identity}">
-              <img src="${project.image}" alt="${project.title} — ${project.identity}" loading="lazy" decoding="async" />
+              <img src="${project.image}" alt="${project.title} — ${project.identity}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${project.fallback}';" />
               <div class="artistry-overlay">
                 <span class="artistry-tag">${project.num} · ${project.identity}</span>
                 <h3 class="artistry-title">${project.title}</h3>
@@ -5597,7 +5620,7 @@ function loop(time) {
 }
 
 // Global uncaught route/runtime fallback hook
-window.__vanteAuditTriggerError = (msg = 'Simulated route failure') => {
+window.__artistdevAuditTriggerError = (msg = 'Simulated route failure') => {
   renderErrorFallback(new Error(msg), currentPath, false);
 };
 

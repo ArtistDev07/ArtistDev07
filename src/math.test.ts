@@ -234,15 +234,15 @@ test('isMagneticEnabled respects 768px breakpoint', () => {
 
 test('getRouteMetadata returns accurate SEO title, description, and announcer text', () => {
   const home = getRouteMetadata('/');
-  assert.ok(home.title.includes('Craft in Motion'));
+  assert.equal(home.title, 'ArtistDev');
   assert.equal(home.announcerText, 'Navigated to Home');
 
   const work = getRouteMetadata('/work');
-  assert.ok(work.title.includes('Selected Works'));
+  assert.ok(work.title.includes('ArtistDev — Selected Works'));
   assert.equal(work.announcerText, 'Navigated to Selected Works');
 
   const about = getRouteMetadata('/about');
-  assert.ok(about.title.includes('Studio & Engineering Philosophy'));
+  assert.ok(about.title.includes('ArtistDev — Studio & Engineering Philosophy'));
   assert.equal(about.announcerText, 'Navigated to Studio Philosophy');
 });
 

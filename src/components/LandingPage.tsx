@@ -265,6 +265,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, className 
                 alt={`${selectedWork.title} preview`}
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = EXTENSION_ASSETS.homeVisionArch;
+                }}
               />
             </div>
             <div className="p-6 md:p-8 space-y-4">

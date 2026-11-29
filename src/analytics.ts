@@ -114,7 +114,7 @@ class PortfolioAnalytics {
 
     // Dispatch custom DOM event for potential listeners or integrations
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('vante:analytics', { detail: event }));
+      window.dispatchEvent(new CustomEvent('artistdev:analytics', { detail: event }));
     }
   }
 

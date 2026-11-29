@@ -1,5 +1,5 @@
 /**
- * Pure calculation functions for Vante scroll portfolio hero.
+ * Pure calculation functions for ArtistDev scroll portfolio hero.
  */
 
 export const clamp = (x: number, a = 0, b = 1): number => Math.min(b, Math.max(a, x));
@@ -118,26 +118,26 @@ export const getRouteMetadata = (path: string): { title: string; description: st
   switch (clean) {
     case '/work':
       return {
-        title: 'Vante — Selected Works & Spatial Archive',
+        title: 'ArtistDev — Selected Works & Spatial Archive',
         description: 'Immersive interactive gallery of AI, spatial computing, and WebGL digital products.',
         announcerText: 'Navigated to Selected Works',
       };
     case '/about':
       return {
-        title: 'Vante — Studio & Engineering Philosophy',
+        title: 'ArtistDev — Studio & Engineering Philosophy',
         description: 'The creative engineering practice of ARTISTDEV07 at the intersection of design and systems architecture.',
         announcerText: 'Navigated to Studio Philosophy',
       };
     case '/contact':
       return {
-        title: 'Vante — Start a Project & Commissions',
+        title: 'ArtistDev — Start a Project & Commissions',
         description: 'Available for high-impact technical and creative commissions worldwide.',
         announcerText: 'Navigated to Contact Drawer',
       };
     case '/':
     default:
       return {
-        title: 'Vante — Craft in Motion',
+        title: 'ArtistDev',
         description: 'A studio portfolio where a ribbon of live video work sweeps through space, then lands in a grid.',
         announcerText: 'Navigated to Home',
       };
