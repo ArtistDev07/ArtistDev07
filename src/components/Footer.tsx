@@ -32,9 +32,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, className = '' }) =>
       </div>
       <div className="footer-center">
         <a
-          href="mailto:yogeshsharma9425903357@gmail.com"
-          className="magnetic-btn mailto-btn"
-          aria-label="Send email to ARTISTDEV07"
+          href="/contact"
+          className="magnetic-btn"
+          aria-label="Let's Talk — Navigate to Contact"
+          onClick={(e) => handleNav(e, '/contact')}
         >
           <span className="magnetic-text">LET'S TALK</span>
         </a>

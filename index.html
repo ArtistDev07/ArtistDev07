@@ -96,10 +96,8 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 #glow{position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(rgba(244,241,234,.1),rgba(244,241,234,0))}
 #cross{position:absolute;left:32px;right:32px;top:37.5%;height:1px;background:var(--line)}
 #cross i{position:absolute;left:50%;top:-.62em;margin-left:-.3em;font:400 13px 'IBM Plex Mono',monospace;color:var(--mid);background:var(--bg);padding:0 .3em;line-height:1.2}
-.bot{position:absolute;left:32px;right:32px;bottom:26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;font-size:12.5px;line-height:1.35;pointer-events:none}
+.bot{position:absolute;left:32px;right:32px;bottom:26px;display:grid;grid-template-columns:1fr auto;align-items:end;font-size:12.5px;line-height:1.35;pointer-events:none}
 .bot p{color:var(--ink);max-width:21em}
-.bot .mid{font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em}
-.bot .mid s{text-decoration:none;color:var(--mid);margin:0 .9em}
 .bot .r{justify-self:end;display:flex;gap:12px;align-items:center;font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em}
 .bot .r:after{content:"";width:22px;height:1px;background:var(--ink)}
 #rule{position:absolute;left:3.5vw;right:3.5vw;top:50%;height:1px;background:var(--line);transform-origin:left;transform:scaleX(0)}
@@ -110,7 +108,6 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 .sec-header-sticky{position:absolute;top:92px;left:40px;right:40px;display:flex;justify-content:space-between;align-items:center;z-index:20;pointer-events:none}
 .sec-header-sticky .sec-label{margin:0;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--mid);text-transform:uppercase}
 .horizontal-indicator{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);display:flex;align-items:center;gap:14px}
-.horizontal-counter{color:var(--ink);font-weight:500}
 .horizontal-progress-bar{width:68px;height:1px;background:var(--line);position:relative;overflow:hidden}
 .horizontal-progress-fill{position:absolute;top:0;left:0;height:100%;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(0);will-change:transform}
 .horizontal-track{display:flex;align-items:center;padding:0 10vw;gap:15vw;width:max-content;will-change:transform;perspective:1000px}
@@ -145,7 +142,7 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 .manifesto-wrap{max-width:1160px;margin:0 auto}
 .manifesto-text{font-family:'Inter Tight',system-ui,sans-serif;font-weight:500;font-size:clamp(30px,4vw,70px);line-height:1.15;letter-spacing:-.03em;color:var(--bg)}
 .word-mask{overflow:hidden;display:inline-block;vertical-align:top;margin-right:.28em}
-.word{transform:translateY(110%);opacity:0;transform-origin:bottom left;display:inline-block;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .6s cubic-bezier(.16,1,.3,1);will-change:transform,opacity}
+.word{transform:translateY(110%);opacity:0;transform-origin:bottom left;display:inline-block;will-change:transform,opacity}
 
 /* Work Route: Redesigned Staggered Parallax Gallery */
 .work-page{padding-top:16vh;min-height:100vh;min-height:100svh}
@@ -266,12 +263,7 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 
 /* Contact Page (/contact) */
 .contact-page{min-height:100vh;min-height:100svh;background:var(--bg);color:var(--ink);position:relative;display:flex;flex-direction:column;overflow-x:clip}
-.contact-telemetry{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16vh 4vw 3vh;border-bottom:1px solid var(--line);font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
-.contact-clock{color:var(--ink)}
-.contact-status-pill{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
-.contact-pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--ink);display:inline-block;animation:contactStatusPulse 1.8s ease-in-out infinite}
-@keyframes contactStatusPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
-.contact-headline-wrap{padding:6vh 4vw;border-bottom:1px solid var(--line)}
+.contact-headline-wrap{padding:16vh 4vw 6vh;border-bottom:1px solid var(--line)}
 .contact-display-title{font:500 clamp(42px,7.2vw,124px) 'Inter Tight',system-ui,sans-serif;line-height:.96;letter-spacing:-.05em;color:var(--ink);margin:0;outline:none}
 .contact-title-mask{display:block;overflow:hidden}
 .contact-title-line{display:block;transform:translateY(110%);transition:transform .9s cubic-bezier(.16,1,.3,1);will-change:transform}
@@ -281,7 +273,6 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 
 .contact-workspace{display:grid;grid-template-columns:1.35fr 1fr;flex:1;border-bottom:1px solid var(--line)}
 .contact-composer{padding:5vh 4vw 6vh;position:relative;display:flex;flex-direction:column}
-.contact-scope-head{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-transform:uppercase;margin-bottom:18px}
 .contact-scope-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:4.5vh}
 .contact-scope-pill{padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s,transform .18s cubic-bezier(.16,1,.3,1)}
 .contact-scope-pill:hover{border-color:var(--ink)}
@@ -338,17 +329,11 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 .contact-social-row:hover .contact-social-name,.contact-social-row:focus-visible .contact-social-name{color:var(--bg);transform:translateX(10px)}
 .contact-social-row:hover .contact-social-arrow,.contact-social-row:focus-visible .contact-social-arrow{color:var(--bg);transform:rotate(45deg)}
 
-.contact-location-block{padding:3.5vh 3vw;display:flex;flex-direction:column;gap:14px;margin-top:auto}
-.contact-coords{font:400 11px/1.6 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-transform:uppercase}
-.contact-direct-mail{font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--ink);text-decoration:none;width:fit-content;border-bottom:1px solid var(--line);padding-bottom:4px;transition:border-color .2s}
-.contact-direct-mail:hover,.contact-direct-mail:focus-visible{border-color:var(--ink)}
-.contact-direct-mail:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-
 /* Section A: Interactive Timeline (/about) */
 #about-timeline{position:relative;width:100%;margin-top:12vh;overflow-x:clip}
 .timeline-container{position:relative;min-height:200vh;max-width:1200px;margin:0 auto;padding:10vh 24px}
 .timeline-rail{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);transform:translateX(-50%)}
-.timeline-progress-line{position:absolute;left:50%;top:0;width:2px;height:0%;background:var(--ink);transform:translateX(-50%);will-change:height;transition:height .05s linear}
+.timeline-progress-line{position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--ink);transform:translateX(-50%) scaleY(0);transform-origin:top center;will-change:transform}
 .timeline-item{position:relative;margin-bottom:28vh;width:44%}
 .timeline-item.item-left{margin-right:auto;text-align:right;transform:translateX(-50px);opacity:0;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .8s ease}
 .timeline-item.item-right{margin-left:auto;text-align:left;transform:translateX(50px);opacity:0;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .8s ease}
@@ -393,7 +378,6 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 /* Section: Community Partners & Collaborations (<section id="community-partners">) */
 #community-partners{padding:15vh 4vw;background:var(--bg);position:relative;border-top:1px solid var(--line)}
 .partners-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6vh;border-bottom:1px solid var(--line);padding-bottom:18px}
-.partners-header-sub{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-transform:uppercase}
 .partners-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5vw;width:100%}
 .partner-card{aspect-ratio:1/2.2;background:#ffffff;color:#000000;border-radius:0!important;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;outline:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.12),0 12px 32px rgba(0,0,0,0.35);transform-origin:bottom;opacity:0;transform:translateY(10vh) scaleY(0.8);transition:opacity 0.8s cubic-bezier(.16,1,.3,1),transform 0.8s cubic-bezier(.16,1,.3,1),box-shadow 0.3s cubic-bezier(.16,1,.3,1);will-change:transform,opacity,box-shadow}
 .partner-card:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
@@ -432,14 +416,10 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 /* Work Page Hero Header & Named 4x2 Capability Map (/work) */
 .work-kinetic-page .sec-label{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-transform:uppercase}
 .work-hero-header{padding:18vh 4vw 6vh;border-bottom:1px solid var(--line);background:var(--bg);width:100%}
-.work-hero-eyebrow{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-transform:uppercase;margin-bottom:2vh}
 .work-hero-title{font:500 clamp(42px,7.2vw,124px)/0.95 'Inter Tight',system-ui,sans-serif;letter-spacing:-.05em;color:var(--ink);margin:0;outline:none;text-transform:uppercase}
-.capability-header-bar{padding:4vh 4vw 2.5vh;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--bg)}
-.capability-header-tag{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-transform:uppercase}
-#cap-gesture-status{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-transform:uppercase;font-variant-numeric:tabular-nums}
 
 /* Capability Matrix: 4x2 3D Architectural Monolith Blades (/work) */
-#capability-map{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);perspective:1400px;margin-top:0;width:100%}
+#capability-map{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);perspective:1400px;margin-top:3.5vh;width:100%}
 .cap-blade{border-radius:0;background:var(--bg);min-height:290px;padding:3vh 2vw;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transform-style:preserve-3d;cursor:pointer;user-select:none;touch-action:pan-y;outline:none;opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),clip-path .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);will-change:transform,opacity,clip-path}
 .cap-blade.is-revealed{opacity:1;clip-path:inset(0% 0 0 0);transform:translateY(0)}
 .cap-blade.is-interactive{transition-delay:0ms!important}
@@ -628,7 +608,6 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
 /* Home Page Extension: Architectural Aperture & Kinetic Typography (<section id="home-vision">) */
 #home-vision{width:100%;min-height:110vh;min-height:110svh;background:var(--bg);color:var(--ink);padding:14vh 4vw;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;z-index:10}
 .vision-telemetry-header{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-bottom:3vh;border-bottom:1px solid var(--line);font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-transform:uppercase}
-#vision-telemetry{color:var(--ink);font-variant-numeric:tabular-nums}
 .vision-stage{display:flex;flex-direction:column;gap:2.5vh;margin:8vh 0}
 .vision-line-top,.vision-line-bot{font-family:'Inter Tight',system-ui,sans-serif;font-weight:500;font-size:clamp(44px,8.2vw,136px);line-height:.95;letter-spacing:-.05em;color:var(--ink);will-change:transform;margin:0}
 .vision-line-top{text-align:left}
@@ -665,7 +644,6 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
 .canvas-stage{position:sticky;top:0;height:100vh;height:100svh;width:100vw;overflow:hidden;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 4vw;gap:2vw}
 .canvas-left-label{justify-self:start;text-align:left;z-index:15}
 .canvas-right-label{justify-self:end;text-align:right;z-index:15}
-.canvas-eyebrow{font:400 10px/1.4 'IBM Plex Mono',monospace;color:var(--mid);letter-spacing:.08em;margin-bottom:1vh;text-transform:uppercase;display:block}
 .canvas-split-title{font:500 clamp(28px,3.6vw,64px)/.95 'Inter Tight',system-ui,sans-serif;letter-spacing:-.04em;color:var(--ink);margin:0;white-space:nowrap}
 .canvas-deck-slot{position:relative;width:min(35vw,calc(78vh * 0.75));aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
 .canvas-card{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;border:1px solid var(--line);background:#121214;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.5);will-change:transform,filter;transform-origin:center center;outline:none}
@@ -680,7 +658,6 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
 /* About Page Extension: Creative Outlets — Poetry & Audio (<section id="about-artistry">) */
 #about-artistry{width:100vw;margin-left:calc(-50vw + 50%);height:300vh;position:relative;background:var(--bg);border-top:1px solid var(--line)}
 .artistry-sticky{position:sticky;top:0;height:100vh;height:100svh;width:100vw;overflow:hidden;display:flex;align-items:center}
-.artistry-header{position:absolute;top:96px;left:4vw;z-index:15;font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mid);text-transform:uppercase}
 .artistry-track{display:flex;align-items:center;gap:10vw;padding:0 25vw;width:max-content;will-change:transform}
 .artistry-frame{width:50vw;min-width:320px;aspect-ratio:16/9;position:relative;flex-shrink:0;overflow:hidden;border:1px solid var(--line);background:#121214;filter:grayscale(80%);transform:scale(0.85);transform-origin:center center;will-change:transform,filter;outline:none}
 .artistry-frame:focus-visible{outline:2px solid var(--ink);outline-offset:6px;filter:grayscale(0%)!important;transform:scale(1)!important}
@@ -714,7 +691,7 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
   .nav-links{display:none}
   .acts .contact-btn{display:none}
   .hamburger-btn{display:flex}
-  .bot{left:18px;right:18px;bottom:18px;grid-template-columns:1fr auto}.bot .mid{display:none}
+  .bot{left:18px;right:18px;bottom:18px;grid-template-columns:1fr auto}
   .bot p{max-width:17em;font-size:11px}
   
   #index{height:420vh}
@@ -726,11 +703,9 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
   .card-reflection .reflection-text{bottom:-4vw;left:-1vw;font-size:clamp(30px,7.5vw,52px)}
   .card-desc{max-width:76vw;font-size:11.5px}
   
-  .contact-telemetry{padding:96px 20px 20px}
-  .contact-headline-wrap{padding:32px 20px}
+  .contact-headline-wrap{padding:104px 20px 32px}
   .contact-composer{padding:32px 20px}
   .contact-social-row{padding:22px 20px}
-  .contact-location-block{padding:28px 20px}
 
   .gallery-grid{grid-template-columns:1fr;gap:6vh;padding:4vh 18px 12vh}
   .gallery-card.span-7,.gallery-card.span-5,.gallery-card.span-6-neg,.gallery-card.span-6-pos{grid-column:span 1;margin-top:0}
@@ -791,7 +766,6 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
 
   #about-artistry{height:auto;padding:8vh 0 6vh}
   .artistry-sticky{position:relative;height:auto;display:block}
-  .artistry-header{position:relative;top:auto;left:auto;padding:0 20px 24px}
   .artistry-track{display:flex;flex-direction:column;gap:24px;padding:0 20px;width:100%;transform:none!important}
   .artistry-frame{width:100%;min-width:0;transform:none!important;filter:grayscale(0%)!important}
   .artistry-overlay{opacity:1!important}
@@ -866,7 +840,6 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
   .artistry-track,.artistry-frame{transform:none!important;filter:none!important}
   .artistry-overlay{opacity:1!important}
   .contact-title-line{transform:none!important;transition:none!important}
-  .contact-pulse-dot{animation:none!important}
   .contact-submit-btn{transform:none!important}
   .field-wrap::after{transition:none!important}
   .marquee-scroller{animation:none!important}
@@ -890,7 +863,7 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
 }
 
 @media (max-width:767px){
-  #capability-map{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:3vw;padding:2vh 4vw 4vh;scrollbar-width:none;background:var(--bg);perspective:none}
+  #capability-map{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;gap:3vw;margin-top:0;padding:3vh 4vw 4vh;scrollbar-width:none;background:var(--bg);perspective:none}
   #capability-map::-webkit-scrollbar{display:none}
   .cap-blade{flex:0 0 80vw;scroll-snap-align:center;border:1px solid var(--line);min-height:260px;padding:26px 22px;touch-action:pan-x pan-y}
 }
@@ -908,7 +881,6 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
 
 @media (max-width:639px){
   .work-hero-header{padding:14vh 20px 4vh}
-  .capability-header-bar{padding:3.5vh 20px 2vh}
   .pillars-grid{grid-template-columns:1fr}
   .approach-pipeline{grid-template-columns:repeat(2,1fr)}
   .principles-grid{grid-template-columns:1fr}
@@ -947,7 +919,6 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
         </form>
       </div>
       <div class="drawer-footer">
-        <div>DIRECT EMAIL: <a href="mailto:yogeshsharma9425903357@gmail.com">yogeshsharma9425903357@gmail.com</a></div>
         <div>AVAILABILITY: OPEN FOR PROJECTS &amp; ROLES</div>
       </div>
     </div>
@@ -1048,7 +1019,6 @@ import {
   calcPartnerStaggerDelay,
   calcVisionApertureMotion,
   calcCanvasCardTransform,
-  calcCanvasActiveLayer,
   calcArtistryTrackTranslate,
   calcArtistryFrameFocus,
   calcHorizontalFocusScrollTarget,
@@ -1057,7 +1027,6 @@ import {
   canTransition,
   resolveRouteKey,
   getWebGLTextureSrc,
-  formatISTClock,
   generateContactRefCode,
   calcContactMagneticOffset,
   validateContactBrief,
@@ -1069,7 +1038,6 @@ import {
   calcCapabilityBladeTilt,
   calcCapabilityDragPhysics,
   calcCapabilityMobileDeckState,
-  calcHorizontalCounterState,
   formatCertificateId,
   hasValidCertImageSrc,
   PROTECTED_IMAGE_CONTAINER_SELECTOR,
@@ -1425,70 +1393,291 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-/* ---------- LENIS SMOOTH SCROLL & DYNAMIC HEADER ---------- */
+/* ---------- LENIS SMOOTH SCROLL, LAYOUT CACHE & DYNAMIC HEADER ---------- */
 let lenis = null;
 let lastScroll = 0;
+let currentScrollY = 0;
 let scrollVelocity = 0;
+let scrollDirty = true;
+let pointerDirty = true;
+let prevHadVelocity = false;
+let cachedViewportW = window.innerWidth;
+let cachedViewportH = window.innerHeight;
+let layoutResizeObserver = null;
 const topHeader = document.querySelector('.top');
 
-function initLenis() {
-  if (prefersReducedMotion) return; // Fall back to native scrolling for users with motion sensitivity
+const layoutCache = {
+  horizontalSection: null,
+  horizontalTrack: null,
+  horizontalFill: null,
+  horizontalTop: 0,
+  horizontalHeight: 0,
+  horizontalScrollable: 0,
+  horizontalMaxShift: 0,
+  lastHorizontalProgress: -1,
 
-  if (typeof window.Lenis !== 'undefined') {
-    lenis = new window.Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    });
-    window.lenis = lenis;
+  visionSec: null,
+  visionLineTop: null,
+  visionLineBot: null,
+  visionAperture: null,
+  visionAperturePan: null,
+  visionTop: 0,
+  visionHeight: 0,
+  lastVisionProgress: -1,
 
-    lenis.on('scroll', (e) => {
-      const currentScroll = e.scroll;
-      scrollVelocity = e.velocity || 0;
-      const trackEl = $('track');
-      if (trackEl && currentPath === '/') {
-        target = clamp(currentScroll / (trackEl.offsetHeight - innerHeight));
-      }
+  manifestoEl: null,
+  manifestoWords: [],
+  manifestoTop: 0,
+  manifestoHeight: 0,
+  lastManifestoProgress: -1,
 
-      // Dynamic header state past 100vh
-      if (currentScroll > innerHeight) {
-        topHeader.classList.add('is-fixed');
-        if (currentScroll > lastScroll && currentScroll - lastScroll > 4) {
-          topHeader.classList.add('nav-hidden');
-        } else if (currentScroll < lastScroll && lastScroll - currentScroll > 4) {
-          topHeader.classList.remove('nav-hidden');
-        }
-      } else {
-        topHeader.classList.remove('is-fixed', 'nav-hidden');
-      }
-      document.body.classList.toggle('fixed-nav-visible', topHeader.classList.contains('is-fixed') && !topHeader.classList.contains('nav-hidden'));
-      lastScroll = currentScroll;
-      updateHorizontalSection();
-      updateParallaxImages();
-      updateHomeExtensions();
-      updateAboutExtensions();
-    });
-  } else {
-    window.addEventListener('scroll', () => {
-      const currentScroll = window.scrollY;
-      const trackEl = $('track');
-      if (trackEl && currentPath === '/') {
-        target = clamp(currentScroll / (trackEl.offsetHeight - innerHeight));
-      }
-      if (currentScroll > innerHeight) {
-        topHeader.classList.add('is-fixed');
-        if (currentScroll > lastScroll) topHeader.classList.add('nav-hidden');
-        else topHeader.classList.remove('nav-hidden');
-      } else {
-        topHeader.classList.remove('is-fixed', 'nav-hidden');
-      }
-      document.body.classList.toggle('fixed-nav-visible', topHeader.classList.contains('is-fixed') && !topHeader.classList.contains('nav-hidden'));
-      lastScroll = currentScroll;
-      updateHorizontalSection();
-      updateParallaxImages();
-      updateHomeExtensions();
-      updateAboutExtensions();
-    }, {passive:true});
+  processSec: null,
+  processTop: 0,
+  processScrollable: 0,
+  processCards: [],
+  lastProcessProgress: -1,
+
+  artistrySec: null,
+  artistryTrack: null,
+  artistryTop: 0,
+  artistryScrollable: 0,
+  artistryMaxDist: 0,
+  artistryFrames: [],
+  lastArtistryProgress: -1,
+
+  marqueeTrack: null,
+  marqueeHalfWidth: 0,
+
+  timelineContainer: null,
+  timelineLine: null,
+  timelineTop: 0,
+  timelineHeight: 0,
+  lastTimelineProgress: -1,
+
+  eventWall: null,
+  eventWallTop: 0,
+  eventWallHeight: 0,
+  cylinderRing: null,
+  cylinderCounter: null,
+  cylinderFrames: [],
+  cylinderTicks: [],
+  lastCylinderProgress: -1,
+  lastCylinderActiveIdx: -1,
+  eventHairline: null,
+
+  impactSec: null,
+  impactTop: 0,
+  impactHairline: null,
+
+  skillsGrid: null,
+  badgesGrid: null,
+  workCtaLink: null,
+  workCtaRect: null,
+  magBtn: null,
+  magText: null,
+  magBtnRect: null,
+  galleryCards: [],
+};
+
+function measureDocTop(el, scrollYNow) {
+  return el.getBoundingClientRect().top + scrollYNow;
+}
+
+function refreshRouteLayoutCache() {
+  cachedViewportW = window.innerWidth;
+  cachedViewportH = window.innerHeight;
+  const scrollYNow = lenis ? lenis.scroll : window.scrollY;
+  currentScrollY = scrollYNow;
+
+  // Horizontal Works track (/ or /work)
+  const hSec = $('work-track') || $('index');
+  const hTrack = $('horizontal-track');
+  layoutCache.horizontalSection = hSec;
+  layoutCache.horizontalTrack = hTrack;
+  layoutCache.horizontalFill = $('horizontal-progress-fill');
+  if (hSec && hTrack) {
+    layoutCache.horizontalTop = measureDocTop(hSec, scrollYNow);
+    layoutCache.horizontalHeight = hSec.offsetHeight;
+    layoutCache.horizontalScrollable = Math.max(0, layoutCache.horizontalHeight - cachedViewportH);
+    layoutCache.horizontalMaxShift = Math.max(0, hTrack.scrollWidth - cachedViewportW + cachedViewportW * 0.1);
   }
+  layoutCache.lastHorizontalProgress = -1;
+
+  // Home Vision & Manifesto
+  const visionSec = $('home-vision');
+  layoutCache.visionSec = visionSec;
+  layoutCache.visionLineTop = $('vision-line-top');
+  layoutCache.visionLineBot = $('vision-line-bot');
+  layoutCache.visionAperture = $('vision-aperture');
+  layoutCache.visionAperturePan = $('vision-aperture-pan');
+  if (visionSec) {
+    layoutCache.visionTop = measureDocTop(visionSec, scrollYNow);
+    layoutCache.visionHeight = visionSec.offsetHeight;
+  }
+  layoutCache.lastVisionProgress = -1;
+
+  const manifestoEl = $('manifesto');
+  layoutCache.manifestoEl = manifestoEl;
+  layoutCache.manifestoWords = manifestoEl ? Array.from(manifestoEl.querySelectorAll('.word')) : [];
+  if (manifestoEl) {
+    layoutCache.manifestoTop = measureDocTop(manifestoEl, scrollYNow);
+    layoutCache.manifestoHeight = manifestoEl.offsetHeight;
+  }
+  layoutCache.lastManifestoProgress = -1;
+
+  // About Process & Artistry & Timeline & Marquee
+  const processSec = $('about-process');
+  layoutCache.processSec = processSec;
+  layoutCache.processCards = processSec ? Array.from(processSec.querySelectorAll('.canvas-card')) : [];
+  if (processSec) {
+    layoutCache.processTop = measureDocTop(processSec, scrollYNow);
+    layoutCache.processScrollable = Math.max(1, processSec.offsetHeight - cachedViewportH);
+    layoutCache.processCards.forEach((card, idx) => {
+      card.style.zIndex = String(idx + 1);
+    });
+  }
+  layoutCache.lastProcessProgress = -1;
+
+  const artistrySec = $('about-artistry');
+  const artistryTrack = $('artistry-track');
+  layoutCache.artistrySec = artistrySec;
+  layoutCache.artistryTrack = artistryTrack;
+  if (artistrySec && artistryTrack) {
+    layoutCache.artistryTop = measureDocTop(artistrySec, scrollYNow);
+    layoutCache.artistryScrollable = Math.max(1, artistrySec.offsetHeight - cachedViewportH);
+    layoutCache.artistryMaxDist = Math.max(0, artistryTrack.scrollWidth - cachedViewportW);
+    layoutCache.artistryFrames = Array.from(artistryTrack.querySelectorAll('.artistry-frame')).map((el) => ({
+      el,
+      overlay: el.querySelector('.artistry-overlay'),
+      centerInTrack: el.offsetLeft + el.offsetWidth / 2,
+    }));
+  } else {
+    layoutCache.artistryFrames = [];
+  }
+  layoutCache.lastArtistryProgress = -1;
+
+  const mTrack = $('marquee-track');
+  layoutCache.marqueeTrack = mTrack;
+  layoutCache.marqueeHalfWidth = mTrack ? mTrack.scrollWidth / 2 : 0;
+
+  const timelineContainer = $('timeline-container');
+  layoutCache.timelineContainer = timelineContainer;
+  layoutCache.timelineLine = $('timeline-progress-line');
+  if (timelineContainer) {
+    layoutCache.timelineTop = measureDocTop(timelineContainer, scrollYNow);
+    layoutCache.timelineHeight = timelineContainer.offsetHeight;
+  }
+  layoutCache.lastTimelineProgress = -1;
+
+  // Work Cylinder, Hairlines & Legacy Parallax
+  const eventWall = $('event-wall');
+  layoutCache.eventWall = eventWall;
+  layoutCache.cylinderRing = $('cylinder-ring');
+  layoutCache.cylinderCounter = $('cylinder-counter');
+  layoutCache.cylinderFrames = layoutCache.cylinderRing ? Array.from(layoutCache.cylinderRing.querySelectorAll('.cylinder-frame')) : [];
+  const rail = $('cylinder-rail');
+  layoutCache.cylinderTicks = rail ? Array.from(rail.querySelectorAll('.cylinder-tick')) : [];
+  if (eventWall) {
+    layoutCache.eventWallTop = measureDocTop(eventWall, scrollYNow);
+    layoutCache.eventWallHeight = eventWall.offsetHeight;
+  }
+  layoutCache.lastCylinderProgress = -1;
+  layoutCache.lastCylinderActiveIdx = -1;
+
+  layoutCache.eventHairline = $('event-wall-hairline');
+  const impactSec = $('community-impact');
+  layoutCache.impactSec = impactSec;
+  layoutCache.impactHairline = $('impact-hairline');
+  if (impactSec) {
+    layoutCache.impactTop = measureDocTop(impactSec, scrollYNow);
+  }
+
+  layoutCache.skillsGrid = $('skills-grid');
+  layoutCache.badgesGrid = $('badges-grid-container');
+  layoutCache.workCtaLink = $('work-cta-link');
+  layoutCache.workCtaRect = null;
+  layoutCache.magBtn = document.querySelector('.magnetic-btn');
+  layoutCache.magText = document.querySelector('.magnetic-text');
+  layoutCache.magBtnRect = null;
+  layoutCache.galleryCards = Array.from(document.querySelectorAll('.gallery-card')).map((card) => ({
+    card,
+    img: card.querySelector('.parallax-img'),
+  }));
+
+  scrollDirty = true;
+  pointerDirty = true;
+}
+
+function handleScrollStateUpdate(currentScroll, velocity = 0) {
+  currentScrollY = currentScroll;
+  scrollVelocity = velocity;
+  const trackEl = $('track');
+  if (trackEl && currentPath === '/') {
+    target = clamp(currentScroll / Math.max(1, trackEl.offsetHeight - cachedViewportH));
+  }
+
+  // Dynamic header state past 100vh
+  if (currentScroll > cachedViewportH) {
+    topHeader.classList.add('is-fixed');
+    if (currentScroll > lastScroll && currentScroll - lastScroll > 4) {
+      topHeader.classList.add('nav-hidden');
+    } else if (currentScroll < lastScroll && lastScroll - currentScroll > 4) {
+      topHeader.classList.remove('nav-hidden');
+    }
+  } else {
+    topHeader.classList.remove('is-fixed', 'nav-hidden');
+  }
+  document.body.classList.toggle('fixed-nav-visible', topHeader.classList.contains('is-fixed') && !topHeader.classList.contains('nav-hidden'));
+  lastScroll = currentScroll;
+  scrollDirty = true;
+}
+
+function initLenis() {
+  if (typeof ResizeObserver !== 'undefined' && appContainer) {
+    layoutResizeObserver = new ResizeObserver(debounce(() => {
+      refreshRouteLayoutCache();
+      if (lenis && typeof lenis.resize === 'function') {
+        lenis.resize();
+      }
+    }, 120));
+    layoutResizeObserver.observe(appContainer);
+  }
+
+  window.addEventListener('resize', debounce(() => {
+    refreshRouteLayoutCache();
+    if (lenis && typeof lenis.resize === 'function') {
+      lenis.resize();
+    }
+  }, 150));
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      refreshRouteLayoutCache();
+      if (lenis && typeof lenis.resize === 'function') {
+        lenis.resize();
+      }
+    });
+  }
+
+  if (prefersReducedMotion || typeof window.Lenis === 'undefined') {
+    window.addEventListener('scroll', () => {
+      handleScrollStateUpdate(window.scrollY, 0);
+    }, { passive: true });
+    return;
+  }
+
+  lenis = new window.Lenis({
+    duration: 1.1,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    touchMultiplier: 1.4,
+  });
+  window.lenis = lenis;
+
+  lenis.on('scroll', (e) => {
+    handleScrollStateUpdate(e.scroll, e.velocity || 0);
+  });
 }
 
 /* ---------- SPA ROUTER, TRANSITION LOCKING & SEO ---------- */
@@ -1656,9 +1845,15 @@ function navigate(url, push = true) {
           history.pushState(null, '', targetUrlPath);
         }
 
-        if (lenis) lenis.scrollTo(0, { immediate: true });
+        if (lenis) {
+          lenis.stop();
+          lenis.scrollTo(0, { immediate: true, force: true });
+          lenis.start();
+        }
         window.scrollTo(0, 0);
+        currentScrollY = 0;
         lastScroll = 0;
+        scrollVelocity = 0;
         topHeader.classList.remove('is-fixed', 'nav-hidden');
         document.body.classList.remove('fixed-nav-visible');
 
@@ -1678,6 +1873,10 @@ function navigate(url, push = true) {
         // Execute route render function
         const renderFn = routes[cleanPath];
         renderFn();
+        if (lenis && typeof lenis.resize === 'function') {
+          lenis.resize();
+        }
+        refreshRouteLayoutCache();
 
         // Fade canvas back in if returning to home
         if (cleanPath === '/') {
@@ -1949,7 +2148,6 @@ function renderHome() {
         <canvas id="gl"></canvas>
         <footer class="bot">
           <p>Building intelligent digital spaces where absolute precision meets fluid motion.</p>
-          <div class="mid">AI-ML<s>/</s>WEBGL<s>/</s>SYSTEMS<s>/</s>EXPERIMENTS</div>
           <div class="r"><a href="/work" style="color:inherit;text-decoration:none">EXPLORE WORK &nbsp;→</a></div>
         </footer>
       </main>
@@ -1961,11 +2159,9 @@ function renderHome() {
         <div class="sec-header-sticky">
           <div class="sec-label">[ 02 / SELECTED WORKS ]</div>
           <div class="horizontal-indicator">
-            <span class="horizontal-counter" id="horizontal-counter">01 / 06</span>
             <div class="horizontal-progress-bar" aria-hidden="true">
               <div class="horizontal-progress-fill" id="horizontal-progress-fill"></div>
             </div>
-            <span>KINETIC SCROLL &nbsp;→</span>
           </div>
         </div>
         <div class="horizontal-track" id="horizontal-track">
@@ -2148,8 +2344,6 @@ function renderHome() {
     <section id="home-vision" aria-label="Architectural Thesis — Engineering Intelligence">
       <div class="vision-telemetry-header">
         <span>[ 02.1 / ARCHITECTURAL THESIS ]</span>
-        <span>SYSTEMS &middot; NEURAL &middot; SPATIAL</span>
-        <span id="vision-telemetry">APERTURE // 00%</span>
       </div>
 
       <div class="vision-stage">
@@ -2367,15 +2561,10 @@ function renderWork() {
     <div class="work-kinetic-page">
       <!-- Section 01: WORKSPACE AND PROJECTS Page Hero Header -->
       <header class="work-hero-header">
-        <div class="work-hero-eyebrow">[ OVERVIEW &amp; SKILLS ]</div>
         <h1 class="work-hero-title">WORKSPACE AND PROJECTS</h1>
       </header>
 
       <!-- Section 02: Disciplines Section (4x2 Capability Matrix + Ecosystem Marquee) -->
-      <div class="capability-header-bar">
-        <span class="capability-header-tag">[ CORE SKILLS &amp; EXPERTISE ]</span>
-        <span id="cap-gesture-status">[  CLICK TO EXPLORE ↗ ]</span>
-      </div>
       <section id="capability-map" aria-label="Capability Map">
         ${getCapabilityMapHtml()}
       </section>
@@ -2387,11 +2576,9 @@ function renderWork() {
           <div class="sec-header-sticky">
             <div class="sec-label">[ FEATURED WORK ]</div>
             <div class="horizontal-indicator">
-              <span class="horizontal-counter" id="horizontal-counter">01 / 04</span>
               <div class="horizontal-progress-bar" aria-hidden="true">
                 <div class="horizontal-progress-fill" id="horizontal-progress-fill"></div>
               </div>
-              <span>KINETIC SCROLL &nbsp;→</span>
             </div>
           </div>
           <div class="horizontal-track" id="horizontal-track">
@@ -2506,7 +2693,6 @@ function renderWork() {
       <section id="community-partners" aria-label="Community Partners and Collaborations">
         <div class="partners-header">
           <div class="sec-label">[ 02.2 / COMMUNITY PARTNERS &amp; COLLABORATIONS ]</div>
-          <div class="partners-header-sub">INSTITUTIONAL ECOSYSTEM &amp; STRATEGIC ALLIANCES — 9 NETWORKS</div>
         </div>
         <div class="partners-grid" id="partners-grid">
           ${getCommunityPartnersHtml()}
@@ -3664,7 +3850,6 @@ function renderAbout() {
       <section id="about-process" aria-label="The Creative Canvas Sticky Stacking Deck">
         <div class="canvas-stage">
           <div class="canvas-left-label">
-            <span class="canvas-eyebrow">[ 03.3 / PROCESS DECK ]</span>
             <h2 class="canvas-split-title">THE CREATIVE</h2>
           </div>
           <div class="canvas-deck-slot">
@@ -3723,16 +3908,14 @@ function renderAbout() {
             </article>
           </div>
           <div class="canvas-right-label">
-            <span class="canvas-eyebrow" id="canvas-layer-counter">[ LAYER 01 / 06 ]</span>
             <h2 class="canvas-split-title">CANVAS</h2>
           </div>
         </div>
       </section>
 
-      <!-- Section B: Future Concepts — Technologies & Framework -->
-      <section id="about-artistry" aria-label="Technologies and Framework">
+      <!-- Section B: Future Concepts -->
+      <section id="about-artistry" aria-label="Future Concepts">
         <div class="artistry-sticky">
-          <div class="artistry-header">[  TECHNOLOGIES &amp; FRAMEWORK ]</div>
           <div class="artistry-track" id="artistry-track">
             ${[
               {
@@ -3833,15 +4016,6 @@ function renderContact() {
 
   appContainer.innerHTML = `
     <main class="contact-page" id="contact-page-root">
-      <div class="contact-telemetry">
-        <div>[ GET IN TOUCH ]</div>
-        <div class="contact-clock" id="contact-ist-clock">${formatISTClock()}</div>
-        <div class="contact-status-pill">
-          <span class="contact-pulse-dot" aria-hidden="true"></span>
-          <span>OPEN FOR PROJECTS &amp; COLLABS</span>
-        </div>
-      </div>
-
       <section class="contact-headline-wrap" aria-label="Contact Headline">
         <h1 class="contact-display-title" aria-label="Let's build something unforgettable">
           <span class="contact-title-mask"><span class="contact-title-line">LET'S BUILD</span></span>
@@ -3852,8 +4026,7 @@ function renderContact() {
 
       <div class="contact-workspace">
         <section class="contact-composer" aria-label="Project Brief Composer">
-          <div class="contact-scope-head">[ SELECT TOPIC OR SCOPE ]</div>
-          <div class="contact-scope-pills" id="contact-scope-pills" role="group" aria-label="Project topic or scope">
+          <div class="contact-scope-pills" id="contact-scope-pills" role="group" aria-label="Project scope options">
             ${scopePillsHtml}
           </div>
 
@@ -3893,11 +4066,6 @@ function renderContact() {
         <aside class="contact-channels" aria-label="Direct Channels and Social Matrix">
           <div class="contact-social-list">
             ${socialRowsHtml}
-          </div>
-
-          <div class="contact-location-block">
-            <div class="contact-coords">22.7196° N, 75.8577° E — INDORE, MP, INDIA</div>
-            <a href="mailto:yogeshsharma9425903357@gmail.com" class="contact-direct-mail">yogeshsharma9425903357@gmail.com</a>
           </div>
         </aside>
       </div>
@@ -4059,11 +4227,17 @@ function initRouteEffects(path) {
 
   applyImageProtection(appContainer || document);
   bindTrackKeyboardCentering(signal);
+  refreshRouteLayoutCache();
+  if (lenis && typeof lenis.resize === 'function') {
+    lenis.resize();
+  }
 
   if (path === '/') {
     bindHomeEvents(signal);
     bindCardTiltEvents(signal);
     analytics.bindWorkCardTracking(document, signal);
+    updateHorizontalSection();
+    updateHomeExtensions();
   } else if (path === '/work') {
     bindCardTiltEvents(signal);
     updateHorizontalSection();
@@ -4244,17 +4418,7 @@ function initContactRouteEffects(signal) {
     });
   }
 
-  // 1. Live IST Clock (cleared cleanly on route exit)
-  const clockEl = $('contact-ist-clock');
-  if (clockEl) {
-    clockEl.textContent = formatISTClock();
-    const clockIntervalId = setInterval(() => {
-      clockEl.textContent = formatISTClock();
-    }, 1000);
-    routeCleanupFns.push(() => clearInterval(clockIntervalId));
-  }
-
-  // 2. Scope Pill Toggle State
+  // 1. Scope Pill Toggle State
   let selectedScopes = [];
   const pillsWrap = $('contact-scope-pills');
   if (pillsWrap) {
@@ -4449,17 +4613,17 @@ function bindHomeEvents(signal) {
 
 /* ---------- PARALLAX EFFECT (WORK ROUTE) ---------- */
 function updateParallaxImages() {
-  if (prefersReducedMotion) return;
-  const frames = document.querySelectorAll('.gallery-card');
-  if (!frames.length) return;
-  const vh = innerHeight;
-  frames.forEach(card => {
-    const rect = card.getBoundingClientRect();
-    const img = card.querySelector('.parallax-img');
-    if (!img) return;
+  if (prefersReducedMotion || !layoutCache.galleryCards.length) return;
+  const vh = cachedViewportH;
+  const measurements = layoutCache.galleryCards.map(({ card, img }) => ({
+    img,
+    rect: img ? card.getBoundingClientRect() : null,
+  }));
+  measurements.forEach(({ img, rect }) => {
+    if (!img || !rect) return;
     const center = rect.top + rect.height / 2;
     const progress = clamp(1 - center / vh);
-    const ty = -10 + progress * 20; // -10% to 10%
+    const ty = -10 + progress * 20;
     img.style.transform = `translate3d(0, ${ty.toFixed(1)}%, 0)`;
   });
 }
@@ -4467,13 +4631,12 @@ function updateParallaxImages() {
 /* ---------- INFINITE MARQUEE WITH SCROLL ACCELERATION ---------- */
 let marqueePos = 0;
 function updateMarquee() {
-  const track = $('marquee-track');
-  if (!track) return;
-  if (prefersReducedMotion) return;
+  const track = layoutCache.marqueeTrack;
+  const halfWidth = layoutCache.marqueeHalfWidth;
+  if (!track || halfWidth <= 0 || prefersReducedMotion) return;
   const baseSpeed = 1.0;
   const boost = Math.min(Math.abs(scrollVelocity) * 0.08, 8.0);
   marqueePos -= (baseSpeed + boost);
-  const halfWidth = track.scrollWidth / 2;
   if (Math.abs(marqueePos) >= halfWidth) {
     marqueePos = 0;
   }
@@ -4483,34 +4646,39 @@ function updateMarquee() {
 /* ---------- MANIFESTO WORDS ANIMATION ---------- */
 let manifestoVisible = false;
 function updateManifestoWords() {
-  const manifestoEl = $('manifesto');
-  if (!manifestoVisible || !manifestoEl) return;
-  const words = manifestoEl.querySelectorAll('.word');
-  if (!words.length) return;
+  const manifestoEl = layoutCache.manifestoEl;
+  const words = layoutCache.manifestoWords;
+  if (!manifestoEl || !words.length) return;
 
   if (prefersReducedMotion) {
-    words.forEach(w => {
-      w.style.transform = 'translateY(0)';
-      w.style.opacity = '1';
-    });
+    if (layoutCache.lastManifestoProgress !== 1) {
+      layoutCache.lastManifestoProgress = 1;
+      words.forEach((w) => {
+        w.style.transform = 'translateY(0)';
+        w.style.opacity = '1';
+      });
+    }
     return;
   }
 
-  const rect = manifestoEl.getBoundingClientRect();
-  const vh = innerHeight;
-  const totalTravel = vh + rect.height;
-  const currentPos = vh - rect.top;
+  if (!manifestoVisible) return;
+  const rectTop = layoutCache.manifestoTop - currentScrollY;
+  const totalTravel = cachedViewportH + layoutCache.manifestoHeight;
+  if (totalTravel <= 0) return;
+  const currentPos = cachedViewportH - rectTop;
   const rawProgress = clamp(currentPos / totalTravel);
+  if (Math.abs(rawProgress - layoutCache.lastManifestoProgress) < 0.0005) return;
+  layoutCache.lastManifestoProgress = rawProgress;
 
   const total = words.length;
-  words.forEach((word, i) => {
+  for (let i = 0; i < total; i++) {
     const start = 0.22 + (i / total) * 0.45;
     const end = start + 0.14;
     const wordProgress = clamp((rawProgress - start) / (end - start));
     const ty = (1 - wordProgress) * 110;
-    word.style.transform = `translateY(${ty.toFixed(1)}%)`;
-    word.style.opacity = wordProgress.toFixed(2);
-  });
+    words[i].style.transform = `translate3d(0, ${ty.toFixed(1)}%, 0)`;
+    words[i].style.opacity = wordProgress.toFixed(2);
+  }
 }
 
 /* ---------- KINETIC HORIZONTAL SCROLL & 3D TILT ---------- */
@@ -4555,48 +4723,44 @@ function bindCardTiltEvents(signal) {
 
 function updateHorizontalSection() {
   if (currentPath !== '/' && currentPath !== '/work') return;
-  const section = $('work-track') || $('index');
-  const track = $('horizontal-track');
-  const fill = $('horizontal-progress-fill');
-  const counter = $('horizontal-counter');
+  const section = layoutCache.horizontalSection;
+  const track = layoutCache.horizontalTrack;
+  const fill = layoutCache.horizontalFill;
   if (!section || !track) return;
 
   if (prefersReducedMotion) {
     track.style.transform = 'none';
+    if (fill) fill.style.transform = 'scaleX(0)';
     return;
   }
 
-  const rect = section.getBoundingClientRect();
-  const vh = innerHeight;
-  const scrollableDistance = rect.height - vh;
+  const scrollableDistance = layoutCache.horizontalScrollable;
   if (scrollableDistance <= 0) return;
 
-  const progress = clamp(-rect.top / scrollableDistance, 0, 1);
-  const maxShift = track.scrollWidth - window.innerWidth + (window.innerWidth * 0.1);
-  const translateX = -progress * Math.max(0, maxShift);
+  const rectTop = layoutCache.horizontalTop - currentScrollY;
+  const progress = clamp(-rectTop / scrollableDistance, 0, 1);
+  if (Math.abs(progress - layoutCache.lastHorizontalProgress) < 0.0001) return;
+  layoutCache.lastHorizontalProgress = progress;
 
+  const translateX = -progress * layoutCache.horizontalMaxShift;
   track.style.transform = `translate3d(${translateX.toFixed(2)}px, 0, 0)`;
 
   if (fill) {
     fill.style.transform = `scaleX(${progress.toFixed(3)})`;
-  }
-  if (counter) {
-    const totalCards = track.querySelectorAll('.work-card').length || 4;
-    const counterState = calcHorizontalCounterState(progress, totalCards);
-    counter.textContent = counterState.label;
   }
 }
 
 /* ---------- WEBGL LIQUID REFLECTIONS DISPLACEMENT SHADER ---------- */
 let lastLiquidTime = 0;
 function updateLiquidReflections(time) {
-  if (prefersReducedMotion || (currentPath !== '/' && currentPath !== '/work')) return;
-  const section = $('work-track') || $('index');
+  if (prefersReducedMotion || isTouchDevice() || (currentPath !== '/' && currentPath !== '/work')) return;
+  const section = layoutCache.horizontalSection;
   if (!section) return;
-  const rect = section.getBoundingClientRect();
-  if (rect.bottom < -50 || rect.top > window.innerHeight + 50) return;
+  const rectTop = layoutCache.horizontalTop - currentScrollY;
+  const rectBottom = rectTop + layoutCache.horizontalHeight;
+  if (rectBottom < -50 || rectTop > cachedViewportH + 50) return;
 
-  if (time - lastLiquidTime < 32) return;
+  if (time - lastLiquidTime < 45) return;
   lastLiquidTime = time;
 
   const turb = $('liquid-turb');
@@ -4624,10 +4788,12 @@ window.addEventListener('pointermove', (e) => {
   if (e.pointerType === 'touch' || isTouchDevice()) {
     mouseX = -500;
     mouseY = -500;
+    pointerDirty = true;
     return;
   }
   mouseX = e.clientX;
   mouseY = e.clientY;
+  pointerDirty = true;
 }, { passive: true });
 
 
@@ -4636,17 +4802,30 @@ let btnX = 0, btnY = 0, targetBtnX = 0, targetBtnY = 0;
 let textX = 0, textY = 0, targetTextX = 0, targetTextY = 0;
 let isKeyboardFocused = false;
 
-function updateMagnetic() {
-  const magBtn = document.querySelector('.magnetic-btn');
-  const magText = document.querySelector('.magnetic-text');
+function updateMagnetic(forceMeasure = false) {
+  const magBtn = layoutCache.magBtn;
+  const magText = layoutCache.magText;
   if (!magBtn || !magText) return;
 
-  // Disable physics on touch/mobile screens or if triggered via keyboard focus
-  if (window.innerWidth < 768 || isTouchDevice() || isKeyboardFocused || prefersReducedMotion) {
-    magBtn.style.transform = 'none';
-    magText.style.transform = 'none';
+  if (cachedViewportW < 768 || isTouchDevice() || isKeyboardFocused || prefersReducedMotion) {
+    if (btnX !== 0 || btnY !== 0 || textX !== 0 || textY !== 0) {
+      btnX = btnY = targetBtnX = targetBtnY = 0;
+      textX = textY = targetTextX = targetTextY = 0;
+      magBtn.style.transform = 'none';
+      magText.style.transform = 'none';
+    }
     return;
   }
+
+  const isSettledAtZero =
+    Math.abs(btnX) < 0.05 &&
+    Math.abs(btnY) < 0.05 &&
+    Math.abs(textX) < 0.05 &&
+    Math.abs(textY) < 0.05 &&
+    targetBtnX === 0 &&
+    targetBtnY === 0;
+  if (mouseX <= 0 && mouseY <= 0 && isSettledAtZero) return;
+  if (!forceMeasure && !pointerDirty && isSettledAtZero) return;
 
   const rect = magBtn.getBoundingClientRect();
   const centerX = rect.left + rect.width / 2;
@@ -4683,6 +4862,23 @@ function updateMagnetic() {
     targetBtnY = 0;
     targetTextX = 0;
     targetTextY = 0;
+  }
+
+  if (
+    Math.abs(targetBtnX - btnX) < 0.05 &&
+    Math.abs(targetBtnY - btnY) < 0.05 &&
+    Math.abs(targetTextX - textX) < 0.05 &&
+    Math.abs(targetTextY - textY) < 0.05
+  ) {
+    btnX = targetBtnX;
+    btnY = targetBtnY;
+    textX = targetTextX;
+    textY = targetTextY;
+    if (btnX === 0 && btnY === 0 && textX === 0 && textY === 0) {
+      magBtn.style.transform = 'translate3d(0px, 0px, 0)';
+      magText.style.transform = 'translate3d(0px, 0px, 0)';
+    }
+    return;
   }
 
   btnX += (targetBtnX - btnX) * 0.1;
@@ -4774,38 +4970,50 @@ if (contactForm) {
 
 /* ---------- TIMELINE PROGRESS & SKILLS SKEW (/about) ---------- */
 function updateTimelineProgress() {
-  const container = $('timeline-container');
-  const line = $('timeline-progress-line');
+  const container = layoutCache.timelineContainer;
+  const line = layoutCache.timelineLine;
   if (!container || !line) return;
-  const rect = container.getBoundingClientRect();
-  const vh = window.innerHeight;
-  const progress = calcTimelineProgress(rect.top, rect.height, vh);
-  line.style.height = `${(progress * 100).toFixed(1)}%`;
+  const rectTop = layoutCache.timelineTop - currentScrollY;
+  const progress = calcTimelineProgress(rectTop, layoutCache.timelineHeight, cachedViewportH);
+  if (Math.abs(progress - layoutCache.lastTimelineProgress) < 0.0005) return;
+  layoutCache.lastTimelineProgress = progress;
+  line.style.transform = `translateX(-50%) scaleY(${progress.toFixed(4)})`;
 }
 
 function updateSkillsSkew() {
-  const grid = $('skills-grid');
+  const grid = layoutCache.skillsGrid;
   if (!grid) return;
   if (prefersReducedMotion) {
     grid.style.transform = 'none';
     return;
   }
   const skew = calcVelocitySkew(scrollVelocity, 0.2, 10);
-  grid.style.transform = `skewY(${skew.toFixed(2)}deg)`;
+  grid.style.transform = Math.abs(skew) < 0.02 ? 'none' : `skewY(${skew.toFixed(2)}deg)`;
 }
 
 /* ---------- ARCHIVE CTA MAGNETIC PHYSICS (/work) ---------- */
 let archiveCtaX = 0, archiveCtaY = 0;
 let targetArchiveCtaX = 0, targetArchiveCtaY = 0;
 
-function updateArchiveMagnetic() {
-  const ctaLink = $('work-cta-link');
+function updateArchiveMagnetic(forceMeasure = false) {
+  const ctaLink = layoutCache.workCtaLink;
   if (!ctaLink) return;
 
-  if (window.innerWidth < 768 || isTouchDevice() || prefersReducedMotion) {
-    ctaLink.style.transform = 'none';
+  if (cachedViewportW < 768 || isTouchDevice() || prefersReducedMotion) {
+    if (archiveCtaX !== 0 || archiveCtaY !== 0) {
+      archiveCtaX = archiveCtaY = targetArchiveCtaX = targetArchiveCtaY = 0;
+      ctaLink.style.transform = 'none';
+    }
     return;
   }
+
+  const isSettledAtZero =
+    Math.abs(archiveCtaX) < 0.05 &&
+    Math.abs(archiveCtaY) < 0.05 &&
+    targetArchiveCtaX === 0 &&
+    targetArchiveCtaY === 0;
+  if (mouseX <= 0 && mouseY <= 0 && isSettledAtZero) return;
+  if (!forceMeasure && !pointerDirty && isSettledAtZero) return;
 
   const rect = ctaLink.getBoundingClientRect();
   const centerX = rect.left + rect.width / 2;
@@ -4820,6 +5028,15 @@ function updateArchiveMagnetic() {
   } else {
     targetArchiveCtaX = 0;
     targetArchiveCtaY = 0;
+  }
+
+  if (Math.abs(targetArchiveCtaX - archiveCtaX) < 0.05 && Math.abs(targetArchiveCtaY - archiveCtaY) < 0.05) {
+    archiveCtaX = targetArchiveCtaX;
+    archiveCtaY = targetArchiveCtaY;
+    if (archiveCtaX === 0 && archiveCtaY === 0) {
+      ctaLink.style.transform = 'translate3d(0px, 0px, 0)';
+    }
+    return;
   }
 
   archiveCtaX += (targetArchiveCtaX - archiveCtaX) * 0.15;
@@ -4883,14 +5100,12 @@ let lastCylinderRadius = null;
 
 function updateCylinderCarousel(forceLayout = false) {
   if (currentPath !== '/work') return;
-  const eventWall = $('event-wall');
-  const ring = $('cylinder-ring');
-  const counter = $('cylinder-counter');
-  const rail = $('cylinder-rail');
-  if (!eventWall || !ring) return;
-
-  const frames = ring.querySelectorAll('.cylinder-frame');
-  if (!frames.length) return;
+  const eventWall = layoutCache.eventWall;
+  const ring = layoutCache.cylinderRing;
+  const counter = layoutCache.cylinderCounter;
+  const frames = layoutCache.cylinderFrames;
+  const ticks = layoutCache.cylinderTicks;
+  if (!eventWall || !ring || !frames.length) return;
 
   if (prefersReducedMotion) {
     ring.style.transform = 'none';
@@ -4903,13 +5118,16 @@ function updateCylinderCarousel(forceLayout = false) {
     return;
   }
 
-  const isMobile = window.innerWidth < 768;
-  const radius = calcCylinderRadius(window.innerWidth);
-  const rect = eventWall.getBoundingClientRect();
-  const vh = window.innerHeight;
-  const p = calcTunnelProgress(rect.top, eventWall.offsetHeight, vh);
-  const ringAngleDeg = calcCylinderRotationDeg(p, 36, frames.length);
+  const isMobile = cachedViewportW < 768;
+  const radius = calcCylinderRadius(cachedViewportW);
+  const rectTop = layoutCache.eventWallTop - currentScrollY;
+  const p = calcTunnelProgress(rectTop, layoutCache.eventWallHeight, cachedViewportH);
+  if (!forceLayout && lastCylinderRadius === radius && Math.abs(p - layoutCache.lastCylinderProgress) < 0.0002) {
+    return;
+  }
+  layoutCache.lastCylinderProgress = p;
 
+  const ringAngleDeg = calcCylinderRotationDeg(p, 36, frames.length);
   ring.style.transform = `translateZ(${(-radius * 0.35).toFixed(2)}px) rotateX(-4deg) rotateY(${ringAngleDeg.toFixed(3)}deg)`;
 
   frames.forEach((frame, idx) => {
@@ -4926,11 +5144,11 @@ function updateCylinderCarousel(forceLayout = false) {
   lastCylinderRadius = radius;
 
   const activeIdx = calcCylinderActiveIndex(ringAngleDeg, frames.length, 36);
-  if (counter) {
-    counter.textContent = `[ ${String(activeIdx + 1).padStart(2, '0')} / ${String(frames.length).padStart(2, '0')} ]`;
-  }
-  if (rail) {
-    const ticks = rail.querySelectorAll('.cylinder-tick');
+  if (layoutCache.lastCylinderActiveIdx !== activeIdx || forceLayout) {
+    layoutCache.lastCylinderActiveIdx = activeIdx;
+    if (counter) {
+      counter.textContent = `[ ${String(activeIdx + 1).padStart(2, '0')} / ${String(frames.length).padStart(2, '0')} ]`;
+    }
     ticks.forEach((tick, idx) => {
       tick.classList.toggle('is-active', idx === activeIdx);
     });
@@ -4941,23 +5159,10 @@ function initCylinderCarousel(signal) {
   lastCylinderRadius = null;
   updateCylinderCarousel(true);
 
-  const onCylinderScroll = () => {
-    updateCylinderCarousel(false);
-  };
   const onCylinderResize = debounce(() => {
+    refreshRouteLayoutCache();
     updateCylinderCarousel(true);
   }, 120);
-
-  if (lenis && !prefersReducedMotion) {
-    const unsub = lenis.on('scroll', onCylinderScroll);
-    if (typeof unsub === 'function') {
-      routeCleanupFns.push(unsub);
-    } else if (typeof lenis.off === 'function') {
-      routeCleanupFns.push(() => lenis.off('scroll', onCylinderScroll));
-    }
-  } else {
-    window.addEventListener('scroll', onCylinderScroll, { passive: true, signal });
-  }
   window.addEventListener('resize', onCylinderResize, { signal });
 
   const rail = $('cylinder-rail');
@@ -5018,17 +5223,12 @@ function initPartnersDominoReveal() {
 
 function initCapabilityBlades(signal) {
   const capMap = $('capability-map');
-  const statusEl = $('cap-gesture-status');
   if (!capMap) return;
   const blades = Array.from(capMap.querySelectorAll('.cap-blade'));
   if (!blades.length) return;
 
-  const DEFAULT_STATUS = '[  CLICK TO EXPLORE ↗ ]';
   let hasEntered = false;
   let activeDrag = null;
-  if (statusEl && window.innerWidth < 768) {
-    statusEl.textContent = `[ SWIPE // 01 OF ${String(blades.length).padStart(2, '0')} ]`;
-  }
 
   const updateMobileDeck = () => {
     if (window.innerWidth >= 768) return;
@@ -5046,9 +5246,6 @@ function initCapabilityBlades(signal) {
         b.style.transform = `scale(${state.scales[i]})`;
         b.style.opacity = String(state.opacities[i]);
       });
-    }
-    if (statusEl && !activeDrag?.isDragging) {
-      statusEl.textContent = state.statusText;
     }
   };
 
@@ -5161,9 +5358,6 @@ function initCapabilityBlades(signal) {
         activeDrag.blade.classList.add('is-dragging');
         activeDrag.blade.style.transition = 'none';
         activeDrag.blade.style.transform = `translate3d(${phys.translateXpx}px, ${phys.translateYpx}px, 0) skewX(${phys.skewXdeg}deg)`;
-        if (statusEl) {
-          statusEl.textContent = '[ GESTURE ACTIVE // RELEASE TO SNAP ]';
-        }
       }
     },
     { signal }
@@ -5180,8 +5374,6 @@ function initCapabilityBlades(signal) {
       blade.style.transform = 'translate3d(0, 0, 0) skewX(0deg)';
       if (window.innerWidth < 768) {
         updateMobileDeck();
-      } else if (statusEl) {
-        statusEl.textContent = DEFAULT_STATUS;
       }
     }
   };
@@ -5208,7 +5400,6 @@ function initCapabilityBlades(signal) {
           b.style.transform = '';
           b.style.transition = '';
         });
-        if (statusEl) statusEl.textContent = DEFAULT_STATUS;
       }
     }, 100),
     { signal }
@@ -5274,28 +5465,28 @@ function initWorkRouteEffects(signal) {
 
 
 function updateHairlineReveals() {
-  const vh = window.innerHeight;
+  const vh = cachedViewportH;
 
-  const eventWall = $('event-wall');
-  const eventHairline = $('event-wall-hairline');
+  const eventWall = layoutCache.eventWall;
+  const eventHairline = layoutCache.eventHairline;
   if (eventWall && eventHairline) {
     if (prefersReducedMotion) {
       eventHairline.style.transform = 'scaleX(1)';
     } else {
-      const rect = eventWall.getBoundingClientRect();
-      const scale = calcHairlineScale(rect.top, vh, 0.95, 0.25);
+      const rectTop = layoutCache.eventWallTop - currentScrollY;
+      const scale = calcHairlineScale(rectTop, vh, 0.95, 0.25);
       eventHairline.style.transform = `scaleX(${scale.toFixed(4)})`;
     }
   }
 
-  const impactSec = $('community-impact');
-  const impactHairline = $('impact-hairline');
+  const impactSec = layoutCache.impactSec;
+  const impactHairline = layoutCache.impactHairline;
   if (impactSec && impactHairline) {
     if (prefersReducedMotion) {
       impactHairline.style.transform = 'scaleX(1)';
     } else {
-      const rect = impactSec.getBoundingClientRect();
-      const scale = calcHairlineScale(rect.top, vh, 0.95, 0.25);
+      const rectTop = layoutCache.impactTop - currentScrollY;
+      const scale = calcHairlineScale(rectTop, vh, 0.95, 0.25);
       impactHairline.style.transform = `scaleX(${scale.toFixed(4)})`;
     }
   }
@@ -5461,26 +5652,23 @@ function initCredentialsRouteEffects(signal) {
 }
 
 function updateCredentialsEffects() {
-  // Velocity scaling for Developer Badges Nano-Grid
-  const badgesGrid = $('badges-grid-container');
-  if (badgesGrid) {
-    if (prefersReducedMotion) {
-      badgesGrid.style.transform = 'none';
-    } else {
-      const scale = calcBadgeVelocityScale(scrollVelocity, 0.98, 0.002);
-      badgesGrid.style.transform = `scale(${scale.toFixed(4)})`;
-    }
+  const badgesGrid = layoutCache.badgesGrid;
+  if (!badgesGrid) return;
+  if (prefersReducedMotion) {
+    badgesGrid.style.transform = 'none';
+  } else {
+    const scale = calcBadgeVelocityScale(scrollVelocity, 0.98, 0.002);
+    badgesGrid.style.transform = scale >= 0.9995 ? 'none' : `scale(${scale.toFixed(4)})`;
   }
 }
 
 function updateHomeExtensions() {
   if (currentPath !== '/') return;
-  const visionSec = $('home-vision');
-  const lineTop = $('vision-line-top');
-  const lineBot = $('vision-line-bot');
-  const aperture = $('vision-aperture');
-  const aperturePan = $('vision-aperture-pan');
-  const telemetry = $('vision-telemetry');
+  const visionSec = layoutCache.visionSec;
+  const lineTop = layoutCache.visionLineTop;
+  const lineBot = layoutCache.visionLineBot;
+  const aperture = layoutCache.visionAperture;
+  const aperturePan = layoutCache.visionAperturePan;
 
   if (visionSec && lineTop && lineBot && aperture && aperturePan) {
     if (prefersReducedMotion) {
@@ -5488,17 +5676,15 @@ function updateHomeExtensions() {
       lineBot.style.transform = 'none';
       aperture.style.clipPath = 'inset(0 0% 0 0%)';
       aperturePan.style.transform = 'none';
-      if (telemetry) telemetry.textContent = 'APERTURE // 100%';
     } else {
-      const rect = visionSec.getBoundingClientRect();
-      const motion = calcVisionApertureMotion(rect.top, rect.height, window.innerHeight);
+      const rectTop = layoutCache.visionTop - currentScrollY;
+      const motion = calcVisionApertureMotion(rectTop, layoutCache.visionHeight, cachedViewportH);
+      if (Math.abs(motion.percent - layoutCache.lastVisionProgress) < 0.05) return;
+      layoutCache.lastVisionProgress = motion.percent;
       lineTop.style.transform = `translate3d(${motion.topLineXvw.toFixed(3)}vw, 0, 0)`;
       lineBot.style.transform = `translate3d(${motion.botLineXvw.toFixed(3)}vw, 0, 0)`;
       aperture.style.clipPath = `inset(0 ${motion.clipInsetPct.toFixed(2)}% 0 ${motion.clipInsetPct.toFixed(2)}%)`;
       aperturePan.style.transform = `translate3d(${motion.imgPanPct.toFixed(3)}%, 0, 0)`;
-      if (telemetry) {
-        telemetry.textContent = `APERTURE // ${String(motion.percent).padStart(2, '0')}%`;
-      }
     }
   }
 }
@@ -5506,91 +5692,79 @@ function updateHomeExtensions() {
 function updateAboutExtensions() {
   if (currentPath !== '/about') return;
 
-  // 1. Sticky Stacking Deck (<section id="about-process">) driven by Lenis scroll progress
-  const processSec = $('about-process');
-  if (processSec) {
-    const cardsInDeck = processSec.querySelectorAll('.canvas-card');
-    const layerCounter = $('canvas-layer-counter');
+  // 1. Sticky Stacking Deck (<section id="about-process">) driven by cached scroll progress
+  const processSec = layoutCache.processSec;
+  const cardsInDeck = layoutCache.processCards;
+  if (processSec && cardsInDeck.length) {
     if (prefersReducedMotion) {
-      cardsInDeck.forEach((card, idx) => {
-        card.style.zIndex = String(idx + 1);
-        card.style.transform = 'none';
-        card.style.filter = 'none';
-      });
-      if (layerCounter) {
-        layerCounter.textContent = `[ LAYER 0${cardsInDeck.length} / 0${cardsInDeck.length} ]`;
+      if (layoutCache.lastProcessProgress !== 0) {
+        layoutCache.lastProcessProgress = 0;
+        cardsInDeck.forEach((card, idx) => {
+          card.style.zIndex = String(idx + 1);
+          card.style.transform = 'none';
+          card.style.filter = 'none';
+        });
       }
     } else {
-      const secRect = processSec.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const scrollable = Math.max(1, processSec.offsetHeight - vh);
-      const progress = clamp(-secRect.top / scrollable, 0, 1);
-
-      cardsInDeck.forEach((card, idx) => {
-        const { translateYvh, scale, brightness, rotateZdeg } = calcCanvasCardTransform(
-          progress,
-          idx,
-          cardsInDeck.length
-        );
-        card.style.zIndex = String(idx + 1);
-        card.style.transform = `translate3d(0, ${translateYvh}vh, 0) scale(${scale}) rotateZ(${rotateZdeg}deg)`;
-        card.style.filter = `brightness(${brightness})`;
-      });
-
-      if (layerCounter && cardsInDeck.length) {
-        const activeLayer = calcCanvasActiveLayer(progress, cardsInDeck.length);
-        const paddedLayer = String(activeLayer).padStart(2, '0');
-        const paddedTotal = String(cardsInDeck.length).padStart(2, '0');
-        const nextText = `[ LAYER ${paddedLayer} / ${paddedTotal} ]`;
-        if (layerCounter.textContent !== nextText) {
-          layerCounter.textContent = nextText;
-        }
+      const rectTop = layoutCache.processTop - currentScrollY;
+      const progress = clamp(-rectTop / layoutCache.processScrollable, 0, 1);
+      if (Math.abs(progress - layoutCache.lastProcessProgress) >= 0.0001) {
+        layoutCache.lastProcessProgress = progress;
+        cardsInDeck.forEach((card, idx) => {
+          const { translateYvh, scale, brightness, rotateZdeg } = calcCanvasCardTransform(
+            progress,
+            idx,
+            cardsInDeck.length
+          );
+          card.style.transform = `translate3d(0, ${translateYvh}vh, 0) scale(${scale}) rotateZ(${rotateZdeg}deg)`;
+          card.style.filter = brightness < 1 ? `brightness(${brightness})` : 'none';
+        });
       }
     }
   }
 
-  // 2. Creative Outlets — Poetry & Audio Horizontal Track & Center Cinematic Focus
-  const artistrySec = $('about-artistry');
-  const artistryTrack = $('artistry-track');
-  if (artistrySec && artistryTrack) {
-    const frames = artistryTrack.querySelectorAll('.artistry-frame');
-    if (window.innerWidth <= 768 || prefersReducedMotion) {
-      artistryTrack.style.transform = 'none';
-      frames.forEach(frame => {
-        frame.style.transform = 'none';
-        frame.style.filter = 'grayscale(0%)';
-        const overlay = frame.querySelector('.artistry-overlay');
-        if (overlay) overlay.style.opacity = '1';
-      });
+  // 2. Future Concepts Horizontal Track & Center Cinematic Focus (zero forced reflow)
+  const artistrySec = layoutCache.artistrySec;
+  const artistryTrack = layoutCache.artistryTrack;
+  const frames = layoutCache.artistryFrames;
+  if (artistrySec && artistryTrack && frames.length) {
+    if (cachedViewportW <= 768 || prefersReducedMotion) {
+      if (layoutCache.lastArtistryProgress !== 0) {
+        layoutCache.lastArtistryProgress = 0;
+        artistryTrack.style.transform = 'none';
+        frames.forEach(({ el, overlay }) => {
+          el.style.transform = 'none';
+          el.style.filter = 'grayscale(0%)';
+          if (overlay) overlay.style.opacity = '1';
+        });
+      }
     } else {
-      const rect = artistrySec.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const scrollable = Math.max(1, artistrySec.offsetHeight - vh);
-      const progress = clamp(-rect.top / scrollable, 0, 1);
-      const maxDistance = Math.max(0, artistryTrack.scrollWidth - window.innerWidth);
-      const tx = calcArtistryTrackTranslate(progress, maxDistance);
-      artistryTrack.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
+      const rectTop = layoutCache.artistryTop - currentScrollY;
+      const progress = clamp(-rectTop / layoutCache.artistryScrollable, 0, 1);
+      if (Math.abs(progress - layoutCache.lastArtistryProgress) >= 0.0001) {
+        layoutCache.lastArtistryProgress = progress;
+        const tx = calcArtistryTrackTranslate(progress, layoutCache.artistryMaxDist);
+        artistryTrack.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
 
-      const viewportCenter = window.innerWidth / 2;
-      const focusRadius = window.innerWidth * 0.45;
-      frames.forEach(frame => {
-        const fRect = frame.getBoundingClientRect();
-        const fCenter = fRect.left + fRect.width / 2;
-        const focus = calcArtistryFrameFocus(fCenter - viewportCenter, focusRadius, 0.85, 1.05, 80);
-        frame.style.transform = `scale(${focus.scale.toFixed(3)})`;
-        frame.style.filter = `grayscale(${focus.grayscale.toFixed(1)}%)`;
-        const overlay = frame.querySelector('.artistry-overlay');
-        if (overlay) {
-          overlay.style.opacity = focus.overlayOpacity.toFixed(2);
+        const viewportCenter = cachedViewportW / 2;
+        const focusRadius = cachedViewportW * 0.45;
+        for (let i = 0; i < frames.length; i++) {
+          const f = frames[i];
+          const fCenter = f.centerInTrack + tx;
+          const focus = calcArtistryFrameFocus(fCenter - viewportCenter, focusRadius, 0.85, 1.05, 80);
+          f.el.style.transform = `scale(${focus.scale.toFixed(3)})`;
+          f.el.style.filter = `grayscale(${focus.grayscale.toFixed(1)}%)`;
+          if (f.overlay) {
+            f.overlay.style.opacity = focus.overlayOpacity.toFixed(2);
+          }
         }
-      });
+      }
     }
   }
 }
 
-/* ---------- MAIN ANIMATION LOOP (THROTTLED & ROUTE-AWARE) ---------- */
+/* ---------- MAIN ANIMATION LOOP (THROTTLED, DIRTY-CHECKED & ROUTE-AWARE) ---------- */
 function loop(time) {
-  // If tab is hidden in background, pause execution to conserve battery
   if (isTabHidden) {
     requestAnimationFrame(loop);
     return;
@@ -5598,23 +5772,47 @@ function loop(time) {
 
   if (lenis && !prefersReducedMotion) lenis.raf(time);
 
-  updateHorizontalSection();
-  updateLiquidReflections(time);
-  updateManifestoWords();
-  updateMarquee();
-  updateMagnetic();
+  const wasScrollDirty = scrollDirty;
+  const wasPointerDirty = pointerDirty;
+  scrollDirty = false;
+  pointerDirty = false;
 
-  if (currentPath === '/') {
-    updateHomeExtensions();
-  } else if (currentPath === '/about') {
-    updateTimelineProgress();
-    updateSkillsSkew();
-    updateAboutExtensions();
-  } else if (currentPath === '/work') {
-    updateArchiveMagnetic();
-    updateHairlineReveals();
-  } else if (currentPath === '/credentials') {
-    updateCredentialsEffects();
+  const hasVelocity = Math.abs(scrollVelocity) > 0.02;
+  const needsVelocityReset = !hasVelocity && prevHadVelocity;
+  prevHadVelocity = hasVelocity;
+
+  if (wasScrollDirty) {
+    updateHorizontalSection();
+    updateManifestoWords();
+    if (currentPath === '/') {
+      updateHomeExtensions();
+    } else if (currentPath === '/about') {
+      updateTimelineProgress();
+      updateAboutExtensions();
+    } else if (currentPath === '/work') {
+      updateParallaxImages();
+      updateCylinderCarousel(false);
+      updateHairlineReveals();
+    }
+  }
+
+  if (hasVelocity || needsVelocityReset) {
+    if (currentPath === '/about') {
+      updateSkillsSkew();
+    } else if (currentPath === '/credentials') {
+      updateCredentialsEffects();
+    }
+  }
+
+  if (currentPath === '/' || currentPath === '/work') {
+    updateLiquidReflections(time);
+  }
+  if (currentPath === '/about') {
+    updateMarquee();
+  }
+  updateMagnetic(wasScrollDirty || wasPointerDirty);
+  if (currentPath === '/work') {
+    updateArchiveMagnetic(wasScrollDirty || wasPointerDirty);
   }
 
   requestAnimationFrame(loop);
