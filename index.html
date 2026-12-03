@@ -639,6 +639,14 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
 .manifesto-row:hover .manifesto-row-desc,.manifesto-row:focus-visible .manifesto-row-desc,.manifesto-row.is-expanded .manifesto-row-desc{max-height:100px;opacity:1;margin-top:16px}
 .manifesto-row-index{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--mid);padding-top:1.4vh;flex-shrink:0}
 
+/* Home Page Extension: Ceramic Spiral Visual Stage (<section id="home-ceramic-spiral">) */
+#home-ceramic-spiral{width:100%;height:230vh;position:relative;background:#000000;overflow-x:clip;z-index:10}
+.ceramic-spiral-stage{position:sticky;top:0;width:100%;height:100vh;height:100svh;overflow:hidden;background:#000000}
+.ceramic-spiral-canvas{position:absolute;inset:0;width:100%;height:100%;background:#000000}
+.ceramic-spiral-tile{position:absolute;left:0;top:0;aspect-ratio:1/1;border:none;border-radius:0;box-shadow:none;background-color:#000000;overflow:hidden;transform-origin:center center;will-change:transform,opacity;pointer-events:none;backface-visibility:hidden}
+.ceramic-spiral-tile-img{width:100%;height:100%;object-fit:cover;display:block;border:0;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.ceramic-spiral-fade{position:absolute;left:0;right:0;bottom:0;height:28vh;min-height:140px;background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,#000000 100%);pointer-events:none;z-index:80}
+
 /* About Page Extension: Sticky Stacking Deck (<section id="about-process">) */
 #about-process{width:100vw;margin-left:calc(-50vw + 50%);height:600vh;position:relative;background:var(--bg);border-top:1px solid var(--line)}
 .canvas-stage{position:sticky;top:0;height:100vh;height:100svh;width:100vw;overflow:hidden;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 4vw;gap:2vw}
@@ -849,6 +857,7 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
   .systems-card{opacity:1!important;transform:none!important;transition:none!important}
   .editorial-deck-card:hover{transform:none!important}
   .editorial-blog-drawer{transition:none!important}
+  #home-ceramic-spiral{height:100vh;height:100svh}
 }
 
 @media (max-width:1100px){
@@ -1043,6 +1052,15 @@ import {
   PROTECTED_IMAGE_CONTAINER_SELECTOR,
   shouldProtectImageInteraction
 } from '/src/math.ts';
+import {
+  CERAMIC_SPIRAL_IMAGES,
+  CERAMIC_TILE_COUNT,
+  CERAMIC_DRIFT_SPEED_PER_SEC,
+  getCeramicTileImageIndex,
+  getCeramicTileImageUrl,
+  computeCeramicSpiralStageMetrics,
+  calcCeramicTileTransform
+} from '/src/ceramicSpiral.ts';
 
 // 1. Manual scroll restoration to prevent browser jumping before Lenis mounts
 if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
@@ -1431,6 +1449,15 @@ const layoutCache = {
   manifestoHeight: 0,
   lastManifestoProgress: -1,
 
+  ceramicSec: null,
+  ceramicTiles: [],
+  ceramicTop: 0,
+  ceramicHeight: 0,
+  ceramicScrollable: 1,
+  ceramicMetrics: null,
+  ceramicLastTileSize: 0,
+  ceramicLastScrollProgress: 0,
+
   processSec: null,
   processTop: 0,
   processScrollable: 0,
@@ -1524,6 +1551,28 @@ function refreshRouteLayoutCache() {
     layoutCache.manifestoHeight = manifestoEl.offsetHeight;
   }
   layoutCache.lastManifestoProgress = -1;
+
+  const ceramicSec = $('home-ceramic-spiral');
+  layoutCache.ceramicSec = ceramicSec;
+  layoutCache.ceramicTiles = ceramicSec ? Array.from(ceramicSec.querySelectorAll('.ceramic-spiral-tile')) : [];
+  if (ceramicSec) {
+    layoutCache.ceramicTop = measureDocTop(ceramicSec, scrollYNow);
+    layoutCache.ceramicHeight = ceramicSec.offsetHeight;
+    layoutCache.ceramicScrollable = Math.max(1, layoutCache.ceramicHeight - cachedViewportH);
+    layoutCache.ceramicMetrics = computeCeramicSpiralStageMetrics(cachedViewportW, cachedViewportH);
+    const tilePx = `${layoutCache.ceramicMetrics.tileBaseSize.toFixed(2)}px`;
+    layoutCache.ceramicLastTileSize = layoutCache.ceramicMetrics.tileBaseSize;
+    layoutCache.ceramicTiles.forEach((tile) => {
+      tile.style.width = tilePx;
+      tile.style.height = tilePx;
+    });
+    if (prefersReducedMotion && layoutCache.ceramicTiles.length) {
+      renderCeramicSpiralFrame(0, 0, 0, true);
+    }
+  } else {
+    layoutCache.ceramicMetrics = null;
+    layoutCache.ceramicLastTileSize = 0;
+  }
 
   // About Process & Artistry & Timeline & Marquee
   const processSec = $('about-process');
@@ -2426,6 +2475,19 @@ function renderHome() {
           </div>
           <div class="manifesto-row-index">03</div>
         </article>
+      </div>
+    </section>
+
+    <section id="home-ceramic-spiral" aria-label="Ceramic Spiral Showcase">
+      <div class="ceramic-spiral-stage">
+        <div class="ceramic-spiral-canvas" id="ceramic-spiral-canvas">
+          ${Array.from({ length: CERAMIC_TILE_COUNT }, (_, idx) => {
+            const imgIdx = getCeramicTileImageIndex(idx);
+            const imgUrl = getCeramicTileImageUrl(idx);
+            return `<div class="ceramic-spiral-tile" data-tile-index="${idx}" data-image-index="${imgIdx}" style="opacity:0"><img class="ceramic-spiral-tile-img" src="${imgUrl}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false" onerror="this.onerror=null;this.dataset.failed='true';this.style.opacity='0';" /></div>`;
+          }).join('')}
+        </div>
+        <div class="ceramic-spiral-fade" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -4083,6 +4145,12 @@ let certObserver = null;
 let systemsObserver = null;
 let principlesObserver = null;
 let capBladeObserver = null;
+let ceramicSpiralObserver = null;
+let ceramicSpiralInView = false;
+let ceramicRevealStartTime = null;
+let ceramicDriftAnchorTime = null;
+let ceramicSheetPreloadObserver = null;
+const ceramicPreloadedUrls = new Set();
 let routeAbortController = null;
 let routeTimers = [];
 let routeCleanupFns = [];
@@ -4099,7 +4167,7 @@ function cleanupRouteEffects() {
     } catch (_) {}
   });
   routeCleanupFns = [];
-  [manifestoObserver, portraitObserver, timelineObserver, impactObserver, partnersObserver, certObserver, systemsObserver, principlesObserver, capBladeObserver].forEach((obs) => {
+  [manifestoObserver, portraitObserver, timelineObserver, impactObserver, partnersObserver, certObserver, systemsObserver, principlesObserver, capBladeObserver, ceramicSpiralObserver, ceramicSheetPreloadObserver].forEach((obs) => {
     if (obs) obs.disconnect();
   });
   manifestoObserver = null;
@@ -4111,7 +4179,12 @@ function cleanupRouteEffects() {
   systemsObserver = null;
   principlesObserver = null;
   capBladeObserver = null;
+  ceramicSpiralObserver = null;
+  ceramicSheetPreloadObserver = null;
   manifestoVisible = false;
+  ceramicSpiralInView = false;
+  ceramicRevealStartTime = null;
+  ceramicDriftAnchorTime = null;
 
   if (impactCounterRafId !== null) {
     cancelAnimationFrame(impactCounterRafId);
@@ -4608,6 +4681,7 @@ function bindHomeEvents(signal) {
     }, { signal });
   });
 
+  initCeramicSpiral();
   updateHomeExtensions();
 }
 
@@ -5662,6 +5736,122 @@ function updateCredentialsEffects() {
   }
 }
 
+function preloadCeramicSpiralImages() {
+  const tiles = layoutCache.ceramicTiles;
+  for (let i = tiles.length - 1; i >= 0; i--) {
+    const imgEl = tiles[i].querySelector('.ceramic-spiral-tile-img');
+    if (imgEl && imgEl.loading !== 'eager') {
+      imgEl.loading = 'eager';
+    }
+  }
+  for (let i = 0; i < CERAMIC_SPIRAL_IMAGES.length; i++) {
+    const url = CERAMIC_SPIRAL_IMAGES[i];
+    if (ceramicPreloadedUrls.has(url)) continue;
+    ceramicPreloadedUrls.add(url);
+    const probe = new Image();
+    probe.referrerPolicy = 'no-referrer';
+    probe.src = url;
+  }
+}
+
+function renderCeramicSpiralFrame(driftPathOffset, scrollProgress, revealElapsedMs, reducedMotion) {
+  const tiles = layoutCache.ceramicTiles;
+  const metrics = layoutCache.ceramicMetrics;
+  if (!tiles.length || !metrics) return;
+
+  const halfSize = metrics.tileBaseSize * 0.5;
+  const count = tiles.length;
+  for (let i = 0; i < count; i++) {
+    const tile = tiles[i];
+    const t = calcCeramicTileTransform(
+      i,
+      count,
+      driftPathOffset,
+      scrollProgress,
+      metrics,
+      revealElapsedMs,
+      reducedMotion
+    );
+    const tx = t.x - halfSize;
+    const ty = t.y - halfSize;
+    tile.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${t.rotationDeg.toFixed(2)}deg) scale(${t.scale.toFixed(4)})`;
+    tile.style.opacity = t.opacity.toFixed(3);
+    if (tile._lastZ !== t.zIndex) {
+      tile._lastZ = t.zIndex;
+      tile.style.zIndex = String(t.zIndex);
+    }
+  }
+}
+
+function initCeramicSpiral() {
+  const sec = layoutCache.ceramicSec;
+  const tiles = layoutCache.ceramicTiles;
+  if (!sec || !tiles.length) return;
+
+  ceramicSpiralInView = false;
+  ceramicRevealStartTime = null;
+  ceramicDriftAnchorTime = null;
+
+  if (prefersReducedMotion) {
+    preloadCeramicSpiralImages();
+    renderCeramicSpiralFrame(0, 0, 0, true);
+    return;
+  }
+
+  renderCeramicSpiralFrame(0, 0, 0, false);
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    ceramicSheetPreloadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          preloadCeramicSpiralImages();
+          if (ceramicSheetPreloadObserver) {
+            ceramicSheetPreloadObserver.disconnect();
+            ceramicSheetPreloadObserver = null;
+          }
+        }
+      },
+      { rootMargin: '900px 0px', threshold: 0 }
+    );
+    ceramicSheetPreloadObserver.observe(sec);
+
+    ceramicSpiralObserver = new IntersectionObserver(
+      (entries) => {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].target === sec) {
+            ceramicSpiralInView = entries[i].isIntersecting;
+          }
+        }
+      },
+      { rootMargin: '220px 0px', threshold: 0.01 }
+    );
+    ceramicSpiralObserver.observe(sec);
+  } else {
+    preloadCeramicSpiralImages();
+    ceramicSpiralInView = true;
+  }
+}
+
+function updateCeramicSpiral(time) {
+  if (currentPath !== '/' || prefersReducedMotion || !ceramicSpiralInView) return;
+  if (!layoutCache.ceramicSec || !layoutCache.ceramicTiles.length || !layoutCache.ceramicMetrics) return;
+
+  if (ceramicRevealStartTime === null) {
+    ceramicRevealStartTime = time;
+  }
+  if (ceramicDriftAnchorTime === null) {
+    ceramicDriftAnchorTime = time;
+  }
+
+  const driftPathOffset = ((time - ceramicDriftAnchorTime) / 1000) * CERAMIC_DRIFT_SPEED_PER_SEC;
+  const rectTop = layoutCache.ceramicTop - currentScrollY;
+  const totalSpan = layoutCache.ceramicScrollable + cachedViewportH * 0.5;
+  const scrollProgress = totalSpan > 0 ? clamp((cachedViewportH * 0.5 - rectTop) / totalSpan, 0, 1) : 0;
+  const revealElapsedMs = time - ceramicRevealStartTime;
+
+  renderCeramicSpiralFrame(driftPathOffset, scrollProgress, revealElapsedMs, false);
+}
+
 function updateHomeExtensions() {
   if (currentPath !== '/') return;
   const visionSec = layoutCache.visionSec;
@@ -5794,6 +5984,10 @@ function loop(time) {
       updateCylinderCarousel(false);
       updateHairlineReveals();
     }
+  }
+
+  if (currentPath === '/' && !prefersReducedMotion) {
+    updateCeramicSpiral(time);
   }
 
   if (hasVelocity || needsVelocityReset) {
