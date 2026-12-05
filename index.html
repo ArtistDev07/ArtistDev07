@@ -70,18 +70,26 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 
 /* Full-Screen Mobile Menu */
 #mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:990;display:flex;flex-direction:column;justify-content:center;padding:40px;opacity:0;pointer-events:none;transition:opacity .4s cubic-bezier(.16,1,.3,1)}
-#mobile-menu.is-open{opacity:1;pointer-events:auto}
+#mobile-menu.is-open{opacity:1;pointer-events:auto;touch-action:none;overscroll-behavior:contain}
+#mobile-menu.is-closing{opacity:0;pointer-events:auto;touch-action:none;overscroll-behavior:contain;transition:opacity .38s cubic-bezier(.16,1,.3,1)}
 .mobile-nav-list{list-style:none;display:flex;flex-direction:column;gap:3vh}
+#mobile-menu.is-closing .mobile-nav-list{transform:translateY(-18px);opacity:0;transition:transform .38s cubic-bezier(.16,1,.3,1),opacity .3s ease}
 .mobile-nav-item{overflow:hidden}
 .mobile-nav-link{display:inline-block;font-size:clamp(36px,8vw,64px);font-weight:500;letter-spacing:-.04em;color:var(--ink);text-decoration:none;transform:translateY(100%);opacity:0;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .5s cubic-bezier(.16,1,.3,1),color .2s;border-radius:4px}
 .mobile-nav-link:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
 .mobile-nav-link:hover{color:var(--mid)}
 #mobile-menu.is-open .mobile-nav-link{transform:translateY(0);opacity:1}
+#mobile-menu.is-closing .mobile-nav-link{transform:translateY(0);opacity:0;transition:opacity .28s ease;transition-delay:0s}
 #mobile-menu.is-open .mobile-nav-item:nth-child(1) .mobile-nav-link{transition-delay:.05s}
 #mobile-menu.is-open .mobile-nav-item:nth-child(2) .mobile-nav-link{transition-delay:.12s}
 #mobile-menu.is-open .mobile-nav-item:nth-child(3) .mobile-nav-link{transition-delay:.19s}
 #mobile-menu.is-open .mobile-nav-item:nth-child(4) .mobile-nav-link{transition-delay:.26s}
-.mobile-back-btn{position:absolute;top:24px;left:40px;height:36px;padding:0 18px;border:1px solid rgba(244,241,234,.45);border-radius:99px;background:transparent;color:var(--ink);font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;cursor:default;appearance:none;-webkit-appearance:none;outline:none}
+.mobile-back-btn{position:absolute;top:24px;left:40px;height:36px;padding:0 18px;border:1px solid rgba(244,241,234,.45);border-radius:99px;background:transparent;color:var(--ink);font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;appearance:none;-webkit-appearance:none;opacity:0;transform:translateY(-8px);transition:opacity .35s cubic-bezier(.16,1,.3,1),transform .4s cubic-bezier(.16,1,.3,1),border-color .2s ease}
+.mobile-back-btn::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100%,44px);height:max(100%,44px);background:transparent}
+.mobile-back-btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+#mobile-menu.is-open .mobile-back-btn{opacity:1;transform:translateY(0);transition-delay:.05s}
+#mobile-menu.is-closing .mobile-back-btn{opacity:0;transform:translateY(-10px);transition:opacity .28s ease,transform .36s cubic-bezier(.16,1,.3,1);transition-delay:0s}
+@media (hover:hover){.mobile-back-btn:hover{border-color:var(--ink)}}
 
 /* Hero Section (#track) */
 #track{height:900vh;position:relative}
@@ -935,7 +943,7 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
 
     <!-- Full-Screen Mobile Navigation Menu -->
     <div id="mobile-menu" aria-label="Mobile Navigation">
-      <button type="button" class="mobile-back-btn">BACK</button>
+      <button type="button" class="mobile-back-btn" aria-label="Back — Close navigation menu">BACK</button>
       <ul class="mobile-nav-list">
         <li class="mobile-nav-item"><a href="/" class="mobile-nav-link">HOME</a></li>
         <li class="mobile-nav-item"><a href="/work" class="mobile-nav-link">WORK</a></li>
@@ -4985,6 +4993,10 @@ const contactDrawer = $('contact-drawer');
 const contactBackdrop = $('contact-backdrop');
 const mobileMenu = $('mobile-menu');
 const hamburgerBtn = document.querySelector('.hamburger-btn');
+const mobileBackBtn = document.querySelector('.mobile-back-btn');
+let isMobileMenuClosing = false;
+let mobileMenuCloseTimer = null;
+let mobileMenuSavedScrollY = 0;
 
 function openContactDrawer() {
   if (contactDrawer) contactDrawer.classList.add('is-open');
@@ -4999,13 +5011,56 @@ function closeContactDrawer() {
 }
 
 function openMobileMenu() {
-  if (mobileMenu) mobileMenu.classList.add('is-open');
+  if (!mobileMenu || isMobileMenuClosing) return;
+  if (mobileMenuCloseTimer) {
+    clearTimeout(mobileMenuCloseTimer);
+    mobileMenuCloseTimer = null;
+  }
+  mobileMenuSavedScrollY = window.scrollY || window.pageYOffset || 0;
+  if (lenis) lenis.stop();
+  mobileMenu.classList.remove('is-closing');
+  mobileMenu.classList.add('is-open');
   if (hamburgerBtn) hamburgerBtn.classList.add('is-active');
 }
 
-function closeMobileMenu() {
-  if (mobileMenu) mobileMenu.classList.remove('is-open');
+function closeMobileMenu(restoreFocusToToggle = false) {
+  if (!mobileMenu || !mobileMenu.classList.contains('is-open') || isMobileMenuClosing) return;
+  isMobileMenuClosing = true;
+  if (mobileMenuCloseTimer) {
+    clearTimeout(mobileMenuCloseTimer);
+    mobileMenuCloseTimer = null;
+  }
+
+  if (lenis && !prefersReducedMotion) lenis.start();
+  if (Math.abs((window.scrollY || window.pageYOffset || 0) - mobileMenuSavedScrollY) > 1) {
+    window.scrollTo(0, mobileMenuSavedScrollY);
+  }
+  currentScrollY = window.scrollY || window.pageYOffset || mobileMenuSavedScrollY;
+
+  if (mobileMenu.contains(document.activeElement)) {
+    if (restoreFocusToToggle && hamburgerBtn && hamburgerBtn.offsetParent !== null) {
+      hamburgerBtn.focus();
+    } else if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  }
+
+  if (prefersReducedMotion) {
+    mobileMenu.classList.remove('is-open', 'is-closing');
+    if (hamburgerBtn) hamburgerBtn.classList.remove('is-active');
+    isMobileMenuClosing = false;
+    return;
+  }
+
+  mobileMenu.classList.add('is-closing');
+  mobileMenu.classList.remove('is-open');
   if (hamburgerBtn) hamburgerBtn.classList.remove('is-active');
+
+  mobileMenuCloseTimer = setTimeout(() => {
+    mobileMenu.classList.remove('is-closing');
+    isMobileMenuClosing = false;
+    mobileMenuCloseTimer = null;
+  }, 400);
 }
 
 document.querySelectorAll('.contact-trigger').forEach(btn => {
@@ -5021,8 +5076,17 @@ if (contactBackdrop) contactBackdrop.addEventListener('click', closeContactDrawe
 
 if (hamburgerBtn) {
   hamburgerBtn.addEventListener('click', () => {
+    if (!mobileMenu || isMobileMenuClosing) return;
     if (mobileMenu.classList.contains('is-open')) closeMobileMenu();
     else openMobileMenu();
+  });
+}
+
+if (mobileBackBtn) {
+  mobileBackBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    closeMobileMenu(e.detail === 0);
   });
 }
 
