@@ -81,6 +81,7 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 #mobile-menu.is-open .mobile-nav-item:nth-child(2) .mobile-nav-link{transition-delay:.12s}
 #mobile-menu.is-open .mobile-nav-item:nth-child(3) .mobile-nav-link{transition-delay:.19s}
 #mobile-menu.is-open .mobile-nav-item:nth-child(4) .mobile-nav-link{transition-delay:.26s}
+.mobile-back-btn{position:absolute;top:24px;left:40px;height:36px;padding:0 18px;border:1px solid rgba(244,241,234,.45);border-radius:99px;background:transparent;color:var(--ink);font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;cursor:default;appearance:none;-webkit-appearance:none;outline:none}
 
 /* Hero Section (#track) */
 #track{height:900vh;position:relative}
@@ -934,6 +935,7 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
 
     <!-- Full-Screen Mobile Navigation Menu -->
     <div id="mobile-menu" aria-label="Mobile Navigation">
+      <button type="button" class="mobile-back-btn">BACK</button>
       <ul class="mobile-nav-list">
         <li class="mobile-nav-item"><a href="/" class="mobile-nav-link">HOME</a></li>
         <li class="mobile-nav-item"><a href="/work" class="mobile-nav-link">WORK</a></li>
