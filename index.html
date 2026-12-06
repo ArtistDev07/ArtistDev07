@@ -300,6 +300,7 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 .field-input{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);padding:2.2vh 0;color:var(--ink);font:400 16px/1.5 'Inter Tight',system-ui,sans-serif;outline:none;border-radius:0;resize:vertical}
 .field-input::placeholder{color:rgba(141,139,134,.55)}
 .contact-form-error{font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.05em;color:#ff6b6b;margin-bottom:18px;min-height:18px}
+.contact-honeypot{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0;margin:0}
 
 .contact-submit-wrap{padding-top:1vh}
 .contact-submit-btn{width:100%;padding:22px 28px;border:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:500 12.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center;transition:color .35s cubic-bezier(.16,1,.3,1),transform .18s ease-out;will-change:transform}
@@ -307,6 +308,9 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 .contact-submit-btn:hover::before,.contact-submit-btn:focus-visible::before{transform:translateY(0)}
 .contact-submit-btn:hover,.contact-submit-btn:focus-visible{color:var(--bg)}
 .contact-submit-btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.contact-submit-btn:disabled{opacity:.65;cursor:not-allowed}
+.contact-submit-btn:disabled::before{transform:translateY(101%)}
+.contact-submit-btn:disabled:hover{color:var(--ink)}
 .contact-submit-label{position:relative;z-index:1;pointer-events:none}
 
 .contact-receipt{border:1px solid var(--line);padding:4vh 3vw;background:rgba(244,241,234,.025);opacity:0;transform:translateY(16px);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1);display:none}
@@ -4123,6 +4127,8 @@ function renderContact() {
               <textarea id="contact-message" name="message" rows="3" class="field-input" required placeholder="Tell me about your project, role, or timeline..."></textarea>
             </div>
 
+            <input id="contact-website" name="website" type="text" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
             <div class="contact-form-error" id="contact-form-error" role="alert"></div>
 
             <div class="contact-submit-wrap">
@@ -4553,7 +4559,7 @@ function initContactRouteEffects(signal) {
     );
   }
 
-  // 4. Form Validation & Live Transmission Receipt
+  // 4. Form Validation & Live Email Delivery
   const formEl = $('contact-brief-form');
   const receiptEl = $('contact-receipt');
   const errorEl = $('contact-form-error');
@@ -4561,6 +4567,9 @@ function initContactRouteEffects(signal) {
   const emailInput = $('contact-email');
   const timelineInput = $('contact-timeline');
   const messageInput = $('contact-message');
+  const honeypotInput = $('contact-website');
+  const submitLabelEl = submitBtn ? submitBtn.querySelector('.contact-submit-label') : null;
+  let isSubmitting = false;
 
   function escapeContactHtml(str) {
     return String(str)
@@ -4574,8 +4583,10 @@ function initContactRouteEffects(signal) {
   if (formEl && receiptEl) {
     formEl.addEventListener(
       'submit',
-      (e) => {
+      async (e) => {
         e.preventDefault();
+        if (isSubmitting) return;
+
         const payload = {
           name: nameInput ? nameInput.value : '',
           email: emailInput ? emailInput.value : '',
@@ -4592,70 +4603,127 @@ function initContactRouteEffects(signal) {
         }
         if (errorEl) errorEl.textContent = '';
 
-        const refCode = generateContactRefCode();
-        const scopesToRender = selectedScopes.length > 0 ? selectedScopes : ['GENERAL INQUIRY'];
-        const scopeTagsHtml = scopesToRender
-          .map((s) => `<span class="contact-receipt-scope-tag">${escapeContactHtml(s)}</span>`)
-          .join('');
-        const timelineRow = payload.timeline.trim()
-          ? `<div class="contact-receipt-row"><span class="contact-receipt-key">TIMELINE / TYPE</span><span class="contact-receipt-val">${escapeContactHtml(payload.timeline.trim())}</span></div>`
-          : '';
+        isSubmitting = true;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.setAttribute('aria-busy', 'true');
+        }
+        if (submitLabelEl) {
+          submitLabelEl.textContent = 'TRANSMITTING MESSAGE...';
+        }
 
-        receiptEl.innerHTML = `
-          <div class="contact-receipt-kicker">TRANSMISSION LOGGED // BRIEF RECEIVED</div>
-          <div class="contact-receipt-ref">${refCode}</div>
-          <div class="contact-receipt-grid">
-            <div class="contact-receipt-row">
-              <span class="contact-receipt-key">SENDER</span>
-              <span class="contact-receipt-val">${escapeContactHtml(payload.name.trim())}</span>
-            </div>
-            <div class="contact-receipt-row">
-              <span class="contact-receipt-key">RETURN CHANNEL</span>
-              <span class="contact-receipt-val">${escapeContactHtml(payload.email.trim())}</span>
-            </div>
-            ${timelineRow}
-            <div>
-              <div class="contact-receipt-key" style="font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;margin-bottom:8px;">SELECTED SCOPE</div>
-              <div class="contact-receipt-scopes">${scopeTagsHtml}</div>
-            </div>
-          </div>
-          <button type="button" class="contact-reset-btn" id="contact-reset-btn">COMPOSE ANOTHER MESSAGE</button>
-        `;
+        const submissionId =
+          typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 
-        const showReceipt = () => {
-          formEl.classList.add('is-hidden');
-          formEl.classList.remove('is-leaving');
-          receiptEl.classList.add('is-visible');
-          requestAnimationFrame(() => {
-            receiptEl.classList.add('is-entered');
+        try {
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              name: payload.name,
+              email: payload.email,
+              timeline: payload.timeline,
+              message: payload.message,
+              scopes: selectedScopes,
+              website: honeypotInput ? honeypotInput.value : '',
+              submissionId
+            }),
+            signal
           });
-          const resetBtn = $('contact-reset-btn');
-          if (resetBtn) {
-            resetBtn.addEventListener(
-              'click',
-              () => {
-                receiptEl.classList.remove('is-entered', 'is-visible');
-                receiptEl.innerHTML = '';
-                formEl.reset();
-                selectedScopes = [];
-                document.querySelectorAll('.contact-scope-pill').forEach((p) => {
-                  p.classList.remove('active');
-                  p.setAttribute('aria-pressed', 'false');
-                });
-                formEl.classList.remove('is-hidden', 'is-leaving');
-                if (nameInput) nameInput.focus();
-              },
-              { once: true, signal }
-            );
-            resetBtn.focus();
-          }
-        };
 
-        if (prefersReducedMotion) {
-          showReceipt();
-        } else {
-          formEl.classList.add('is-leaving');
-          routeTimers.push(setTimeout(showReceipt, 280));
+          const responseData = await response.json().catch(() => null);
+          if (!response.ok || !responseData || responseData.ok !== true) {
+            if (errorEl) {
+              errorEl.textContent = 'MESSAGE COULD NOT BE SENT. PLEASE TRY AGAIN.';
+            }
+            return;
+          }
+
+          const refCode = generateContactRefCode();
+          const scopesToRender = selectedScopes.length > 0 ? selectedScopes : ['GENERAL INQUIRY'];
+          const scopeTagsHtml = scopesToRender
+            .map((s) => `<span class="contact-receipt-scope-tag">${escapeContactHtml(s)}</span>`)
+            .join('');
+          const timelineRow = payload.timeline.trim()
+            ? `<div class="contact-receipt-row"><span class="contact-receipt-key">TIMELINE / TYPE</span><span class="contact-receipt-val">${escapeContactHtml(payload.timeline.trim())}</span></div>`
+            : '';
+
+          receiptEl.innerHTML = `
+            <div class="contact-receipt-kicker">MESSAGE TRANSMITTED SUCCESSFULLY. THANK YOU FOR REACHING OUT.</div>
+            <div class="contact-receipt-ref">${refCode}</div>
+            <div class="contact-receipt-grid">
+              <div class="contact-receipt-row">
+                <span class="contact-receipt-key">SENDER</span>
+                <span class="contact-receipt-val">${escapeContactHtml(payload.name.trim())}</span>
+              </div>
+              <div class="contact-receipt-row">
+                <span class="contact-receipt-key">RETURN CHANNEL</span>
+                <span class="contact-receipt-val">${escapeContactHtml(payload.email.trim())}</span>
+              </div>
+              ${timelineRow}
+              <div>
+                <div class="contact-receipt-key" style="font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;margin-bottom:8px;">SELECTED SCOPE</div>
+                <div class="contact-receipt-scopes">${scopeTagsHtml}</div>
+              </div>
+            </div>
+            <button type="button" class="contact-reset-btn" id="contact-reset-btn">COMPOSE ANOTHER MESSAGE</button>
+          `;
+
+          formEl.reset();
+          selectedScopes = [];
+          document.querySelectorAll('.contact-scope-pill').forEach((p) => {
+            p.classList.remove('active');
+            p.setAttribute('aria-pressed', 'false');
+          });
+
+          const showReceipt = () => {
+            formEl.classList.add('is-hidden');
+            formEl.classList.remove('is-leaving');
+            receiptEl.classList.add('is-visible');
+            requestAnimationFrame(() => {
+              receiptEl.classList.add('is-entered');
+            });
+            const resetBtn = $('contact-reset-btn');
+            if (resetBtn) {
+              resetBtn.addEventListener(
+                'click',
+                () => {
+                  receiptEl.classList.remove('is-entered', 'is-visible');
+                  receiptEl.innerHTML = '';
+                  formEl.classList.remove('is-hidden', 'is-leaving');
+                  if (nameInput) nameInput.focus();
+                },
+                { once: true, signal }
+              );
+              resetBtn.focus();
+            }
+          };
+
+          if (prefersReducedMotion) {
+            showReceipt();
+          } else {
+            formEl.classList.add('is-leaving');
+            routeTimers.push(setTimeout(showReceipt, 280));
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          if (errorEl) {
+            errorEl.textContent = 'MESSAGE COULD NOT BE SENT. PLEASE TRY AGAIN.';
+          }
+        } finally {
+          isSubmitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute('aria-busy');
+            submitBtn.style.transform = 'none';
+          }
+          if (submitLabelEl) {
+            submitLabelEl.textContent = 'TRANSMIT MESSAGE →';
+          }
         }
       },
       { signal }

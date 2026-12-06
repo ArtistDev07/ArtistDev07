@@ -1,7 +1,9 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { isAllowedProxyImageUrl } from './src/math.ts';
+import { processContactRequest } from './src/contactEmail.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -9,6 +11,37 @@ const __dirname = path.dirname(__filename);
 async function startServer() {
   const app = express();
   const port = Number(process.env.PORT) || 3000;
+
+  app.post('/api/contact', express.json({ limit: '32kb' }), async (req, res) => {
+    const contentType = String(req.headers['content-type'] || '').toLowerCase();
+    if (!contentType.includes('application/json')) {
+      res.status(415).setHeader('Cache-Control', 'no-store').json({ ok: false, error: 'Unsupported media type.' });
+      return;
+    }
+
+    const result = await processContactRequest(
+      req.method,
+      req.body,
+      req.headers as Record<string, string | string[] | undefined>,
+      req.socket?.remoteAddress
+    );
+
+    res.status(result.status).setHeader('Cache-Control', 'no-store').json(result.body);
+  });
+
+  app.all('/api/contact', (_req, res) => {
+    res.status(405).setHeader('Allow', 'POST').setHeader('Cache-Control', 'no-store').json({ ok: false, error: 'Method not allowed.' });
+  });
+
+  app.use((err: { type?: string; status?: number } | null, req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (req.path === '/api/contact' && err && (err.status === 400 || err.status === 413 || err.type === 'entity.too.large' || err.type === 'entity.parse.failed')) {
+      res.status(err.status === 413 || err.type === 'entity.too.large' ? 413 : 400)
+        .setHeader('Cache-Control', 'no-store')
+        .json({ ok: false, error: 'Invalid or oversized request payload.' });
+      return;
+    }
+    next(err);
+  });
 
   app.get('/api/image-proxy', async (req, res) => {
     const rawUrl = typeof req.query.url === 'string' ? req.query.url : '';
