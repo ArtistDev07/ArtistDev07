@@ -342,23 +342,155 @@ body.no-webgl .stage{background:radial-gradient(circle at 50% 40%,#1c1c20 0%,#0a
 .contact-social-row:hover .contact-social-name,.contact-social-row:focus-visible .contact-social-name{color:var(--bg);transform:translateX(10px)}
 .contact-social-row:hover .contact-social-arrow,.contact-social-row:focus-visible .contact-social-arrow{color:var(--bg);transform:rotate(45deg)}
 
-/* Section A: Interactive Timeline (/about) */
-#about-timeline{position:relative;width:100%;margin-top:12vh;overflow-x:clip}
-.timeline-container{position:relative;min-height:200vh;max-width:1200px;margin:0 auto;padding:10vh 24px}
-.timeline-rail{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);transform:translateX(-50%)}
-.timeline-progress-line{position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--ink);transform:translateX(-50%) scaleY(0);transform-origin:top center;will-change:transform}
-.timeline-item{position:relative;margin-bottom:28vh;width:44%}
-.timeline-item.item-left{margin-right:auto;text-align:right;transform:translateX(-50px);opacity:0;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .8s ease}
-.timeline-item.item-right{margin-left:auto;text-align:left;transform:translateX(50px);opacity:0;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .8s ease}
-.timeline-item.in-view{transform:translateX(0);opacity:1}
-.timeline-node{position:absolute;top:10px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--bg);will-change:transform;z-index:2;transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .3s}
-.timeline-item.item-left .timeline-node{right:-7px;transform:translate(50%,0) scale(0)}
-.timeline-item.item-left.in-view .timeline-node{transform:translate(50%,0) scale(1);box-shadow:0 0 14px rgba(245,245,247,.7)}
-.timeline-item.item-right .timeline-node{left:-7px;transform:translate(-50%,0) scale(0)}
-.timeline-item.item-right.in-view .timeline-node{transform:translate(-50%,0) scale(1);box-shadow:0 0 14px rgba(245,245,247,.7)}
-.timeline-year{font:400 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--mid);margin-bottom:8px}
-.timeline-title{font:500 clamp(20px,2.2vw,32px) 'Inter Tight',system-ui,sans-serif;color:var(--ink);letter-spacing:-.02em;line-height:1.25}
-.timeline-desc{font:400 13px 'IBM Plex Mono',monospace;color:#a5a29a;margin-top:10px;line-height:1.6}
+/* Section A: Interactive Documentary Timeline & Leadership (/about — 03.1) */
+#about-timeline{position:relative;width:100vw;margin-left:calc(-50vw + 50%);margin-top:12vh;background:#000000;color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow-x:clip;--ms-red:#e11d48;--ms-red-bright:#ff2e4c;--ms-red-dim:rgba(225,29,72,.28);--ms-hairline:rgba(244,241,234,.14)}
+.ms-inner{max-width:1440px;margin:0 auto;padding:clamp(68px,9vh,118px) clamp(20px,4vw,64px)}
+.ms-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px);align-items:end;padding-bottom:clamp(40px,5.5vh,68px);border-bottom:1px solid var(--ms-hairline)}
+.ms-kicker{font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--mid);text-transform:uppercase;margin-bottom:16px}
+.ms-hero-title{font:500 clamp(40px,6.2vw,98px)/.94 'Inter Tight',system-ui,sans-serif;letter-spacing:-.048em;color:var(--ink);margin:0;text-wrap:balance;text-transform:uppercase}
+.ms-intro-meta{display:flex;flex-direction:column;gap:14px;padding-bottom:6px}
+.ms-subtitle{font:400 11.5px/1.6 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--ms-red-bright);text-transform:uppercase}
+.ms-lead{font:400 clamp(16px,1.45vw,22px)/1.45 'Inter Tight',system-ui,sans-serif;color:#d6d3cb;margin:0;max-width:44ch}
+
+/* Looping Horizontal 4-Year Ribbon */
+.ms-ribbon-band{position:relative;padding:clamp(36px,5vh,56px) 0 0}
+.ms-ribbon-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:0 clamp(20px,4vw,64px) 18px;max-width:1440px;margin:0 auto}
+.ms-ribbon-hint{font:400 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.09em;color:var(--mid);text-transform:uppercase}
+.ms-year-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ms-year-tab{background:transparent;border:1px solid var(--ms-hairline);color:var(--mid);padding:8px 14px;min-height:36px;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.09em;cursor:pointer;transition:color .2s ease,border-color .2s ease,background .2s ease}
+.ms-year-tab:hover{color:var(--ink);border-color:rgba(244,241,234,.45)}
+.ms-year-tab:focus-visible{outline:2px solid var(--ms-red-bright);outline-offset:3px}
+.ms-year-tab.is-active{color:var(--ink);border-color:var(--ms-red-bright);background:rgba(225,29,72,.14)}
+.ms-view-toggle{background:transparent;border:1px solid var(--ms-hairline);color:var(--ink);padding:8px 14px;min-height:36px;font:400 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;margin-left:8px;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.ms-view-toggle:hover,.ms-view-toggle.is-all{border-color:var(--ms-red-bright);background:rgba(225,29,72,.12)}
+.ms-view-toggle:focus-visible{outline:2px solid var(--ms-red-bright);outline-offset:3px}
+
+.ms-loop-viewport{position:relative;width:100vw;overflow:hidden;border-top:1px solid var(--ms-hairline);border-bottom:1px solid var(--ms-hairline);background:#000000;padding:clamp(18px,3vh,32px) 0;cursor:grab;user-select:none;touch-action:pan-y}
+.ms-loop-viewport.is-dragging{cursor:grabbing}
+.ms-loop-viewport::before,.ms-loop-viewport::after{content:"";position:absolute;top:0;bottom:0;width:clamp(28px,6vw,96px);z-index:3;pointer-events:none}
+.ms-loop-viewport::before{left:0;background:linear-gradient(to right,#000000 15%,transparent 100%)}
+.ms-loop-viewport::after{right:0;background:linear-gradient(to left,#000000 15%,transparent 100%)}
+.ms-loop-track{display:flex;align-items:center;width:max-content;will-change:transform}
+.ms-loop-cycle{display:flex;align-items:center;flex-shrink:0}
+.ms-loop-sep{font:400 clamp(14px,1.4vw,22px) 'IBM Plex Mono',monospace;color:rgba(244,241,234,.22);padding:0 clamp(14px,2.2vw,34px);pointer-events:none;user-select:none}
+.ms-loop-year-btn{background:transparent;border:none;padding:10px 6px;color:rgba(244,241,234,.34);font:500 clamp(44px,6vw,94px)/.9 'Inter Tight',system-ui,sans-serif;letter-spacing:-.045em;cursor:pointer;position:relative;transition:color .28s cubic-bezier(.16,1,.3,1),transform .28s cubic-bezier(.16,1,.3,1),text-shadow .28s ease}
+.ms-loop-year-btn::after{content:"";position:absolute;left:6px;right:6px;bottom:0;height:2px;background:var(--ms-red-bright);transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.16,1,.3,1)}
+.ms-loop-year-btn:hover{color:rgba(244,241,234,.82)}
+.ms-loop-year-btn:focus-visible{outline:2px solid var(--ms-red-bright);outline-offset:6px;color:var(--ink)}
+.ms-loop-year-btn.is-active{color:var(--ms-red-bright);text-shadow:0 0 32px rgba(225,29,72,.36)}
+.ms-loop-year-btn.is-active::after{transform:scaleX(1)}
+
+/* Year Story Panels & Horizontal Galleries */
+.ms-chapters-stage{max-width:1440px;margin:0 auto;padding:clamp(40px,6vh,72px) clamp(20px,4vw,64px) clamp(64px,8vh,96px);border-bottom:1px solid var(--ms-hairline)}
+.ms-year-panel{display:none;opacity:0;transform:translateY(14px);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
+.ms-year-panel.is-active{display:block;opacity:1;transform:translateY(0)}
+.ms-chapters-stage[data-view-mode="all"] .ms-year-panel{display:block;opacity:1;transform:none;padding-bottom:clamp(52px,7vh,88px);margin-bottom:clamp(52px,7vh,88px);border-bottom:1px solid var(--ms-hairline)}
+.ms-chapters-stage[data-view-mode="all"] .ms-year-panel:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.ms-year-panel.is-entering{animation:msYearFadeIn .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes msYearFadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.ms-year-head{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,64px);align-items:start;margin-bottom:clamp(28px,4vh,44px)}
+.ms-year-chapter-tag{font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--ms-red-bright);text-transform:uppercase;display:block;margin-bottom:10px}
+.ms-year-big{font:500 clamp(30px,3.6vw,54px)/1.04 'Inter Tight',system-ui,sans-serif;letter-spacing:-.035em;color:var(--ink);margin:0;text-wrap:balance}
+.ms-year-subtitle{font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.07em;color:var(--mid);text-transform:uppercase;margin-top:10px}
+.ms-year-narrative{display:flex;flex-direction:column;gap:16px}
+.ms-year-summary{font:400 clamp(15px,1.2vw,18px)/1.65 'Inter Tight',system-ui,sans-serif;color:#d6d3cb;margin:0}
+.ms-focus-line{font:400 11px/1.6 'IBM Plex Mono',monospace;letter-spacing:.07em;color:var(--mid);text-transform:uppercase}
+.ms-focus-line strong{color:var(--ink);font-weight:500}
+
+.ms-2026-milestones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ms-hairline);border-left:1px solid var(--ms-hairline);margin-bottom:clamp(28px,4vh,44px)}
+.ms-2026-cell{padding:18px 16px;border-right:1px solid var(--ms-hairline);border-bottom:1px solid var(--ms-hairline);background:#050506;display:flex;flex-direction:column;gap:8px}
+.ms-2026-cell-num{font:400 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--ms-red-bright)}
+.ms-2026-cell-title{font:500 14px/1.3 'Inter Tight',system-ui,sans-serif;color:var(--ink);margin:0}
+.ms-2026-cell-desc{font:400 12px/1.5 'Inter Tight',system-ui,sans-serif;color:#a5a29a;margin:0}
+
+/* Gallery Stage & Signature Cursor-Responsive Red Illumination */
+.ms-gallery-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+.ms-gallery-label{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--mid);text-transform:uppercase}
+.ms-gallery-nav{display:flex;gap:8px}
+.ms-gallery-btn{width:40px;height:40px;border:1px solid var(--ms-hairline);background:#050507;color:var(--ink);font:400 14px 'IBM Plex Mono',monospace;display:grid;place-items:center;cursor:pointer;transition:border-color .25s ease,background .25s ease,color .25s ease}
+.ms-gallery-btn:hover{border-color:var(--ms-red-bright);background:rgba(225,29,72,.14)}
+.ms-gallery-btn:focus-visible{outline:2px solid var(--ms-red-bright);outline-offset:3px}
+
+.ms-gallery-viewport{position:relative;overflow:hidden;cursor:grab;user-select:none;touch-action:pan-y;padding:18px 4px;margin:-18px -4px}
+.ms-gallery-viewport.is-dragging{cursor:grabbing}
+.ms-gallery-track{display:flex;gap:clamp(16px,2vw,28px);width:max-content;will-change:transform}
+.ms-gallery-card{position:relative;flex:0 0 clamp(270px,30vw,410px);outline:none}
+.ms-gallery-glow{position:absolute;inset:-14px;border-radius:6px;pointer-events:none;z-index:0;opacity:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(225,29,72,.42),rgba(225,29,72,.12) 48%,transparent 75%);filter:blur(12px);transition:opacity .42s cubic-bezier(.16,1,.3,1)}
+.ms-gallery-frame{position:relative;z-index:1;background:#08080a;border:1px solid var(--ms-hairline);overflow:hidden;transition:border-color .38s cubic-bezier(.16,1,.3,1),box-shadow .42s cubic-bezier(.16,1,.3,1),transform .42s cubic-bezier(.16,1,.3,1)}
+.ms-gallery-frame::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,46,76,.16),transparent 62%);transition:opacity .38s cubic-bezier(.16,1,.3,1)}
+.ms-gallery-media{aspect-ratio:16/10;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 25%,#1b1216 0%,#0c0c0f 75%);border-bottom:1px solid var(--ms-hairline)}
+.ms-gallery-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.16,1,.3,1),filter .45s ease;will-change:transform}
+.ms-gallery-meta{padding:16px 18px 18px;display:flex;flex-direction:column;gap:5px;position:relative;z-index:3;background:#08080a}
+.ms-gallery-title{font:500 15.5px/1.3 'Inter Tight',system-ui,sans-serif;color:var(--ink);margin:0}
+.ms-gallery-sub{font:400 10.5px/1.45 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mid);text-transform:uppercase}
+
+@media (hover: hover){
+  .ms-gallery-card:hover .ms-gallery-glow,.ms-gallery-card:focus-visible .ms-gallery-glow{opacity:1}
+  .ms-gallery-card:hover .ms-gallery-frame,.ms-gallery-card:focus-visible .ms-gallery-frame{border-color:rgba(255,46,76,.78);box-shadow:0 18px 46px rgba(225,29,72,.18),0 10px 28px rgba(0,0,0,.78);transform:translateY(-2px)}
+  .ms-gallery-card:hover .ms-gallery-frame::after,.ms-gallery-card:focus-visible .ms-gallery-frame::after{opacity:1}
+  .ms-gallery-card:hover .ms-gallery-img,.ms-gallery-card:focus-visible .ms-gallery-img{transform:scale(1.045)}
+}
+.ms-gallery-card.is-touch-lit .ms-gallery-glow{opacity:1}
+.ms-gallery-card.is-touch-lit .ms-gallery-frame{border-color:rgba(255,46,76,.78);box-shadow:0 16px 40px rgba(225,29,72,.18)}
+.ms-gallery-card.is-touch-lit .ms-gallery-frame::after{opacity:1}
+.ms-gallery-card:focus-visible .ms-gallery-frame{outline:2px solid var(--ms-red-bright);outline-offset:4px}
+
+/* Shared Section Bands Inside #about-timeline (Groups 3 to 10) */
+.ms-band{max-width:1440px;margin:0 auto;padding:clamp(52px,7vh,92px) clamp(20px,4vw,64px);border-bottom:1px solid var(--ms-hairline)}
+.ms-band-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:clamp(28px,4vh,44px)}
+.ms-band-title{font:500 clamp(24px,3vw,42px)/1.05 'Inter Tight',system-ui,sans-serif;letter-spacing:-.035em;color:var(--ink);margin:8px 0 0;text-transform:uppercase;text-wrap:balance}
+.ms-band-note{font:400 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.07em;color:var(--mid);text-transform:uppercase;max-width:48ch}
+
+/* Group 3: Measurable Impact */
+.ms-impact-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ms-hairline);border-left:1px solid var(--ms-hairline)}
+.ms-impact-cell{padding:clamp(22px,3vw,34px) clamp(16px,2vw,24px);border-right:1px solid var(--ms-hairline);border-bottom:1px solid var(--ms-hairline);background:#040405;display:flex;flex-direction:column;justify-content:space-between;gap:14px;opacity:0;transform:translateY(16px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.ms-impact-cell.is-revealed{opacity:1;transform:translateY(0)}
+.ms-impact-val{font:500 clamp(32px,3.5vw,54px)/1 'Inter Tight',system-ui,sans-serif;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ms-impact-cell:first-child .ms-impact-val,.ms-impact-cell:last-child .ms-impact-val{color:var(--ink)}
+.ms-impact-cap{font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.04em;color:#b4b1a8;margin:0}
+
+/* Groups 4-8: Editorial Documentary Ledgers */
+.ms-ledger{border-top:1px solid var(--ms-hairline)}
+.ms-ledger-row{display:grid;grid-template-columns:minmax(220px,32%) 1fr;gap:clamp(18px,3vw,48px);padding:clamp(24px,3.6vh,40px) 0;border-bottom:1px solid var(--ms-hairline);opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.ms-ledger-row.is-revealed{opacity:1;transform:translateY(0)}
+.ms-ledger-left{display:flex;flex-direction:column;gap:8px}
+.ms-ledger-meta-top{font:400 10.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.09em;color:var(--mid);text-transform:uppercase}
+.ms-ledger-status{color:var(--ms-red-bright)}
+.ms-ledger-org{font:500 clamp(17px,1.4vw,22px)/1.25 'Inter Tight',system-ui,sans-serif;color:var(--ink);margin:0}
+.ms-ledger-time{font:400 11.5px/1.5 'IBM Plex Mono',monospace;color:#9d9a92}
+.ms-ledger-right{display:flex;flex-direction:column;gap:10px}
+.ms-ledger-role{font:500 clamp(19px,1.8vw,28px)/1.18 'Inter Tight',system-ui,sans-serif;letter-spacing:-.025em;color:var(--ink);margin:0}
+.ms-ledger-summary{font:400 14.5px/1.65 'Inter Tight',system-ui,sans-serif;color:#c9c6be;margin:0;max-width:72ch}
+.ms-ledger-points{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-direction:column;gap:6px}
+.ms-ledger-points li{font:400 12px/1.55 'IBM Plex Mono',monospace;color:var(--mid);display:flex;align-items:baseline;gap:10px}
+.ms-ledger-points li::before{content:"—";color:rgba(225,29,72,.75);flex-shrink:0}
+.ms-ledger-domain{font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--ink);opacity:.86}
+
+/* Group 9: Skills Matrix (6 Columns, Unrated) */
+.ms-skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ms-hairline);border-left:1px solid var(--ms-hairline)}
+.ms-skill-col{padding:clamp(24px,3.2vh,36px) clamp(18px,2.2vw,28px);border-right:1px solid var(--ms-hairline);border-bottom:1px solid var(--ms-hairline);background:#040406;display:flex;flex-direction:column;gap:14px}
+.ms-skill-num{font:400 10.5px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--ms-red-bright)}
+.ms-skill-title{font:500 clamp(18px,1.5vw,23px)/1.2 'Inter Tight',system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);margin:0}
+.ms-skill-cred{font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.05em;color:#d6d3cb}
+.ms-skill-list{list-style:none;padding:12px 0 0;margin:0;border-top:1px solid var(--ms-hairline);display:flex;flex-direction:column;gap:7px}
+.ms-skill-list li{font:400 12.5px/1.5 'Inter Tight',system-ui,sans-serif;color:#a5a29a}
+
+/* Group 10: Beyond Community Leadership */
+.ms-beyond{max-width:1440px;margin:0 auto;padding:clamp(64px,9vh,118px) clamp(20px,4vw,64px);position:relative;background:radial-gradient(ellipse 70% 60% at 50% 100%,rgba(225,29,72,.11) 0%,transparent 70%)}
+.ms-beyond-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:end}
+.ms-beyond-copy{display:flex;flex-direction:column;gap:16px}
+.ms-beyond-lead{font:400 clamp(17px,1.55vw,24px)/1.45 'Inter Tight',system-ui,sans-serif;color:var(--ink);margin:0}
+.ms-beyond-body{font:400 14.5px/1.65 'Inter Tight',system-ui,sans-serif;color:#b4b1a8;margin:0}
+.ms-manifesto-lines{display:flex;flex-direction:column;gap:10px}
+.ms-manifesto-line{font:500 clamp(26px,3.2vw,52px)/.98 'Inter Tight',system-ui,sans-serif;letter-spacing:-.035em;color:var(--ink);text-transform:uppercase;margin:0;padding-top:10px;border-top:1px solid var(--ms-hairline)}
+.ms-manifesto-line:last-child{color:var(--ms-red-bright)}
+
+@media (max-width:1100px){
+  .ms-2026-milestones{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ms-impact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ms-skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 /* Section B: Kinetic Skills Grid (/about) */
 #about-skills{padding:12vh 0 16vh;max-width:1440px;margin:0 auto}
@@ -734,12 +866,12 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
   .about-page{padding:14vh 20px 10vh}
   .about-split{grid-template-columns:1fr;gap:5vh}
   
-  .timeline-container{padding:6vh 0}
-  .timeline-rail,.timeline-progress-line{left:20px}
-  .timeline-item.item-left,.timeline-item.item-right{width:calc(100% - 50px);margin-left:50px;text-align:left;transform:translateX(30px);margin-bottom:20vh}
-  .timeline-item.item-left.in-view,.timeline-item.item-right.in-view{transform:translateX(0);opacity:1}
-  .timeline-item.item-left .timeline-node,.timeline-item.item-right .timeline-node{left:-30px;right:auto;transform:translate(-50%,0) scale(0)}
-  .timeline-item.item-left.in-view .timeline-node,.timeline-item.item-right.in-view .timeline-node{transform:translate(-50%,0) scale(1)}
+  .ms-intro,.ms-year-head,.ms-beyond-grid,.ms-ledger-row{grid-template-columns:1fr;gap:20px}
+  .ms-2026-milestones{grid-template-columns:1fr}
+  .ms-impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ms-skills-grid{grid-template-columns:1fr}
+  .ms-view-toggle{margin-left:0}
+  .ms-gallery-card{flex:0 0 78vw}
   .skills-grid{grid-template-columns:repeat(2,1fr);gap:12px}
 
   /* Mobile adjustments for event-wall (3D Cylinder Carousel) */
@@ -836,8 +968,9 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
   .clip-reveal{clip-path:none!important}
   .word{transform:none!important;opacity:1!important}
   .magnetic-btn,.magnetic-text{transform:none!important}
-  .timeline-item{transform:none!important;opacity:1!important}
-  .timeline-node{transform:scale(1)!important}
+  .ms-impact-cell,.ms-ledger-row,.ms-year-panel{transform:none!important;opacity:1!important;animation:none!important;transition:none!important}
+  .ms-gallery-viewport{overflow-x:auto}
+  .ms-gallery-img,.ms-gallery-frame,.ms-loop-year-btn{transform:none!important;transition:none!important}
   .skills-grid{transform:none!important}
   .work-cta-link{transform:none!important}
   .impact-hairline{transform:none!important}
@@ -1075,6 +1208,22 @@ import {
   computeCeramicSpiralStageMetrics,
   calcCeramicTileTransform
 } from '/src/ceramicSpiral.ts';
+import {
+  TIMELINE_YEARS,
+  YEAR_STORIES,
+  IMPACT_METRICS,
+  INTERNSHIPS_AMBASSADORS,
+  FOUNDER_LEADERSHIP,
+  HACKATHONS_EVENTS,
+  OPENSOURCE_VOLUNTEER,
+  TECHNICAL_PROJECTS,
+  SKILL_CATEGORIES,
+  BEYOND_LEADERSHIP,
+  wrapLoopOffset,
+  isDragClickSuppressed,
+  calcGalleryGlowVars,
+  formatImpactMetricDisplay
+} from '/src/milestones.ts';
 
 // 1. Manual scroll restoration to prevent browser jumping before Lenis mounts
 if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
@@ -1623,14 +1772,9 @@ function refreshRouteLayoutCache() {
   layoutCache.marqueeTrack = mTrack;
   layoutCache.marqueeHalfWidth = mTrack ? mTrack.scrollWidth / 2 : 0;
 
-  const timelineContainer = $('timeline-container');
-  layoutCache.timelineContainer = timelineContainer;
-  layoutCache.timelineLine = $('timeline-progress-line');
-  if (timelineContainer) {
-    layoutCache.timelineTop = measureDocTop(timelineContainer, scrollYNow);
-    layoutCache.timelineHeight = timelineContainer.offsetHeight;
+  if (typeof refreshMilestonesMetrics === 'function') {
+    refreshMilestonesMetrics();
   }
-  layoutCache.lastTimelineProgress = -1;
 
   // Work Cylinder, Hairlines & Legacy Parallax
   const eventWall = $('event-wall');
@@ -3812,44 +3956,8 @@ function renderAbout() {
         </div>
       </section>
 
-      <!-- Section A: Interactive Timeline -->
-      <section id="about-timeline" aria-label="Experience & Milestones Timeline">
-        <div class="sec-label">[ 03.1 / MILESTONES &amp; LEADERSHIP ]</div>
-        <div class="timeline-container" id="timeline-container">
-          <div class="timeline-rail" aria-hidden="true"></div>
-          <div class="timeline-progress-line" id="timeline-progress-line" aria-hidden="true"></div>
-
-          <!-- Milestone 01: Left -->
-          <div class="timeline-item item-left">
-            <div class="timeline-node" aria-hidden="true"></div>
-            <div class="timeline-year">2026 / GID 7318</div>
-            <h2 class="timeline-title">Google Gemini Student Ambassador</h2>
-            <p class="timeline-desc">
-              Spearheading multimodal AI workshops, developer evangelism, and generative AI research across collegiate engineering ecosystems.
-            </p>
-          </div>
-
-          <!-- Milestone 02: Right -->
-          <div class="timeline-item item-right">
-            <div class="timeline-node" aria-hidden="true"></div>
-            <div class="timeline-year">2026 / COMMUNITY LEADERSHIP</div>
-            <h2 class="timeline-title">Primary Organizer, <span class="brand-ai-red">AI</span>VERSEUI &amp; Hack The Festive Christmas</h2>
-            <p class="timeline-desc">
-              Led a 40+ member tech community in Indore, directing high-octane engineering sprints, hackathons, and creative design jams.
-            </p>
-          </div>
-
-          <!-- Milestone 03: Left -->
-          <div class="timeline-item item-left">
-            <div class="timeline-node" aria-hidden="true"></div>
-            <div class="timeline-year">2026 / SIH26057</div>
-            <h2 class="timeline-title">Smart India Hackathon (Team ALLSPARK - HEIMDALL)</h2>
-            <p class="timeline-desc">
-              Architected computer vision models for automated marine debris detection, high-resolution edge inference, and coastal monitoring.
-            </p>
-          </div>
-        </div>
-      </section>
+      <!-- Section A: Redesigned Documentary Timeline & Leadership (03.1) -->
+      ${getMilestonesSectionHtml()}
 
       <!-- Section B: Kinetic Skills Grid -->
       <section id="about-skills" aria-label="Technical Skills and Specializations">
@@ -4362,23 +4470,7 @@ function initRouteEffects(path) {
       }
     }
 
-    const timelineItems = document.querySelectorAll('.timeline-item');
-    if (timelineItems.length) {
-      timelineObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-          }
-        });
-      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-      timelineItems.forEach(item => {
-        timelineObserver.observe(item);
-        const rect = item.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.85) {
-          item.classList.add('in-view');
-        }
-      });
-    }
+    initAboutMilestonesEffects(signal);
 
     const principleCards = document.querySelectorAll('#what-we-stand-for .principle-card');
     if (principleCards.length) {
@@ -5176,16 +5268,772 @@ if (contactForm) {
   });
 }
 
-/* ---------- TIMELINE PROGRESS & SKILLS SKEW (/about) ---------- */
-function updateTimelineProgress() {
-  const container = layoutCache.timelineContainer;
-  const line = layoutCache.timelineLine;
-  if (!container || !line) return;
-  const rectTop = layoutCache.timelineTop - currentScrollY;
-  const progress = calcTimelineProgress(rectTop, layoutCache.timelineHeight, cachedViewportH);
-  if (Math.abs(progress - layoutCache.lastTimelineProgress) < 0.0005) return;
-  layoutCache.lastTimelineProgress = progress;
-  line.style.transform = `translateX(-50%) scaleY(${progress.toFixed(4)})`;
+/* ---------- MILESTONES & LEADERSHIP DOCUMENTARY ENGINE (/about 03.1) ---------- */
+function renderMilestoneLedgerSection(sectionCode, sectionHeading, sectionNote, entries) {
+  const rowsHtml = entries
+    .map(
+      (entry) => `
+      <article class="ms-ledger-row">
+        <div class="ms-ledger-left">
+          <div class="ms-ledger-meta-top">${entry.index} · <span class="ms-ledger-status">${entry.statusTag}</span></div>
+          <h3 class="ms-ledger-org">${entry.org}</h3>
+          <div class="ms-ledger-time">${entry.timeframe} · ${entry.locationOrMode}</div>
+          ${entry.domainNote ? `<div class="ms-ledger-domain">${entry.domainNote}</div>` : ''}
+        </div>
+        <div class="ms-ledger-right">
+          <h4 class="ms-ledger-role">${entry.role}</h4>
+          <p class="ms-ledger-summary">${entry.summary}</p>
+          <ul class="ms-ledger-points">
+            ${entry.highlights.map((h) => `<li>${h}</li>`).join('')}
+          </ul>
+        </div>
+      </article>
+    `
+    )
+    .join('');
+
+  return `
+    <div class="ms-band">
+      <div class="ms-band-head">
+        <div>
+          <div class="sec-label">[ ${sectionCode} ]</div>
+          <h3 class="ms-band-title">${sectionHeading}</h3>
+        </div>
+        ${sectionNote ? `<div class="ms-band-note">${sectionNote}</div>` : ''}
+      </div>
+      <div class="ms-ledger">
+        ${rowsHtml}
+      </div>
+    </div>
+  `;
+}
+
+function getMilestonesSectionHtml() {
+  const defaultYear = '2026';
+
+  const loopCycleHtml = TIMELINE_YEARS.map(
+    (yr, idx) => `
+      <button type="button" class="ms-loop-year-btn${yr === defaultYear ? ' is-active' : ''}" data-year="${yr}" aria-label="Select year ${yr}" aria-pressed="${yr === defaultYear ? 'true' : 'false'}">${yr}</button>
+      ${idx < TIMELINE_YEARS.length - 1 ? '<span class="ms-loop-sep" aria-hidden="true">/</span>' : '<span class="ms-loop-sep" aria-hidden="true">/</span>'}
+    `
+  ).join('');
+
+  const repeatedCyclesHtml = Array.from({ length: 4 }, (_, cycleIdx) =>
+    `<div class="ms-loop-cycle" data-cycle="${cycleIdx}"${cycleIdx > 0 ? ' aria-hidden="true"' : ''}>${loopCycleHtml}</div>`
+  ).join('');
+
+  const yearTabsHtml = TIMELINE_YEARS.map(
+    (yr) => `<button type="button" role="tab" id="ms-tab-${yr}" aria-selected="${yr === defaultYear ? 'true' : 'false'}" aria-controls="ms-panel-${yr}" class="ms-year-tab${yr === defaultYear ? ' is-active' : ''}" data-year="${yr}">${yr}</button>`
+  ).join('');
+
+  const yearPanelsHtml = YEAR_STORIES.map((story) => {
+    const isActive = story.year === defaultYear;
+    const milestones2026Html =
+      story.milestones && story.milestones.length
+        ? `<div class="ms-2026-milestones">
+            ${story.milestones
+              .map(
+                (m, mIdx) => `
+                <article class="ms-2026-cell">
+                  <span class="ms-2026-cell-num">0${mIdx + 1}</span>
+                  <h4 class="ms-2026-cell-title">${m.label}</h4>
+                  <p class="ms-2026-cell-desc">${m.detail}</p>
+                </article>
+              `
+              )
+              .join('')}
+          </div>`
+        : '';
+
+    const duplicatedSlides = [...story.gallery, ...story.gallery];
+    const slidesHtml = duplicatedSlides
+      .map((slide, sIdx) => {
+        const isClone = sIdx >= story.gallery.length;
+        const fallbackSrc = EXTENSION_ASSETS[slide.fallbackKey] || EXTENSION_ASSETS.homeVisionArch;
+        return `
+          <article class="ms-gallery-card"${isClone ? ' aria-hidden="true"' : ' tabindex="0"'}>
+            <div class="ms-gallery-glow" aria-hidden="true"></div>
+            <div class="ms-gallery-frame">
+              <div class="ms-gallery-media">
+                <img
+                  src="${slide.image}"
+                  alt="${isClone ? '' : slide.alt}"
+                  class="ms-gallery-img"
+                  width="640"
+                  height="400"
+                  loading="eager"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  onerror="this.onerror=null;this.src='${fallbackSrc}';"
+                />
+              </div>
+              <div class="ms-gallery-meta">
+                <h5 class="ms-gallery-title">${slide.title}</h5>
+                <div class="ms-gallery-sub">${slide.meta}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    return `
+      <section
+        id="ms-panel-${story.year}"
+        class="ms-year-panel${isActive ? ' is-active' : ''}"
+        role="tabpanel"
+        aria-labelledby="ms-tab-${story.year}"
+        data-year="${story.year}"
+      >
+        <div class="ms-year-head">
+          <div>
+            <span class="ms-year-chapter-tag">${story.index} · ${story.year}</span>
+            <h3 class="ms-year-big">${story.year} — ${story.title}</h3>
+            <div class="ms-year-subtitle">${story.subtitle}</div>
+          </div>
+          <div class="ms-year-narrative">
+            <p class="ms-year-summary">${story.summary}</p>
+            <div class="ms-focus-line"><strong>FOCUS AREAS:</strong> ${story.focusAreas.join(' · ')}</div>
+          </div>
+        </div>
+        ${milestones2026Html}
+        <div class="ms-gallery-header">
+          <span class="ms-gallery-label">[ ${story.year} VISUAL ARCHIVE — DRAG, SWIPE OR HOVER TO ILLUMINATE ]</span>
+          <div class="ms-gallery-nav">
+            <button type="button" class="ms-gallery-btn ms-gallery-prev" data-gallery-year="${story.year}" aria-label="Scroll ${story.year} gallery previous">←</button>
+            <button type="button" class="ms-gallery-btn ms-gallery-next" data-gallery-year="${story.year}" aria-label="Scroll ${story.year} gallery next">→</button>
+          </div>
+        </div>
+        <div class="ms-gallery-viewport" data-gallery-viewport="${story.year}">
+          <div class="ms-gallery-track" data-gallery-track="${story.year}">
+            ${slidesHtml}
+          </div>
+        </div>
+      </section>
+    `;
+  }).join('');
+
+  const impactHtml = IMPACT_METRICS.map(
+    (m) => `
+      <article class="ms-impact-cell" data-impact-id="${m.id}">
+        <div class="ms-impact-val" id="${m.id}">${m.staticDisplay}</div>
+        <p class="ms-impact-cap">${m.caption}</p>
+      </article>
+    `
+  ).join('');
+
+  const skillsHtml = SKILL_CATEGORIES.map(
+    (cat) => `
+      <article class="ms-skill-col">
+        <span class="ms-skill-num">${cat.index}</span>
+        <h4 class="ms-skill-title">${cat.title}</h4>
+        ${cat.credentialNote ? `<div class="ms-skill-cred">${cat.credentialNote}</div>` : ''}
+        <ul class="ms-skill-list">
+          ${cat.items.map((item) => `<li>${item}</li>`).join('')}
+        </ul>
+      </article>
+    `
+  ).join('');
+
+  return `
+    <section id="about-timeline" aria-label="Milestones and Leadership Documentary Timeline">
+      <!-- 1. Main Section Intro -->
+      <div class="ms-inner">
+        <div class="ms-intro">
+          <div>
+            <div class="ms-kicker">[ 03.1 / MILESTONES &amp; LEADERSHIP ]</div>
+            <h2 class="ms-hero-title">THE JOURNEY SO FAR</h2>
+          </div>
+          <div class="ms-intro-meta">
+            <div class="ms-subtitle">2023 — 2026 | Engineering · Community · Leadership · Creation</div>
+            <p class="ms-lead">Four years of learning by building, leading by doing, and creating opportunities for others.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Horizontal 4-Year Timeline & Individual Year Story Galleries -->
+      <div class="ms-ribbon-band">
+        <div class="ms-ribbon-bar">
+          <span class="ms-ribbon-hint">SELECT OR DRAG TIMELINE · PAUSES ON HOVER</span>
+          <div class="ms-year-controls" role="tablist" aria-label="Journey chapters by year">
+            ${yearTabsHtml}
+            <button type="button" id="ms-view-all-btn" class="ms-view-toggle" aria-pressed="false">ALL CHAPTERS</button>
+          </div>
+        </div>
+        <div class="ms-loop-viewport" id="ms-loop-viewport" aria-label="Continuous 2023 to 2026 timeline track">
+          <div class="ms-loop-track" id="ms-loop-track">
+            ${repeatedCyclesHtml}
+          </div>
+        </div>
+      </div>
+
+      <div class="ms-chapters-stage" id="ms-chapters-stage" data-view-mode="single">
+        ${yearPanelsHtml}
+      </div>
+
+      <!-- 3. Measurable Impact -->
+      <div class="ms-band" id="ms-impact-band">
+        <div class="ms-band-head">
+          <div>
+            <div class="sec-label">[ MEASURABLE IMPACT ]</div>
+            <h3 class="ms-band-title">IMPACT ACROSS THE JOURNEY</h3>
+          </div>
+          <div class="ms-band-note">4-Year Engineering Journey (2023–2026) · ~3 Years Hands-On Community &amp; Event Execution</div>
+        </div>
+        <div class="ms-impact-grid" id="ms-impact-grid">
+          ${impactHtml}
+        </div>
+      </div>
+
+      <!-- 4. Internships & Ambassador Programs -->
+      ${renderMilestoneLedgerSection(
+        '01 / INTERNSHIPS &amp; AMBASSADOR PROGRAMS',
+        'AMBASSADORSHIPS &amp; EARLY INDUSTRY ROLES',
+        'Verified roles and current status accurately distinguished',
+        INTERNSHIPS_AMBASSADORS
+      )}
+
+      <!-- 5. Founder & Community Leadership -->
+      ${renderMilestoneLedgerSection(
+        '02 / FOUNDER &amp; COMMUNITY LEADERSHIP',
+        'STUDIO &amp; ECOSYSTEM OPERATIONS',
+        'Building communities, coordinating 40+ member teams, and leading AIVERSEUI',
+        FOUNDER_LEADERSHIP
+      )}
+
+      <!-- 6. Major Hackathons & Events -->
+      ${renderMilestoneLedgerSection(
+        '03 / MAJOR HACKATHONS &amp; EVENTS',
+        'HACKATHONS, MEETUPS &amp; TECHNICAL SUMMITS',
+        'Confirmed completed milestones vs scheduled/planned &amp; outreach tracks explicitly marked',
+        HACKATHONS_EVENTS
+      )}
+
+      <!-- 7. Open-Source & Volunteer Experience -->
+      ${renderMilestoneLedgerSection(
+        '04 / OPEN-SOURCE &amp; VOLUNTEER EXPERIENCE',
+        'OPEN-SOURCE &amp; ON-GROUND VOLUNTEER LEGIONS',
+        'Public code contributions and upcoming programme selections',
+        OPENSOURCE_VOLUNTEER
+      )}
+
+      <!-- 8. Key Technical Projects & Engineering Experience -->
+      ${renderMilestoneLedgerSection(
+        '05 / KEY TECHNICAL PROJECTS &amp; ENGINEERING EXPERIENCE',
+        'PRODUCTION SYSTEMS &amp; APPLIED ARCHITECTURES',
+        'Each engineering initiative presented with explicit scope &amp; verifiable technologies',
+        TECHNICAL_PROJECTS
+      )}
+
+      <!-- 9. Core Technical & Domain Skills -->
+      <div class="ms-band">
+        <div class="ms-band-head">
+          <div>
+            <div class="sec-label">[ 06 / CORE TECHNICAL &amp; DOMAIN SKILLS ]</div>
+            <h3 class="ms-band-title">CAPABILITIES ACROSS DISCIPLINES</h3>
+          </div>
+          <div class="ms-band-note">Six core domains grounded in shipped systems &amp; verified certifications</div>
+        </div>
+        <div class="ms-skills-grid">
+          ${skillsHtml}
+        </div>
+      </div>
+
+      <!-- 10. Beyond Community Leadership -->
+      <div class="ms-beyond">
+        <div class="sec-label">[ BEYOND COMMUNITY LEADERSHIP ]</div>
+        <div class="ms-beyond-grid">
+          <div class="ms-beyond-copy">
+            <h3 class="ms-band-title">${BEYOND_LEADERSHIP.heading}</h3>
+            <p class="ms-beyond-lead">${BEYOND_LEADERSHIP.lead}</p>
+            <p class="ms-beyond-body">${BEYOND_LEADERSHIP.body}</p>
+          </div>
+          <div class="ms-manifesto-lines">
+            ${BEYOND_LEADERSHIP.statements.map((line) => `<p class="ms-manifesto-line">${line}</p>`).join('')}
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+let msState = null;
+
+function refreshMilestonesMetrics() {
+  if (!msState || currentPath !== '/about') return;
+  const firstCycle = msState.loopTrack ? msState.loopTrack.querySelector('.ms-loop-cycle') : null;
+  msState.loopCycleWidth = firstCycle ? firstCycle.offsetWidth : 0;
+  msState.galleries.forEach((g) => {
+    g.halfWidth = g.track.scrollWidth / 2;
+  });
+}
+
+function updateMilestonesAnimation(time) {
+  if (!msState || currentPath !== '/about' || prefersReducedMotion || !msState.sectionInView) return;
+  if (msState.lastTime === null) {
+    msState.lastTime = time;
+    return;
+  }
+  const dtSec = Math.min(0.05, Math.max(0, (time - msState.lastTime) / 1000));
+  msState.lastTime = time;
+
+  // 1. Left-to-right seamless looping 4-year timeline ribbon
+  if (msState.loopTrack && msState.loopCycleWidth > 0 && !msState.loopPaused && !msState.loopDragging) {
+    msState.loopOffset = wrapLoopOffset(msState.loopOffset + 42 * dtSec, msState.loopCycleWidth);
+    msState.loopTrack.style.transform = `translate3d(${msState.loopOffset.toFixed(2)}px, 0, 0)`;
+  }
+
+  // 2. Active year galleries auto-sliding (only visible panels animate)
+  msState.galleries.forEach((g) => {
+    const isVisible = msState.viewAll || g.year === msState.activeYear;
+    if (!isVisible || g.halfWidth <= 0 || g.paused || g.dragging) return;
+    g.offset = wrapLoopOffset(g.offset - 28 * dtSec, g.halfWidth);
+    g.track.style.transform = `translate3d(${g.offset.toFixed(2)}px, 0, 0)`;
+  });
+}
+
+function initAboutMilestonesEffects(signal) {
+  const section = $('about-timeline');
+  if (!section) return;
+
+  const loopViewport = $('ms-loop-viewport');
+  const loopTrack = $('ms-loop-track');
+  const stage = $('ms-chapters-stage');
+  const viewAllBtn = $('ms-view-all-btn');
+  const tabBtns = Array.from(section.querySelectorAll('.ms-year-tab'));
+  const ribbonYearBtns = Array.from(section.querySelectorAll('.ms-loop-year-btn'));
+  const panels = Array.from(section.querySelectorAll('.ms-year-panel'));
+
+  const galleries = [];
+  section.querySelectorAll('[data-gallery-viewport]').forEach((vp) => {
+    const yr = vp.getAttribute('data-gallery-viewport');
+    const track = vp.querySelector('[data-gallery-track]');
+    if (!yr || !track) return;
+    galleries.push({
+      year: yr,
+      viewport: vp,
+      track,
+      offset: 0,
+      halfWidth: track.scrollWidth / 2,
+      paused: false,
+      dragging: false,
+    });
+  });
+
+  const firstCycle = loopTrack ? loopTrack.querySelector('.ms-loop-cycle') : null;
+  msState = {
+    activeYear: '2026',
+    viewAll: false,
+    sectionInView: true,
+    lastTime: null,
+    loopTrack,
+    loopViewport,
+    loopCycleWidth: firstCycle ? firstCycle.offsetWidth : 0,
+    loopOffset: 0,
+    loopPaused: false,
+    loopDragging: false,
+    galleries,
+  };
+
+  const setActiveYear = (targetYear, animatePanel = true) => {
+    if (!msState || !TIMELINE_YEARS.includes(targetYear)) return;
+    msState.activeYear = targetYear;
+    tabBtns.forEach((b) => {
+      const active = b.dataset.year === targetYear;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    ribbonYearBtns.forEach((b) => {
+      const active = b.dataset.year === targetYear;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    panels.forEach((p) => {
+      const active = p.dataset.year === targetYear;
+      p.classList.toggle('is-active', active);
+      if (active && animatePanel && !prefersReducedMotion && !msState.viewAll) {
+        p.classList.remove('is-entering');
+        void p.offsetWidth;
+        p.classList.add('is-entering');
+      }
+    });
+    requestAnimationFrame(() => {
+      refreshMilestonesMetrics();
+      refreshRouteLayoutCache();
+      if (lenis && typeof lenis.resize === 'function') lenis.resize();
+    });
+  };
+
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener(
+      'click',
+      () => {
+        setActiveYear(btn.dataset.year || '2026', true);
+      },
+      { signal }
+    );
+    btn.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          const nextIdx = (idx + dir + tabBtns.length) % tabBtns.length;
+          const nextBtn = tabBtns[nextIdx];
+          if (nextBtn) {
+            nextBtn.focus();
+            setActiveYear(nextBtn.dataset.year || '2026', true);
+          }
+        }
+      },
+      { signal }
+    );
+  });
+
+  if (viewAllBtn && stage) {
+    viewAllBtn.addEventListener(
+      'click',
+      () => {
+        if (!msState) return;
+        msState.viewAll = !msState.viewAll;
+        stage.dataset.viewMode = msState.viewAll ? 'all' : 'single';
+        viewAllBtn.classList.toggle('is-all', msState.viewAll);
+        viewAllBtn.setAttribute('aria-pressed', msState.viewAll ? 'true' : 'false');
+        viewAllBtn.textContent = msState.viewAll ? 'SINGLE CHAPTER' : 'ALL CHAPTERS';
+        requestAnimationFrame(() => {
+          refreshMilestonesMetrics();
+          refreshRouteLayoutCache();
+          if (lenis && typeof lenis.resize === 'function') lenis.resize();
+        });
+      },
+      { signal }
+    );
+  }
+
+  // Looping Timeline Ribbon Drag / Wheel / Focus / Click Guard
+  if (loopViewport && loopTrack) {
+    let loopDragStart = null;
+    let suppressLoopClickUntil = 0;
+
+    loopViewport.addEventListener('pointerenter', () => { if (msState) msState.loopPaused = true; }, { signal });
+    loopViewport.addEventListener('pointerleave', () => { if (msState) msState.loopPaused = false; }, { signal });
+    loopViewport.addEventListener('focusin', () => { if (msState) msState.loopPaused = true; }, { signal });
+    loopViewport.addEventListener(
+      'focusout',
+      (e) => {
+        if (msState && !loopViewport.contains(e.relatedTarget)) msState.loopPaused = false;
+      },
+      { signal }
+    );
+
+    loopViewport.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (!msState || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        loopDragStart = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          baseOffset: msState.loopOffset,
+          moved: false,
+        };
+      },
+      { signal }
+    );
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (!loopDragStart || !msState || e.pointerId !== loopDragStart.pointerId) return;
+        const dx = e.clientX - loopDragStart.startX;
+        const dy = e.clientY - loopDragStart.startY;
+        if (!loopDragStart.moved && isDragClickSuppressed(loopDragStart.startX, loopDragStart.startY, e.clientX, e.clientY, 6)) {
+          if (Math.abs(dx) >= Math.abs(dy)) {
+            loopDragStart.moved = true;
+            msState.loopDragging = true;
+            loopViewport.classList.add('is-dragging');
+          } else {
+            loopDragStart = null;
+            return;
+          }
+        }
+        if (loopDragStart && loopDragStart.moved && msState.loopCycleWidth > 0) {
+          msState.loopOffset = wrapLoopOffset(loopDragStart.baseOffset + dx, msState.loopCycleWidth);
+          loopTrack.style.transform = `translate3d(${msState.loopOffset.toFixed(2)}px, 0, 0)`;
+        }
+      },
+      { signal }
+    );
+
+    const endLoopDrag = (e) => {
+      if (!loopDragStart || e.pointerId !== loopDragStart.pointerId) return;
+      if (loopDragStart.moved) {
+        suppressLoopClickUntil = performance.now() + 260;
+      }
+      loopDragStart = null;
+      if (msState) msState.loopDragging = false;
+      loopViewport.classList.remove('is-dragging');
+    };
+    window.addEventListener('pointerup', endLoopDrag, { signal });
+    window.addEventListener('pointercancel', endLoopDrag, { signal });
+
+    loopViewport.addEventListener(
+      'wheel',
+      (e) => {
+        if (!msState || msState.loopCycleWidth <= 0) return;
+        const horizontalIntent = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+        if (!horizontalIntent) return;
+        e.preventDefault();
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        msState.loopOffset = wrapLoopOffset(msState.loopOffset - delta, msState.loopCycleWidth);
+        loopTrack.style.transform = `translate3d(${msState.loopOffset.toFixed(2)}px, 0, 0)`;
+      },
+      { passive: false, signal }
+    );
+
+    loopTrack.addEventListener(
+      'click',
+      (e) => {
+        if (performance.now() < suppressLoopClickUntil) {
+          e.preventDefault();
+          return;
+        }
+        const btn = e.target.closest('.ms-loop-year-btn');
+        if (btn && btn.dataset.year) {
+          setActiveYear(btn.dataset.year, true);
+        }
+      },
+      { signal }
+    );
+  }
+
+  // Year Galleries: Drag, Swipe, Wheel, Arrows & Signature Cursor-Responsive Red Illumination
+  galleries.forEach((g) => {
+    let dragState = null;
+    let suppressCardTapUntil = 0;
+
+    g.viewport.addEventListener('pointerenter', () => { g.paused = true; }, { signal });
+    g.viewport.addEventListener('pointerleave', () => { g.paused = false; }, { signal });
+    g.viewport.addEventListener('focusin', () => { g.paused = true; }, { signal });
+    g.viewport.addEventListener(
+      'focusout',
+      (e) => {
+        if (!g.viewport.contains(e.relatedTarget)) g.paused = false;
+      },
+      { signal }
+    );
+
+    g.viewport.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        dragState = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          baseOffset: g.offset,
+          moved: false,
+        };
+      },
+      { signal }
+    );
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (!dragState || e.pointerId !== dragState.pointerId) return;
+        const dx = e.clientX - dragState.startX;
+        const dy = e.clientY - dragState.startY;
+        if (!dragState.moved && isDragClickSuppressed(dragState.startX, dragState.startY, e.clientX, e.clientY, 6)) {
+          if (Math.abs(dx) >= Math.abs(dy)) {
+            dragState.moved = true;
+            g.dragging = true;
+            g.viewport.classList.add('is-dragging');
+          } else {
+            dragState = null;
+            return;
+          }
+        }
+        if (dragState && dragState.moved && g.halfWidth > 0) {
+          g.offset = wrapLoopOffset(dragState.baseOffset + dx, g.halfWidth);
+          g.track.style.transform = `translate3d(${g.offset.toFixed(2)}px, 0, 0)`;
+        }
+      },
+      { signal }
+    );
+
+    const endGalleryDrag = (e) => {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      if (dragState.moved) suppressCardTapUntil = performance.now() + 260;
+      dragState = null;
+      g.dragging = false;
+      g.viewport.classList.remove('is-dragging');
+    };
+    window.addEventListener('pointerup', endGalleryDrag, { signal });
+    window.addEventListener('pointercancel', endGalleryDrag, { signal });
+
+    g.viewport.addEventListener(
+      'wheel',
+      (e) => {
+        if (g.halfWidth <= 0) return;
+        const horizontalIntent = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+        if (!horizontalIntent) return;
+        e.preventDefault();
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        g.offset = wrapLoopOffset(g.offset - delta, g.halfWidth);
+        g.track.style.transform = `translate3d(${g.offset.toFixed(2)}px, 0, 0)`;
+      },
+      { passive: false, signal }
+    );
+
+    // Cursor-Responsive Red Illumination on each frame (CSS custom props, zero layout thrash)
+    g.track.querySelectorAll('.ms-gallery-card').forEach((card) => {
+      let cachedRect = null;
+      card.addEventListener(
+        'pointerenter',
+        () => {
+          cachedRect = card.getBoundingClientRect();
+        },
+        { signal }
+      );
+      card.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerType === 'touch' || prefersReducedMotion) return;
+          if (!cachedRect) cachedRect = card.getBoundingClientRect();
+          const vars = calcGalleryGlowVars(
+            e.clientX,
+            e.clientY,
+            cachedRect.left,
+            cachedRect.top,
+            cachedRect.width,
+            cachedRect.height
+          );
+          card.style.setProperty('--mx', `${vars.mxPct}%`);
+          card.style.setProperty('--my', `${vars.myPct}%`);
+        },
+        { passive: true, signal }
+      );
+      card.addEventListener(
+        'pointerleave',
+        () => {
+          cachedRect = null;
+        },
+        { signal }
+      );
+      card.addEventListener(
+        'click',
+        () => {
+          if (performance.now() < suppressCardTapUntil) return;
+          if (isTouchDevice() || window.innerWidth <= 768) {
+            card.classList.add('is-touch-lit');
+            routeTimers.push(setTimeout(() => card.classList.remove('is-touch-lit'), 900));
+          }
+        },
+        { signal }
+      );
+    });
+  });
+
+  // Gallery Prev / Next button nudges
+  section.querySelectorAll('.ms-gallery-prev, .ms-gallery-next').forEach((btn) => {
+    btn.addEventListener(
+      'click',
+      () => {
+        const yr = btn.getAttribute('data-gallery-year');
+        const g = galleries.find((item) => item.year === yr);
+        if (!g || g.halfWidth <= 0) return;
+        const step = btn.classList.contains('ms-gallery-prev') ? 320 : -320;
+        g.offset = wrapLoopOffset(g.offset + step, g.halfWidth);
+        g.track.style.transform = `translate3d(${g.offset.toFixed(2)}px, 0, 0)`;
+      },
+      { signal }
+    );
+  });
+
+  // Scroll-triggered Impact Count-Up + Ledger Reveals + Section Visibility Guard
+  const impactBand = $('ms-impact-band');
+  const impactCells = Array.from(section.querySelectorAll('.ms-impact-cell'));
+  const ledgerRows = Array.from(section.querySelectorAll('.ms-ledger-row'));
+  let msImpactAnimated = false;
+
+  const runMsImpactCountUp = () => {
+    if (msImpactAnimated) return;
+    msImpactAnimated = true;
+    impactCells.forEach((cell) => cell.classList.add('is-revealed'));
+
+    if (prefersReducedMotion) {
+      IMPACT_METRICS.forEach((m) => {
+        const el = $(m.id);
+        if (el) el.textContent = m.staticDisplay;
+      });
+      return;
+    }
+
+    const duration = 1400;
+    const startTime = performance.now();
+    const tick = (now) => {
+      if (currentPath !== '/about') return;
+      const progress = clamp((now - startTime) / duration, 0, 1);
+      IMPACT_METRICS.forEach((m) => {
+        const el = $(m.id);
+        if (el) el.textContent = formatImpactMetricDisplay(progress, m);
+      });
+      if (progress < 1) {
+        impactCounterRafId = requestAnimationFrame(tick);
+      } else {
+        impactCounterRafId = null;
+      }
+    };
+    impactCounterRafId = requestAnimationFrame(tick);
+  };
+
+  if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+    impactCells.forEach((c) => c.classList.add('is-revealed'));
+    ledgerRows.forEach((r) => r.classList.add('is-revealed'));
+  } else {
+    timelineObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === section) {
+            if (msState) msState.sectionInView = entry.isIntersecting;
+            return;
+          }
+          if (entry.isIntersecting) {
+            if (entry.target === impactBand) {
+              runMsImpactCountUp();
+              if (timelineObserver) timelineObserver.unobserve(impactBand);
+            } else if (entry.target.classList.contains('ms-ledger-row')) {
+              entry.target.classList.add('is-revealed');
+              if (timelineObserver) timelineObserver.unobserve(entry.target);
+            }
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    timelineObserver.observe(section);
+    if (impactBand) timelineObserver.observe(impactBand);
+    ledgerRows.forEach((row) => timelineObserver.observe(row));
+
+    if (impactBand) {
+      const r = impactBand.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.9 && r.bottom > 0) {
+        runMsImpactCountUp();
+      }
+    }
+    ledgerRows.forEach((row) => {
+      const r = row.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.94 && r.bottom > 0) {
+        row.classList.add('is-revealed');
+      }
+    });
+  }
+
+  routeCleanupFns.push(() => {
+    msState = null;
+  });
 }
 
 function updateSkillsSkew() {
@@ -6111,7 +6959,6 @@ function loop(time) {
     if (currentPath === '/') {
       updateHomeExtensions();
     } else if (currentPath === '/about') {
-      updateTimelineProgress();
       updateAboutExtensions();
     } else if (currentPath === '/work') {
       updateParallaxImages();
@@ -6137,6 +6984,7 @@ function loop(time) {
   }
   if (currentPath === '/about') {
     updateMarquee();
+    updateMilestonesAnimation(time);
   }
   updateMagnetic(wasScrollDirty || wasPointerDirty);
   if (currentPath === '/work') {
