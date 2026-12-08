@@ -52,20 +52,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, className 
   return (
     <div className={`landing-page-root min-h-screen bg-[var(--bg,#0a0a0b)] text-[var(--ink,#f4f1ea)] ${className}`}>
       {/* Top Navigation Bar */}
-      <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-6 mix-blend-difference">
+      <header className="fixed top-0 left-0 right-0 z-50 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-6 md:px-12 py-6 pointer-events-none">
         <a
           href="/"
-          className="flex items-center gap-2.5 text-lg md:text-xl font-semibold tracking-wider text-[var(--ink,#f4f1ea)] no-underline focus:outline-none focus:ring-2 focus:ring-[var(--ink,#f4f1ea)]"
+          className="col-start-2 row-start-1 justify-self-center flex items-center gap-2.5 text-lg md:text-xl font-semibold tracking-wider text-[var(--ink,#f4f1ea)] no-underline whitespace-nowrap pointer-events-auto focus:outline-none focus:ring-2 focus:ring-[var(--ink,#f4f1ea)]"
           onClick={(e) => handleNav(e, '/')}
           aria-label="ARTISTDEV07 Home"
         >
-          <svg viewBox="0 0 22 18" className="w-5 h-4 fill-current">
+          <svg viewBox="0 0 22 18" className="w-5 h-4 fill-current shrink-0" aria-hidden="true">
             <path d="M11 0l11 18h-6.200L11 9.600 6.200 18H0z" />
           </svg>
-          <span>ARTISTDEV07</span>
+          <span>ARTIST<span className="brand-dev-red text-[#FF0000]">DEV</span>07</span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8 font-mono text-xs tracking-widest" aria-label="Main Navigation">
+        <nav className="col-start-1 row-start-1 justify-self-start hidden md:flex items-center gap-5 lg:gap-8 font-mono text-xs tracking-widest pointer-events-auto" aria-label="Main Navigation">
           <a href="/work" onClick={(e) => handleNav(e, '/work')} className="hover:text-[var(--mid,#8d8b86)] transition-colors">
             WORK
           </a>
@@ -83,7 +83,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, className 
         <a
           href="/contact"
           onClick={(e) => handleNav(e, '/contact')}
-          className="font-mono text-xs tracking-widest border border-[var(--line,rgba(244,241,234,0.2))] px-4 py-2 hover:bg-[var(--ink,#f4f1ea)] hover:text-[var(--bg,#0a0a0b)] transition-all"
+          className="col-start-3 row-start-1 justify-self-end font-mono text-xs tracking-widest border border-[var(--line,rgba(244,241,234,0.2))] px-4 py-2 whitespace-nowrap pointer-events-auto hover:bg-[var(--ink,#f4f1ea)] hover:text-[var(--bg,#0a0a0b)] transition-all"
         >
           LET'S TALK
         </a>
@@ -92,14 +92,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, className 
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex flex-col justify-center px-6 md:px-12 pt-28 pb-16">
         <div className="font-mono text-xs md:text-sm tracking-widest text-[var(--mid,#8d8b86)] mb-6">
-          [ 00 / ARTISTDEV07 DIGITAL STUDIO ]
+          [ 00 / ARTIST<span className="brand-dev-red text-[#FF0000]">DEV</span>07 DIGITAL STUDIO ]
         </div>
         <h1 className="font-['Inter_Tight',sans-serif] text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-medium tracking-tight leading-[0.95] max-w-6xl mb-8">
           CRAFT IN MOTION.
         </h1>
         <p className="font-mono text-sm md:text-base text-[#b4b1a8] max-w-2xl leading-relaxed">
           Autonomous systems, real-time WebGL spatial physics, and editorial web experiences engineered by{' '}
-          <strong className="text-[var(--ink,#f4f1ea)] font-medium">ARTISTDEV07</strong>.
+          <strong className="text-[var(--ink,#f4f1ea)] font-medium">ARTIST<span className="brand-dev-red text-[#FF0000]">DEV</span>07</strong>.
         </p>
 
         <div className="mt-12 flex flex-wrap gap-4 font-mono text-xs tracking-wider">
@@ -329,7 +329,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, className 
             Every transition is mathematically considered, eliminating decorative noise in pursuit of uncompromising aesthetic rigor.
           </p>
           <div className="mt-12 flex items-center justify-between font-mono text-xs tracking-widest border-t border-[rgba(10,10,11,0.2)] pt-6">
-            <span>CURATED & ENGINEERED BY ARTISTDEV07</span>
+            <span>CURATED & ENGINEERED BY ARTIST<span className="brand-dev-red text-[#FF0000]">DEV</span>07</span>
             <span>2026 CODEX</span>
           </div>
         </div>

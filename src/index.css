@@ -6,6 +6,13 @@
   --font-mono-bento: "JetBrains Mono", "IBM Plex Mono", monospace;
 }
 
+.brand-ai-red,
+.brand-dev-red,
+.brand-copy-red {
+  color: #FF0000 !important;
+  fill: #FF0000 !important;
+}
+
 .bento-dot-canvas {
   background-color: #09090B;
   background-image: radial-gradient(rgba(244, 241, 234, 0.04) 1px, transparent 1px);

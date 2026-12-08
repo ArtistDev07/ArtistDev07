@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, className = '' }) =>
           <span className="magnetic-text">LET'S TALK</span>
         </a>
       </div>
-      <div className="footer-bottom">
+      <div className="footer-bottom flex justify-center w-full">
         <svg
           viewBox="0 0 1440 220"
           width="100%"
@@ -58,7 +58,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, className = '' }) =>
             fontSize="160"
             letterSpacing="-0.04em"
           >
-            ARTISTDEV07 ©
+            ARTIST<tspan className="brand-dev-red" fill="#FF0000">DEV</tspan>07 <tspan className="brand-copy-red" fill="#FF0000">©</tspan>
           </text>
         </svg>
       </div>

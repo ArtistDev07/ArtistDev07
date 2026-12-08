@@ -59,20 +59,20 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate, classNam
   return (
     <div className={`register-page-root min-h-screen bg-[var(--bg,#0a0a0b)] text-[var(--ink,#f4f1ea)] ${className}`}>
       {/* Persistent Navigation */}
-      <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-6 mix-blend-difference">
+      <header className="fixed top-0 left-0 right-0 z-50 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-6 md:px-12 py-6 pointer-events-none">
         <a
           href="/"
-          className="flex items-center gap-2.5 text-lg md:text-xl font-semibold tracking-wider text-[var(--ink,#f4f1ea)] no-underline focus:outline-none focus:ring-2 focus:ring-[var(--ink,#f4f1ea)]"
+          className="col-start-2 row-start-1 justify-self-center flex items-center gap-2.5 text-lg md:text-xl font-semibold tracking-wider text-[var(--ink,#f4f1ea)] no-underline whitespace-nowrap pointer-events-auto focus:outline-none focus:ring-2 focus:ring-[var(--ink,#f4f1ea)]"
           onClick={(e) => handleNav(e, '/')}
           aria-label="ARTISTDEV07 Home"
         >
-          <svg viewBox="0 0 22 18" className="w-5 h-4 fill-current">
+          <svg viewBox="0 0 22 18" className="w-5 h-4 fill-current shrink-0" aria-hidden="true">
             <path d="M11 0l11 18h-6.200L11 9.600 6.200 18H0z" />
           </svg>
-          <span>ARTISTDEV07</span>
+          <span>ARTIST<span className="brand-dev-red text-[#FF0000]">DEV</span>07</span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8 font-mono text-xs tracking-widest" aria-label="Main Navigation">
+        <nav className="col-start-1 row-start-1 justify-self-start hidden md:flex items-center gap-5 lg:gap-8 font-mono text-xs tracking-widest pointer-events-auto" aria-label="Main Navigation">
           <a href="/work" onClick={(e) => handleNav(e, '/work')} className="hover:text-[var(--mid,#8d8b86)] transition-colors">
             WORK
           </a>
@@ -90,7 +90,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate, classNam
         <a
           href="/contact"
           onClick={(e) => handleNav(e, '/contact')}
-          className="font-mono text-xs tracking-widest border border-[var(--line,rgba(244,241,234,0.2))] px-4 py-2 hover:bg-[var(--ink,#f4f1ea)] hover:text-[var(--bg,#0a0a0b)] transition-all"
+          className="col-start-3 row-start-1 justify-self-end font-mono text-xs tracking-widest border border-[var(--line,rgba(244,241,234,0.2))] px-4 py-2 whitespace-nowrap pointer-events-auto hover:bg-[var(--ink,#f4f1ea)] hover:text-[var(--bg,#0a0a0b)] transition-all"
         >
           LET'S TALK
         </a>
@@ -107,7 +107,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate, classNam
         </h1>
 
         <p className="font-mono text-sm text-[#b4b1a8] max-w-2xl leading-relaxed mb-12">
-          Submit project parameters for direct review by <strong className="text-[var(--ink,#f4f1ea)] font-medium">ARTISTDEV07</strong>.
+          Submit project parameters for direct review by <strong className="text-[var(--ink,#f4f1ea)] font-medium">ARTIST<span className="brand-dev-red text-[#FF0000]">DEV</span>07</strong>.
           We collaborate with early-stage pioneers, tech accelerators, and creative studios.
         </p>
 
@@ -121,7 +121,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate, classNam
             </h2>
             <p className="font-mono text-xs md:text-sm text-[#b4b1a8] leading-relaxed mb-8">
               Thank you, {formData.fullName}. Your project inquiry has been queued for evaluation.
-              ARTISTDEV07 reviews briefs within 48 business hours.
+              ARTIST<span className="brand-dev-red text-[#FF0000]">DEV</span>07 reviews briefs within 48 business hours.
             </p>
             <button
               type="button"
@@ -259,7 +259,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onNavigate, classNam
 
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[var(--line,rgba(244,241,234,0.08))]">
               <div className="font-mono text-[11px] text-[var(--mid,#8d8b86)]">
-                DISPATCH DIRECTLY TO ARTISTDEV07
+                DISPATCH DIRECTLY TO ARTIST<span className="brand-dev-red text-[#FF0000]">DEV</span>07
               </div>
               <button
                 type="submit"
