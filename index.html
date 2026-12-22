@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" as="style" />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Red+Hat+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
     <style>
 :root{--bg:#0a0a0b;--ink:#f4f1ea;--mid:#8d8b86;--line:rgba(244,241,234,.14)}
@@ -933,11 +933,19 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
   .magnetic-btn{width:130px;height:130px;font-size:12px}
 }
 
-@media (min-width: 769px) and (max-width: 1150px) {
-  .top{left:20px;right:20px;gap:12px}
-  .nav-links{gap:14px}
-  .nav-link{font-size:11px;letter-spacing:.05em}
+@media (min-width: 769px) and (max-width: 1180px) {
+  .top{left:20px;right:20px;gap:10px}
+  .nav-links{gap:11px}
+  .nav-link{font-size:10.5px;letter-spacing:.03em}
   .acts a{padding:0 12px;font-size:11px}
+}
+@media (min-width: 769px) and (max-width: 920px) {
+  .top{left:14px;right:14px;gap:8px}
+  .logo{font-size:16px;letter-spacing:.07em;gap:7px}
+  .logo svg{width:19px;height:15px}
+  .nav-links{gap:8px}
+  .nav-link{font-size:9.5px;letter-spacing:.02em}
+  .acts a{padding:0 10px;font-size:10px;height:28px}
 }
 
 @media (min-width: 769px) and (max-width: 1100px) {
@@ -1053,6 +1061,596 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
   .approach-pipeline{grid-template-columns:repeat(2,1fr)}
   .principles-grid{grid-template-columns:1fr}
 }
+
+/* ---------- /journey — SONU. Blueprint Morphing Bento Experience ---------- */
+html.route-journey-lock,
+body.route-journey{
+  --ju:min(calc(100vw / 1440),calc(100svh / 900));
+  --j-page:#F1E9E1;
+  --j-card:#141210;
+  --j-tile:#D9D1C8;
+  --j-accent:#F4D4B4;
+  --j-accent-ink:#4C1A04;
+  --j-ink:#F6F1EC;
+  --j-pill:#FFFFFF;
+  --j-pill-ink:#141210;
+  height:100%;
+  overflow:hidden;
+  overscroll-behavior:none;
+  background:#000000;
+}
+body.route-journey{
+  touch-action:none;
+  -webkit-font-smoothing:antialiased;
+}
+body.route-journey #gl{display:none!important}
+body.route-journey .top{
+  position:fixed!important;
+  top:calc(max(6px,calc(8 * var(--ju))) + calc(22 * var(--ju)))!important;
+  left:calc(max(6px,calc(8 * var(--ju))) + calc(52 * var(--ju)))!important;
+  right:calc(max(6px,calc(8 * var(--ju))) + calc(52 * var(--ju)))!important;
+  height:max(40px,calc(56 * var(--ju)));
+  transform:none!important;
+  opacity:1!important;
+  z-index:120;
+}
+body.route-journey .top .logo,
+body.route-journey .top .nav-link{color:#F6F1EC}
+body.route-journey .top .logo svg{fill:#F6F1EC}
+body.route-journey .top .acts a,
+body.route-journey .top .acts button{border-color:rgba(246,241,236,.55);color:#F6F1EC}
+body.route-journey .top .acts a:hover,
+body.route-journey .top .acts button:hover{background:#FFFFFF;color:#141210;border-color:#FFFFFF}
+body.route-journey .top .hamburger-btn{border-color:rgba(246,241,236,.45)}
+body.route-journey .top .hamburger-btn span{background:#F6F1EC}
+
+.jny-stage{
+  --ju:min(calc(100vw / 1440),calc(100svh / 900));
+  --j-page:#F1E9E1;
+  --j-card:#141210;
+  --j-tile:#D9D1C8;
+  --j-accent:#F4D4B4;
+  --j-accent-ink:#4C1A04;
+  --j-ink:#F6F1EC;
+  --j-pill:#FFFFFF;
+  --j-pill-ink:#141210;
+  position:fixed;
+  inset:0;
+  background:#000000;
+  font-family:'Red Hat Mono',ui-monospace,monospace;
+  color:var(--j-ink);
+  overflow:hidden;
+}
+
+.jny-card{
+  position:fixed;
+  inset:max(6px,calc(8 * var(--ju)));
+  background:var(--j-card);
+  border-radius:0;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+.jny-reveal{opacity:0}
+.jny-stage.ready .jny-reveal{opacity:1}
+
+/* Title band (placed inside exact SONU title slot; global header owns the top nav row) */
+.jny-title-band{
+  position:absolute;
+  left:calc(58 * var(--ju));
+  right:calc(52 * var(--ju));
+  top:max(62px,calc(96 * var(--ju)));
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  z-index:5;
+  pointer-events:none;
+}
+.jny-title-left{min-width:0;display:flex;flex-direction:column;gap:max(3px,calc(6 * var(--ju)))}
+.jny-title{
+  font-family:'Inter Tight',system-ui,sans-serif;
+  font-size:72px;
+  font-weight:400;
+  line-height:1;
+  letter-spacing:-.01em;
+  color:var(--j-page);
+  margin:0;
+  outline:none;
+  white-space:nowrap;
+}
+
+
+/* Invisible measured grid + clip window (exact SONU coordinates) */
+.jny-grid{
+  position:absolute;
+  left:calc(52 * var(--ju));
+  right:calc(52 * var(--ju));
+  top:max(112px,calc(184 * var(--ju)));
+  bottom:max(80px,calc(105 * var(--ju)));
+  pointer-events:none;
+}
+.jny-clip{
+  position:absolute;
+  left:0;
+  right:0;
+  top:max(104px,calc(168 * var(--ju)));
+  bottom:max(72px,calc(92 * var(--ju)));
+  overflow:hidden;
+  z-index:2;
+}
+
+/* Morphing tiles */
+.jny-tile{
+  position:absolute;
+  left:0;
+  top:0;
+  border-radius:0;
+  overflow:hidden;
+  background:#0c0b0a;
+  contain:layout paint;
+  visibility:hidden;
+  transform-origin:0 0;
+  will-change:transform,width,height;
+}
+.jny-tile-blank{background:#0c0b0a;border:1px solid rgba(246,241,236,.12);box-sizing:border-box}
+.jny-tile-wave{background:var(--j-card)}
+.jny-card-accent{background:var(--j-accent);color:var(--j-accent-ink)}
+
+.jny-fit{
+  position:absolute;
+  left:0;
+  top:0;
+  overflow:hidden;
+  transform-origin:0 0;
+  will-change:transform;
+}
+.jny-fit-slot10{opacity:0;pointer-events:none;z-index:1}
+.jny-tile img{
+  position:absolute;
+  left:0;
+  top:0;
+  max-width:none;
+  display:block;
+  pointer-events:none;
+}
+
+/* Scrim for crisp statement contrast over tile C architectural photo */
+.jny-c-scrim{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(270deg,rgba(20,18,16,.72) 0%,rgba(20,18,16,.44) 55%,rgba(20,18,16,.18) 100%);
+  pointer-events:none;
+  z-index:1;
+}
+
+/* Statement text inside tile C */
+.jny-stmt{
+  position:absolute;
+  left:0;
+  top:0;
+  margin:0;
+  white-space:pre;
+  text-align:right;
+  font-family:'Red Hat Mono',ui-monospace,monospace;
+  font-weight:300;
+  color:var(--j-ink);
+  letter-spacing:-.01em;
+  transform-origin:0 0;
+  will-change:transform;
+  z-index:2;
+  pointer-events:none;
+}
+
+/* Paragraph in S9-S10 */
+.jny-para{
+  position:absolute;
+  margin:0;
+  font-family:'Red Hat Mono',ui-monospace,monospace;
+  font-weight:300;
+  font-size:max(15px,calc(32 * var(--ju)));
+  line-height:1.2;
+  letter-spacing:-.01em;
+  color:var(--j-ink);
+  white-space:pre-wrap;
+  z-index:1;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+/* Apricot card typography (exact SONU metrics) */
+.jny-c1-text{
+  position:absolute;
+  left:calc(32 * var(--ju));
+  top:calc(28 * var(--ju));
+  right:calc(28 * var(--ju));
+  margin:0;
+  font-size:max(14px,calc(28 * var(--ju)));
+  line-height:1.24;
+  font-weight:400;
+  white-space:pre-wrap;
+  color:var(--j-accent-ink);
+}
+.jny-c1-arrow{
+  position:absolute;
+  right:calc(24 * var(--ju));
+  bottom:calc(24 * var(--ju));
+  width:max(32px,calc(48 * var(--ju)));
+  height:max(32px,calc(48 * var(--ju)));
+  border-radius:999px;
+  border:0;
+  background:var(--j-accent-ink);
+  color:var(--j-accent);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:transform .25s cubic-bezier(.22,1,.36,1);
+}
+.jny-c1-arrow:hover{transform:scale(1.08)}
+.jny-c1-arrow:focus-visible{outline:2px solid var(--j-accent-ink);outline-offset:3px}
+.jny-c1-arrow svg{width:44%;height:44%}
+
+.jny-c2-head{
+  position:absolute;
+  left:calc(40 * var(--ju));
+  top:calc(32 * var(--ju));
+  right:calc(40 * var(--ju));
+  margin:0;
+  font-size:max(15px,calc(36 * var(--ju)));
+  line-height:1.1;
+  font-weight:400;
+  white-space:pre-wrap;
+  color:var(--j-accent-ink);
+}
+.jny-c2-body{
+  position:absolute;
+  left:calc(40 * var(--ju));
+  right:calc(40 * var(--ju));
+  bottom:calc(28 * var(--ju));
+  margin:0;
+  font-size:max(11px,calc(15 * var(--ju)));
+  line-height:1.35;
+  color:var(--j-accent-ink);
+  transition:opacity .12s linear;
+}
+.jny-c3-num{
+  position:absolute;
+  left:calc(40 * var(--ju));
+  top:calc(28 * var(--ju));
+  margin:0;
+  font-size:max(36px,calc(104 * var(--ju)));
+  font-weight:300;
+  letter-spacing:-.03em;
+  line-height:1;
+  color:var(--j-accent-ink);
+}
+.jny-c3-body{
+  position:absolute;
+  left:calc(40 * var(--ju));
+  right:calc(40 * var(--ju));
+  bottom:calc(36 * var(--ju));
+  margin:0;
+  font-size:max(12px,calc(19 * var(--ju)));
+  line-height:1.3;
+  color:var(--j-accent-ink);
+}
+.jny-caret{
+  display:inline-block;
+  width:.55em;
+  height:.95em;
+  margin-left:.06em;
+  vertical-align:-.12em;
+  background:currentColor;
+}
+
+/* Footer band (exact SONU geometry) */
+.jny-footer{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:max(72px,calc(92 * var(--ju)));
+  z-index:5;
+  pointer-events:none;
+}
+.jny-footer-copy{
+  position:absolute;
+  right:calc(52 * var(--ju));
+  bottom:max(16px,calc(37 * var(--ju)));
+  margin:0;
+  font-size:max(11px,calc(14.5 * var(--ju)));
+  line-height:1.36;
+  letter-spacing:-.04em;
+  color:var(--j-ink);
+  text-align:right;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Explore Journey Dossier Dialog */
+.jny-dossier{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:max(10px,calc(24 * var(--ju)));
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .28s cubic-bezier(.22,1,.36,1);
+}
+.jny-dossier.is-open{opacity:1;pointer-events:auto}
+.jny-dossier-backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(20,18,16,.74);
+  backdrop-filter:blur(8px);
+}
+.jny-dossier-panel{
+  position:relative;
+  z-index:1;
+  width:min(1260px,100%);
+  max-height:88svh;
+  background:var(--j-card);
+  color:var(--j-ink);
+  border:1px solid rgba(246,241,236,.16);
+  border-radius:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transform:translateY(28px);
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
+  outline:none;
+}
+.jny-dossier.is-open .jny-dossier-panel{transform:translateY(0)}
+.jny-dossier-header{
+  padding:24px 28px 16px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  border-bottom:1px solid rgba(246,241,236,.12);
+}
+.jny-dos-kicker{font-size:11px;letter-spacing:.1em;color:rgba(246,241,236,.68);margin-bottom:6px}
+.jny-dos-hero-title{font-size:clamp(22px,3vw,36px);font-weight:400;letter-spacing:-.02em;margin:0;color:var(--j-page)}
+.jny-dossier-close{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  height:40px;
+  padding:0 6px 0 18px;
+  border-radius:999px;
+  border:0;
+  background:var(--j-pill);
+  color:var(--j-pill-ink);
+  font-family:'Red Hat Mono',ui-monospace,monospace;
+  font-size:12px;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.jny-dossier-close-dot{
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  background:var(--j-pill-ink);
+  color:var(--j-pill);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+}
+.jny-dossier-tabs{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  overflow-x:auto;
+  padding:12px 28px;
+  border-bottom:1px solid rgba(246,241,236,.1);
+  scrollbar-width:none;
+}
+.jny-dossier-tabs::-webkit-scrollbar{display:none}
+.jny-dossier-tabs a{
+  font-size:11px;
+  letter-spacing:.04em;
+  color:var(--j-ink);
+  text-decoration:none;
+  padding:7px 14px;
+  border-radius:999px;
+  border:1px solid rgba(246,241,236,.22);
+  white-space:nowrap;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.jny-dossier-tabs a:hover{background:var(--j-accent);color:var(--j-accent-ink);border-color:var(--j-accent)}
+.jny-dossier-scroll{
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+  padding:24px 28px 36px;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+.jny-dos-sec{scroll-margin-top:16px}
+.jny-dos-sec-title{
+  font-size:11px;
+  letter-spacing:.12em;
+  color:var(--j-accent);
+  margin-bottom:16px;
+  padding-bottom:8px;
+  border-bottom:1px solid rgba(244,212,180,.28);
+}
+.jny-dos-lead{font-size:clamp(13px,1.5vw,16px);color:var(--j-accent);margin:0 0 8px}
+.jny-dos-sublead{font-size:clamp(16px,2vw,22px);font-weight:300;color:var(--j-page);margin:0 0 14px;line-height:1.35}
+.jny-dos-p{font-size:13px;line-height:1.65;color:rgba(246,241,236,.84);margin:0 0 12px}
+.jny-dos-socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.jny-dos-social{
+  font-size:11px;
+  color:var(--j-ink);
+  text-decoration:none;
+  padding:7px 14px;
+  border-radius:999px;
+  border:1px solid rgba(246,241,236,.3);
+  transition:background .2s,color .2s,border-color .2s;
+}
+.jny-dos-social:hover{background:var(--j-pill);color:var(--j-pill-ink);border-color:var(--j-pill)}
+.jny-dos-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.jny-dos-card{
+  background:rgba(246,241,236,.04);
+  border:1px solid rgba(246,241,236,.12);
+  border-radius:0;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.jny-dos-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.jny-dos-year{font-size:28px;font-weight:300;color:var(--j-accent);letter-spacing:-.03em;line-height:1}
+.jny-dos-tag,.jny-dos-status{
+  font-size:10.5px;
+  letter-spacing:.08em;
+  color:var(--j-accent-ink);
+  background:var(--j-accent);
+  padding:4px 10px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.jny-dos-sub{font-size:15px;font-weight:500;color:var(--j-page);margin:0;line-height:1.35}
+.jny-dos-meta{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:rgba(246,241,236,.72)}
+.jny-dos-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.5;color:rgba(246,241,236,.84)}
+.jny-dos-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.jny-dos-stat{
+  background:var(--j-accent);
+  color:var(--j-accent-ink);
+  border-radius:0;
+  padding:18px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.jny-dos-stat-num{font-size:clamp(22px,2.4vw,34px);font-weight:300;letter-spacing:-.03em;line-height:1}
+.jny-dos-stat-lbl{font-size:11px;line-height:1.35}
+.jny-dos-skills{display:flex;flex-direction:column;border-top:1px solid rgba(246,241,236,.12)}
+.jny-dos-skill-row{
+  display:grid;
+  grid-template-columns:180px minmax(0,1fr);
+  gap:16px;
+  padding:13px 0;
+  border-bottom:1px solid rgba(246,241,236,.12);
+  font-size:12.5px;
+  line-height:1.5;
+}
+.jny-dos-skill-cat{color:var(--j-accent);font-weight:500}
+.jny-dos-skill-items{color:rgba(246,241,236,.86)}
+.jny-dos-closing{
+  background:var(--j-accent);
+  color:var(--j-accent-ink);
+  border-radius:0;
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.jny-dos-closing-line{font-size:clamp(20px,3vw,34px);font-weight:300;letter-spacing:-.02em;line-height:1.12}
+.jny-dos-closing-meta{
+  margin-top:16px;
+  padding-top:12px;
+  border-top:1px solid rgba(76,26,4,.22);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  font-size:11.5px;
+}
+
+@media (max-width:900px){
+  .jny-footer-copy{display:none}
+  .jny-dos-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jny-dos-grid-2{grid-template-columns:1fr}
+  .jny-dos-skill-row{grid-template-columns:1fr;gap:4px}
+}
+
+/* Phone portrait (max-width: 700px and portrait) — exact SONU transposed layout */
+@media (max-width:700px) and (orientation:portrait){
+  html.route-journey-lock,
+  body.route-journey,
+  .jny-stage{
+    --ju:min(calc(100vw / 390),calc(100svh / 844));
+  }
+  body.route-journey .top{
+    top:calc(max(6px,calc(6 * var(--ju))) + calc(16 * var(--ju)))!important;
+    left:calc(max(6px,calc(6 * var(--ju))) + calc(16 * var(--ju)))!important;
+    right:calc(max(6px,calc(6 * var(--ju))) + calc(16 * var(--ju)))!important;
+    height:calc(44 * var(--ju));
+  }
+  .jny-card{
+    inset:max(6px,calc(6 * var(--ju)));
+    border-radius:0;
+  }
+  .jny-title-band{
+    left:calc(20 * var(--ju));
+    right:calc(16 * var(--ju));
+    top:calc(74 * var(--ju));
+  }
+  .jny-title{font-size:clamp(42px,7.2vw,124px)}
+  .jny-grid{
+    left:calc(16 * var(--ju));
+    right:calc(16 * var(--ju));
+    top:calc(152 * var(--ju));
+    bottom:calc(150 * var(--ju));
+  }
+  .jny-clip{
+    top:calc(142 * var(--ju));
+    bottom:calc(140 * var(--ju));
+  }
+  .jny-tile{border-radius:0}
+  .jny-c1-text{left:calc(14 * var(--ju));top:calc(14 * var(--ju));right:calc(12 * var(--ju));font-size:max(11px,calc(14.5 * var(--ju)));line-height:1.22}
+  .jny-c1-arrow{right:calc(12 * var(--ju));bottom:calc(12 * var(--ju));width:calc(32 * var(--ju));height:calc(32 * var(--ju))}
+  .jny-c2-head{left:calc(14 * var(--ju));top:calc(14 * var(--ju));right:calc(12 * var(--ju));font-size:max(11px,calc(17 * var(--ju)))}
+  .jny-c2-body{left:calc(14 * var(--ju));right:calc(12 * var(--ju));bottom:calc(14 * var(--ju));font-size:max(11px,calc(12 * var(--ju)))}
+  .jny-c3-num{left:calc(18 * var(--ju));top:calc(16 * var(--ju));font-size:max(34px,calc(56 * var(--ju)))}
+  .jny-c3-body{left:calc(18 * var(--ju));right:calc(18 * var(--ju));bottom:calc(18 * var(--ju));font-size:max(11px,calc(14 * var(--ju)))}
+  .jny-para{font-size:max(12px,calc(15 * var(--ju)));line-height:1.34}
+  .jny-footer{height:calc(140 * var(--ju))}
+  .jny-footer-copy{
+    display:flex;
+    left:calc(22 * var(--ju));
+    right:calc(22 * var(--ju));
+    bottom:calc(28 * var(--ju));
+    font-size:max(11px,calc(12 * var(--ju)));
+    text-align:left;
+  }
+  .jny-dossier{padding:0}
+  .jny-dossier-panel{max-height:92svh;border-radius:0}
+  .jny-dossier-header,.jny-dossier-tabs,.jny-dossier-scroll{padding-left:18px;padding-right:18px}
+}
+
+/* Short landscape (max-height: 500px and landscape) — exact SONU spec */
+@media (max-height:500px) and (orientation:landscape){
+  body.route-journey .top{
+    top:16px!important;
+    height:36px!important;
+  }
+  .jny-title-band{top:52px}
+  .jny-title{font-size:26px}
+  .jny-grid{top:90px;bottom:62px}
+  .jny-clip{top:84px;bottom:56px}
+  .jny-tile{border-radius:0}
+  .jny-c1-text,.jny-c2-head{left:14px;top:10px;right:14px;font-size:12px;line-height:1.18}
+  .jny-c1-arrow{right:10px;bottom:10px;width:26px;height:26px}
+  .jny-c2-body,.jny-c3-body{left:14px;right:14px;bottom:10px;font-size:11px}
+  .jny-c3-num{left:14px;top:10px;font-size:34px}
+  .jny-para{font-size:13px}
+  .jny-footer{height:56px}
+  .jny-footer-copy{bottom:12px;font-size:11px;right:52px}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  .jny-reveal{opacity:1!important;transform:none!important}
+  .jny-dossier,.jny-dossier-panel{transition:none!important}
+}
     </style>
   </head>
   <body>
@@ -1097,6 +1695,7 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
       <ul class="mobile-nav-list">
         <li class="mobile-nav-item"><a href="/" class="mobile-nav-link">HOME</a></li>
         <li class="mobile-nav-item"><a href="/work" class="mobile-nav-link">WORK</a></li>
+        <li class="mobile-nav-item"><a href="/journey" class="mobile-nav-link">JOURNEY</a></li>
         <li class="mobile-nav-item"><a href="/credentials" class="mobile-nav-link">CREDENTIALS</a></li>
         <li class="mobile-nav-item"><a href="/about" class="mobile-nav-link">ABOUT</a></li>
         <li class="mobile-nav-item"><a href="/contact" class="mobile-nav-link">CONTACT</a></li>
@@ -1110,6 +1709,7 @@ body.fixed-nav-visible .subpage-topbar{top:74px}
       </a>
       <nav class="nav-links">
         <a href="/work" class="nav-link">WORK</a>
+        <a href="/journey" class="nav-link">JOURNEY</a>
         <a href="/credentials" class="nav-link">CREDENTIALS</a>
         <a href="/about" class="nav-link">ABOUT</a>
         <a href="/contact" class="nav-link">CONTACT</a>
@@ -1158,6 +1758,7 @@ import { analytics } from '/src/analytics.ts';
 import { initWebVitals } from '/src/vitals.ts';
 import { EXTENSION_ASSETS } from '/src/extensionAssets.ts';
 import { formatBrandHighlightsHtml } from '/src/brand.ts';
+import { renderJourneyMarkup, mountJourneyPage } from '/src/journey.ts';
 import {
   WORK_MARQUEE_ITEMS,
   SYSTEMS_MARQUEE_ITEMS,
@@ -1920,6 +2521,7 @@ const routes = {
   '/work/systems': renderWorkSystems,
   '/work/studio': renderWorkStudio,
   '/work/editorial': renderWorkEditorial,
+  '/journey': renderJourney,
   '/credentials': renderCredentials,
   '/about': renderAbout,
   '/contact': renderContact,
@@ -1950,6 +2552,11 @@ const routeMetadata = {
     title: 'ArtistDev — Editorial, Tech Presentations & Writing',
     description: 'Technical slide decks and deep-dive engineering articles.',
     announcer: 'Navigated to Work Editorial Showcase',
+  },
+  '/journey': {
+    title: 'ARTISTDEV07 — THE JOURNEY SO FAR (2023–2026)',
+    description: 'Four years of learning by building, leading by doing, and creating opportunities across engineering, community, and leadership.',
+    announcer: 'Navigated to The Journey',
   },
   '/credentials': {
     title: 'ArtistDev — Credentials & Continuous Learning',
@@ -2338,6 +2945,7 @@ function getFooterMarkup() {
         <nav class="footer-sitemap" aria-label="Footer Site Map">
           <a href="/" class="footer-link">HOME</a>
           <a href="/work" class="footer-link">WORK</a>
+          <a href="/journey" class="footer-link">JOURNEY</a>
           <a href="/credentials" class="footer-link">CREDENTIALS</a>
           <a href="/about" class="footer-link">ABOUT</a>
           <a href="/contact" class="footer-link">CONTACT</a>
@@ -4299,8 +4907,25 @@ let routeAbortController = null;
 let routeTimers = [];
 let routeCleanupFns = [];
 let impactCounterRafId = null;
+let journeyController = null;
+
+function renderJourney() {
+  document.documentElement.classList.add('route-journey-lock');
+  document.body.classList.add('route-journey');
+  if (lenis) lenis.stop();
+  appContainer.innerHTML = renderJourneyMarkup(EXTENSION_ASSETS);
+}
 
 function cleanupRouteEffects() {
+  if (journeyController) {
+    try { journeyController.destroy(); } catch (_) {}
+    journeyController = null;
+  }
+  document.documentElement.classList.remove('route-journey-lock');
+  document.body.classList.remove('route-journey');
+  if (lenis && currentPath !== '/journey') {
+    lenis.start();
+  }
   if (routeAbortController) {
     routeAbortController.abort();
     routeAbortController = null;
@@ -4455,6 +5080,19 @@ function initRouteEffects(path) {
     analytics.bindWorkCardTracking(document, signal);
     updateHorizontalSection();
     updateHomeExtensions();
+  } else if (path === '/journey') {
+    document.documentElement.classList.add('route-journey-lock');
+    document.body.classList.add('route-journey');
+    if (lenis) lenis.stop();
+    journeyController = mountJourneyPage({
+      assets: EXTENSION_ASSETS,
+      prefersReducedMotion,
+      isOverlayOpen: () =>
+        Boolean(
+          (mobileMenu && mobileMenu.classList.contains('is-open')) ||
+          (contactDrawer && contactDrawer.classList.contains('is-open'))
+        ),
+    });
   } else if (path === '/work') {
     bindCardTiltEvents(signal);
     updateHorizontalSection();
@@ -5211,7 +5849,7 @@ function closeMobileMenu(restoreFocusToToggle = false) {
     mobileMenuCloseTimer = null;
   }
 
-  if (lenis && !prefersReducedMotion) lenis.start();
+  if (lenis && !prefersReducedMotion && currentPath !== '/journey') lenis.start();
   if (Math.abs((window.scrollY || window.pageYOffset || 0) - mobileMenuSavedScrollY) > 1) {
     window.scrollTo(0, mobileMenuSavedScrollY);
   }
