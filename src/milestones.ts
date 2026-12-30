@@ -125,7 +125,7 @@ export const YEAR_STORIES: readonly YearStory[] = [
   {
     year: '2024',
     index: 'CHAPTER 02',
-    title: 'FROM PARTICIPATION TO EXECUTION',
+    title: 'LEARNING TO BUILDING',
     subtitle: 'Applied AI Bootcamps · UI/UX Systems · Shipping Prototypes',
     summary:
       'Transitioned from learning fundamentals to shipping functional prototypes—completing Google UX Design and Prompting tracks, joining the AI Builders Lab bootcamp, and uniting interface clarity with real engineering workflows.',

@@ -6062,27 +6062,15 @@ function getMilestonesSectionHtml() {
         <div class="ms-year-head">
           <div>
             <span class="ms-year-chapter-tag">${story.index} · ${story.year}</span>
-            <h3 class="ms-year-big">${story.year === '2026' ? '' : `${story.year} — `}${formatBrandHighlightsHtml(story.title)}</h3>
-            <div class="ms-year-subtitle">${formatBrandHighlightsHtml(story.subtitle)}</div>
+            <h3 class="ms-year-big">${formatBrandHighlightsHtml(story.title)}</h3>
+            ${story.year === '2026' ? `<div class="ms-year-subtitle">${formatBrandHighlightsHtml(story.subtitle)}</div>` : ''}
           </div>
           <div class="ms-year-narrative">
             <p class="ms-year-summary">${formatBrandHighlightsHtml(story.summary)}</p>
-            ${story.year !== '2026' ? `<div class="ms-focus-line"><strong>FOCUS AREAS:</strong> ${story.focusAreas.map((f) => formatBrandHighlightsHtml(f)).join(' · ')}</div>` : ''}
           </div>
         </div>
         ${milestones2026Html}
-        <div class="ms-gallery-header">
-          ${story.year !== '2026' ? `<span class="ms-gallery-label">[ ${story.year} VISUAL ARCHIVE — DRAG, SWIPE OR HOVER TO ILLUMINATE ]</span>` : ''}
-          <div class="ms-gallery-nav">
-            <button type="button" class="ms-gallery-btn ms-gallery-prev" data-gallery-year="${story.year}" aria-label="Scroll ${story.year} gallery previous">←</button>
-            <button type="button" class="ms-gallery-btn ms-gallery-next" data-gallery-year="${story.year}" aria-label="Scroll ${story.year} gallery next">→</button>
-          </div>
-        </div>
-        <div class="ms-gallery-viewport" data-gallery-viewport="${story.year}">
-          <div class="ms-gallery-track" data-gallery-track="${story.year}">
-            ${slidesHtml}
-          </div>
-        </div>
+        <div class="ms-gallery-viewport" data-gallery-viewport="${story.year}"></div>
       </section>
     `;
   }).join('');
@@ -6127,12 +6115,6 @@ function getMilestonesSectionHtml() {
 
       <!-- 2. Horizontal 4-Year Timeline & Individual Year Story Galleries -->
       <div class="ms-ribbon-band">
-        <div class="ms-ribbon-bar">
-          <div class="ms-year-controls" role="tablist" aria-label="Journey chapters by year">
-            ${yearTabsHtml}
-            <button type="button" id="ms-view-all-btn" class="ms-view-toggle" aria-pressed="false">ALL CHAPTERS</button>
-          </div>
-        </div>
         <div class="ms-loop-viewport" id="ms-loop-viewport" aria-label="Continuous 2023 to 2026 timeline track">
           <div class="ms-loop-track" id="ms-loop-track">
             ${repeatedCyclesHtml}
