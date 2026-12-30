@@ -6062,17 +6062,17 @@ function getMilestonesSectionHtml() {
         <div class="ms-year-head">
           <div>
             <span class="ms-year-chapter-tag">${story.index} · ${story.year}</span>
-            <h3 class="ms-year-big">${story.year} — ${formatBrandHighlightsHtml(story.title)}</h3>
+            <h3 class="ms-year-big">${story.year === '2026' ? '' : `${story.year} — `}${formatBrandHighlightsHtml(story.title)}</h3>
             <div class="ms-year-subtitle">${formatBrandHighlightsHtml(story.subtitle)}</div>
           </div>
           <div class="ms-year-narrative">
             <p class="ms-year-summary">${formatBrandHighlightsHtml(story.summary)}</p>
-            <div class="ms-focus-line"><strong>FOCUS AREAS:</strong> ${story.focusAreas.map((f) => formatBrandHighlightsHtml(f)).join(' · ')}</div>
+            ${story.year !== '2026' ? `<div class="ms-focus-line"><strong>FOCUS AREAS:</strong> ${story.focusAreas.map((f) => formatBrandHighlightsHtml(f)).join(' · ')}</div>` : ''}
           </div>
         </div>
         ${milestones2026Html}
         <div class="ms-gallery-header">
-          <span class="ms-gallery-label">[ ${story.year} VISUAL ARCHIVE — DRAG, SWIPE OR HOVER TO ILLUMINATE ]</span>
+          ${story.year !== '2026' ? `<span class="ms-gallery-label">[ ${story.year} VISUAL ARCHIVE — DRAG, SWIPE OR HOVER TO ILLUMINATE ]</span>` : ''}
           <div class="ms-gallery-nav">
             <button type="button" class="ms-gallery-btn ms-gallery-prev" data-gallery-year="${story.year}" aria-label="Scroll ${story.year} gallery previous">←</button>
             <button type="button" class="ms-gallery-btn ms-gallery-next" data-gallery-year="${story.year}" aria-label="Scroll ${story.year} gallery next">→</button>
@@ -6128,7 +6128,6 @@ function getMilestonesSectionHtml() {
       <!-- 2. Horizontal 4-Year Timeline & Individual Year Story Galleries -->
       <div class="ms-ribbon-band">
         <div class="ms-ribbon-bar">
-          <span class="ms-ribbon-hint">SELECT OR DRAG TIMELINE · PAUSES ON HOVER</span>
           <div class="ms-year-controls" role="tablist" aria-label="Journey chapters by year">
             ${yearTabsHtml}
             <button type="button" id="ms-view-all-btn" class="ms-view-toggle" aria-pressed="false">ALL CHAPTERS</button>
@@ -6145,65 +6144,10 @@ function getMilestonesSectionHtml() {
         ${yearPanelsHtml}
       </div>
 
-      <!-- 3. Measurable Impact -->
-      <div class="ms-band" id="ms-impact-band">
-        <div class="ms-band-head">
-          <div>
-            <div class="sec-label">[ MEASURABLE IMPACT ]</div>
-            <h3 class="ms-band-title">IMPACT ACROSS THE JOURNEY</h3>
-          </div>
-          <div class="ms-band-note">4-Year Engineering Journey (2023–2026) · ~3 Years Hands-On Community &amp; Event Execution</div>
-        </div>
-        <div class="ms-impact-grid" id="ms-impact-grid">
-          ${impactHtml}
-        </div>
-      </div>
-
-      <!-- 4. Internships & Ambassador Programs -->
-      ${renderMilestoneLedgerSection(
-        '01 / INTERNSHIPS &amp; AMBASSADOR PROGRAMS',
-        'AMBASSADORSHIPS &amp; EARLY INDUSTRY ROLES',
-        'Verified roles and current status accurately distinguished',
-        INTERNSHIPS_AMBASSADORS
-      )}
-
-      <!-- 5. Founder & Community Leadership -->
-      ${renderMilestoneLedgerSection(
-        '02 / FOUNDER &amp; COMMUNITY LEADERSHIP',
-        'STUDIO &amp; ECOSYSTEM OPERATIONS',
-        'Building communities, coordinating 40+ member teams, and leading AIVERSEUI',
-        FOUNDER_LEADERSHIP
-      )}
-
-      <!-- 6. Major Hackathons & Events -->
-      ${renderMilestoneLedgerSection(
-        '03 / MAJOR HACKATHONS &amp; EVENTS',
-        'HACKATHONS, MEETUPS &amp; TECHNICAL SUMMITS',
-        'Confirmed completed milestones vs scheduled/planned &amp; outreach tracks explicitly marked',
-        HACKATHONS_EVENTS
-      )}
-
-      <!-- 7. Open-Source & Volunteer Experience -->
-      ${renderMilestoneLedgerSection(
-        '04 / OPEN-SOURCE &amp; VOLUNTEER EXPERIENCE',
-        'OPEN-SOURCE &amp; ON-GROUND VOLUNTEER LEGIONS',
-        'Public code contributions and upcoming programme selections',
-        OPENSOURCE_VOLUNTEER
-      )}
-
-      <!-- 8. Key Technical Projects & Engineering Experience -->
-      ${renderMilestoneLedgerSection(
-        '05 / KEY TECHNICAL PROJECTS &amp; ENGINEERING EXPERIENCE',
-        'PRODUCTION SYSTEMS &amp; APPLIED ARCHITECTURES',
-        'Each engineering initiative presented with explicit scope &amp; verifiable technologies',
-        TECHNICAL_PROJECTS
-      )}
-
       <!-- 9. Core Technical & Domain Skills -->
       <div class="ms-band">
         <div class="ms-band-head">
           <div>
-            <div class="sec-label">[ 06 / CORE TECHNICAL &amp; DOMAIN SKILLS ]</div>
             <h3 class="ms-band-title">CAPABILITIES ACROSS DISCIPLINES</h3>
           </div>
           <div class="ms-band-note">Six core domains grounded in shipped systems &amp; verified certifications</div>
@@ -6215,12 +6159,10 @@ function getMilestonesSectionHtml() {
 
       <!-- 10. Beyond Community Leadership -->
       <div class="ms-beyond">
-        <div class="sec-label">[ BEYOND COMMUNITY LEADERSHIP ]</div>
         <div class="ms-beyond-grid">
           <div class="ms-beyond-copy">
             <h3 class="ms-band-title">${BEYOND_LEADERSHIP.heading}</h3>
             <p class="ms-beyond-lead">${BEYOND_LEADERSHIP.lead}</p>
-            <p class="ms-beyond-body">${BEYOND_LEADERSHIP.body}</p>
           </div>
           <div class="ms-manifesto-lines">
             ${BEYOND_LEADERSHIP.statements.map((line) => `<p class="ms-manifesto-line">${line}</p>`).join('')}
